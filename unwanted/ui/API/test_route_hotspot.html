@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Multiple Routes using Google Maps API</title>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAX7TJ90X0S2WhHQ-67Pq_vUXftBBGeEU4&libraries=places"></script>
+</head>
+
+<body>
+  <div id="map" style="height: 400px; width: 100%;"></div>
+  <div id="cities"></div> <!-- Add a div to display city names -->
+  <script>
+    function initMap() {
+      var directionsService = new google.maps.DirectionsService();
+      var directionsDisplay = new google.maps.DirectionsRenderer();
+      var map = new google.maps.Map(document.getElementById('map'), {
+        zoom: 7,
+        center: {
+          lat: 37.77,
+          lng: -122.42
+        } // You can set your preferred map center
+      });
+      directionsDisplay.setMap(map);
+
+      var request = {
+        origin: 'Chennai',
+        destination: 'Trivandrum',
+        travelMode: 'DRIVING', // You can change the travel mode as needed
+        provideRouteAlternatives: true // This option provides multiple route alternatives
+      };
+
+      directionsService.route(request, function (result, status) {
+        console.log(result);
+        if (status == 'OK') {
+          // Loop through each route and display it on the map
+          for (var i = 0; i < result.routes.length; i++) {
+            new google.maps.DirectionsRenderer({
+              map: map,
+              directions: result,
+              routeIndex: i
+            });
+            // Extract and display city names
+            var cityNames = result.routes[i].legs[0].steps.map(function (step) {
+              return step.end_location;
+            });
+
+            // Display tourist spot cities
+            displayTouristCities(map, cityNames);
+          }
+        }
+      });
+    }
+
+    // Function to display tourist spot city names
+    function displayTouristCities(map, cities) {
+      var citiesDiv = document.getElementById('cities');
+      citiesDiv.innerHTML += '<h3>Tourist Spot Cities:</h3>';
+	  
+		console.log(cities);
+
+      cities.forEach(function (city, index) {
+        var request = {
+          location: city,
+          radius: '5000', // You can adjust the radius as needed
+          type: ['tourist_attraction'] // This filters the results to tourist attractions
+        };
+
+        var service = new google.maps.places.PlacesService(map);
+        service.nearbySearch(request, function (results, status) {
+          if (status == google.maps.places.PlacesServiceStatus.OK && results.length > 0) {
+            citiesDiv.innerHTML += '<p>City ' + (index + 1) + ': ' + results[0].name + '</p>';
+          } else {
+            citiesDiv.innerHTML += '<p>City ' + (index + 1) + ': No tourist spot found</p>';
+          }
+        });
+      });
+    }
+  </script>
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAX7TJ90X0S2WhHQ-67Pq_vUXftBBGeEU4&callback=initMap">
+  </script>
+</body>
+
+</html>

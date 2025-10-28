@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Multiple Routes using Google Maps API</title>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAX7TJ90X0S2WhHQ-67Pq_vUXftBBGeEU4&libraries=places"></script>
+</head>
+<body>	
+  <form id="routeForm">
+    <label for="source">Source:</label>
+    <input type="text" id="source" name="source" placeholder="Enter source location">
+
+    <label for="destination">Destination:</label>
+    <input type="text" id="destination" name="destination" placeholder="Enter destination location">
+
+    <button type="button" onclick="calculateRoute()">Calculate Route</button>
+  </form>
+
+  <div id="map"></div>
+  <div id="itinerary"></div>
+
+  <script>
+    function calculateRoute() {
+      const sourceInput = document.getElementById('source');
+      const destinationInput = document.getElementById('destination');
+
+      const sourceLocation = sourceInput.value;
+      const destinationLocation = destinationInput.value;
+
+      if (!sourceLocation || !destinationLocation) {
+        alert('Please enter both source and destination locations.');
+        return;
+      }
+
+      const geocoder = new google.maps.Geocoder();
+      geocoder.geocode({ address: sourceLocation }, function (sourceResults, sourceStatus) {
+        if (sourceStatus === 'OK') {
+          geocoder.geocode({ address: destinationLocation }, function (destResults, destStatus) {
+            if (destStatus === 'OK') {
+              const source = sourceResults[0].geometry.location;
+              const destination = destResults[0].geometry.location;
+              
+              initMap(source, destination);
+            } else {
+              console.error('Geocoding failed for destination with status: ' + destStatus);
+            }
+          });
+        } else {
+          console.error('Geocoding failed for source with status: ' + sourceStatus);
+        }
+      });
+    }
+
+    function initMap(source, destination) {
+      const map = new google.maps.Map(document.getElementById('map'), {
+        zoom: 8,
+        center: source,
+      });
+
+      const directionsService = new google.maps.DirectionsService();
+      const directionsRenderer = new google.maps.DirectionsRenderer({ map: map });
+
+      const request = {
+        origin: source,
+        destination: destination,
+        travelMode: 'DRIVING',
+      };
+
+      directionsService.route(request, function (result, status) {
+        if (status === 'OK') {
+          directionsRenderer.setDirections(result);
+          processRoute(result.routes[0].legs);
+        } else {
+          console.error('Directions request failed due to ' + status);
+        }
+      });
+    }
+
+    function processRoute(legs) {
+      const waypoints = legs.reduce((acc, leg) => acc.concat(leg.steps.map(step => step.end_location)), []);
+      const days = 10;
+      const itinerary = planItinerary(waypoints, days);
+      displayItinerary(itinerary);
+    }
+
+    function planItinerary(waypoints, days) {
+      const waypointsPerDay = Math.ceil(waypoints.length / days);
+      const itinerary = [];
+      for (let i = 0; i < days; i++) {
+        const dayItinerary = waypoints.slice(i * waypointsPerDay, (i + 1) * waypointsPerDay);
+        itinerary.push({
+          day: i + 1,
+          places: dayItinerary,
+        });
+      }
+      return itinerary;
+    }
+
+    function displayItinerary(itinerary) {
+      const itineraryElement = document.getElementById('itinerary');
+
+      itinerary.forEach(day => {
+        const dayElement = document.createElement('div');
+        dayElement.innerHTML = `<h3>Day ${day.day}</h3>`;
+
+        day.places.forEach(place => {
+          const placeElement = document.createElement('p');
+          placeElement.textContent = `Lat: ${place.lat()}, Lng: ${place.lng()}`;
+          dayElement.appendChild(placeElement);
+        });
+
+        itineraryElement.appendChild(dayElement);
+      });
+    }
+  </script>
+  
+  <script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAX7TJ90X0S2WhHQ-67Pq_vUXftBBGeEU4&callback=initMap">
+  </script>
+</body>
+</html>

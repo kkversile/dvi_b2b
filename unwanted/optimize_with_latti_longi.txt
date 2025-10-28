@@ -1,0 +1,129 @@
+// Main logic
+                $source_location = $_POST['source_location'];
+                $next_visiting_location = $_POST['next_visiting_location'];
+
+                $start_location = $source_location[0];
+                $end_location = end($next_visiting_location);
+
+                // Collect intermediate locations
+                $intermediate_locations = array_slice($next_visiting_location, 0, -1);
+                $all_locations = array_merge([$start_location], $intermediate_locations, [$end_location]);
+                $unique_locations = array_unique($all_locations);
+                $num_locations = count($unique_locations);
+
+                // Create a lookup for location indices
+                $location_indices = array_flip($unique_locations);
+
+                // Construct the SQL query to retrieve all distances and coordinates
+                $location_placeholders = "'" . implode("','", $unique_locations) . "'";
+                $query = "SELECT `source_location`, `source_location_lattitude`, `source_location_longitude`, 
+                        `destination_location`, `destination_location_lattitude`, `destination_location_longitude`, 
+                        `distance` 
+                        FROM `dvi_stored_locations` 
+                        WHERE `source_location` IN ($location_placeholders)  
+                        AND `destination_location` IN ($location_placeholders) 
+                        AND `deleted` = '0'";
+
+                $result = sqlQUERY_LABEL($query) or die("#1_UNABLE_TO_FETCH_DATA: " . sqlERROR_LABEL());
+
+                // Store locations and distances
+                $locations = [];
+                $distances = [];
+                while ($row = sqlFETCHARRAY_LABEL($result)) {
+                    $locations[$row['source_location']] = [
+                        'latitude' => $row['source_location_lattitude'],
+                        'longitude' => $row['source_location_longitude']
+                    ];
+                    $locations[$row['destination_location']] = [
+                        'latitude' => $row['destination_location_lattitude'],
+                        'longitude' => $row['destination_location_longitude']
+                    ];
+
+                    // Use existing distance or calculate using Haversine formula
+                    if (!empty($row['distance'])) {
+                        $distances[$row['source_location']][$row['destination_location']] = $row['distance'];
+                    } else {
+                        $distances[$row['source_location']][$row['destination_location']] = haversine(
+                            $row['source_location_lattitude'],
+                            $row['source_location_longitude'],
+                            $row['destination_location_lattitude'],
+                            $row['destination_location_longitude']
+                        );
+                    }
+                }
+
+                // Initialize the distance matrix
+                $distance_matrix = array_fill(0, $num_locations, array_fill(0, $num_locations, PHP_INT_MAX));
+
+                // Fill the distance matrix
+                foreach ($unique_locations as $source) {
+                    foreach ($unique_locations as $destination) {
+                        if ($source !== $destination) {
+                            if (isset($distances[$source][$destination])) {
+                                $distance_matrix[$location_indices[$source]][$location_indices[$destination]] = $distances[$source][$destination];
+                            } else {
+                                $lat1 = $locations[$source]['latitude'];
+                                $lon1 = $locations[$source]['longitude'];
+                                $lat2 = $locations[$destination]['latitude'];
+                                $lon2 = $locations[$destination]['longitude'];
+                                $distance_matrix[$location_indices[$source]][$location_indices[$destination]] = haversine($lat1, $lon1, $lat2, $lon2);
+                            }
+                        } else {
+                            $distance_matrix[$location_indices[$source]][$location_indices[$destination]] = 0;
+                        }
+                    }
+                }
+
+                // Get the distance limit from the global setting
+                $daily_limit = getGLOBALSETTING('itinerary_distance_limit');
+
+                // Optimize only the intermediate locations
+                $intermediate_indices = array_map(function ($loc) use ($location_indices) {
+                    return $location_indices[$loc];
+                }, $intermediate_locations);
+
+                $start_index = $location_indices[$start_location];
+                $end_index = $location_indices[$end_location];
+
+                // Create the initial route by combining the start, intermediate, and end locations
+                $initial_route_indices = array_merge([$start_index], $intermediate_indices, [$end_index]);
+
+                // Convert the route indices back to names
+                $route_with_names = convert_indices_to_names($initial_route_indices, $unique_locations);
+
+                // Enforce daily distance limit
+                $segmented_route = enforce_distance_limit($route_with_names, $distance_matrix, $daily_limit, $unique_locations);
+
+                // Output the segmented route with source and next visiting place for each day
+                $new_source_location = [];
+                $new_next_visiting_location = [];
+                $day = 1;
+
+                foreach ($segmented_route as $segment) {
+                    for ($i = 0; $i < count($segment) - 1; $i++) {
+                        $source = $segment[$i];
+                        $destination = $segment[$i + 1];
+                        $distance = $distance_matrix[array_search($source, $unique_locations)][array_search($destination, $unique_locations)];
+                        $new_source_location[] = $source;
+                        $new_next_visiting_location[] = $destination;
+                        $day++;
+                    }
+                    if (count($segment) == 1) {
+                        $new_source_location[] = $segment[0];
+                        $new_next_visiting_location[] = $segment[0];
+                        $day++;
+                    }
+                }
+
+                // Ensure the last location is added to both lists
+                if (end($new_next_visiting_location) !== $end_location) {
+                    $new_source_location[] = end($new_next_visiting_location);
+                    $new_next_visiting_location[] = $end_location;
+                }
+
+                // Output the new source and next visiting locations
+                echo "<br>Source Locations: <br>";
+                print_r($new_source_location);
+                echo "<br>Next Visiting Locations: <br>";
+                print_r($new_next_visiting_location);
+                exit;

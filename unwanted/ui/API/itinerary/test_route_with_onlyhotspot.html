@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Multiple Routes using Google Maps API</title>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAX7TJ90X0S2WhHQ-67Pq_vUXftBBGeEU4&libraries=places"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  
+  <!--<link href="../../assets/css/bootstrap.css" rel="stylesheet" >-->
+</head>
+<body>
+
+    <div class="">
+		<div id="map" style="height: 400px; width: 100%;"></div>
+		<div class="row">
+			<div class="col-12">
+				<div id="cities" hidden></div> <!-- Add a div to display city names -->
+			</div>
+			<div class="col-12">
+				<div id="address_for_coordinates"></div> <!-- Add a div to display city names -->
+			</div>
+			<div class="col-12">
+				<div id="cityname_for_coordinates"></div> <!-- Add a div to display city names -->
+			</div>
+			<div class="col-4">
+				<div id="cityname_group_for_coordinates"></div> <!-- Add a div to display city names -->
+			</div>
+		</div>
+		<div id="hotspots" style="margin-top: 20px;"></div>
+
+	</div>
+  <script>
+    function initMap() {
+  var directionsService = new google.maps.DirectionsService();
+  var directionsDisplay = new google.maps.DirectionsRenderer();
+  var map = new google.maps.Map(document.getElementById('map'), {
+    zoom: 7,
+    center: { lat: 37.77, lng: -122.42 }
+  });
+  directionsDisplay.setMap(map);
+
+  var request = {
+    origin: 'Chennai International Airport, Airport Rd, Meenambakkam, Chennai, Tamil Nadu 600027',
+    destination: 'Hotel Jayaram, 90, Kamaraj Salai, Ilango Nagar, Puducherry, 605001',
+    travelMode: 'DRIVING',
+    provideRouteAlternatives: true
+  };
+
+  directionsService.route(request, function(result, status) {
+    if (status == 'OK') {
+      // Loop through each route and display it on the map
+      for (var i = 0; i < result.routes.length; i++) {
+        new google.maps.DirectionsRenderer({
+          map: map,
+          directions: result,
+          routeIndex: i
+        });
+
+        // Extract and display city names
+        var cityNames = result.routes[i].legs[0].steps.map(function(step) {
+          return step.end_location;
+        });
+
+        displayCityNames(cityNames);
+
+        // Retrieve and display hotspots and activities
+        retrieveHotspotsAndActivities(result, i);
+      }
+    }
+  });
+}
+
+    // Function to display city names
+    function displayCityNames(cities) {
+      var citiesDiv = document.getElementById('cities');
+      citiesDiv.innerHTML += '<h3>Route Cities:</h3>';
+		console.log(cities);
+      cities.forEach(function(city, index) {
+        citiesDiv.innerHTML += '<p>City ' + (index + 1) + ': ' + city + '</p>';
+      });
+    }
+
+	function retrieveHotspotsAndActivities(routeResult) {
+	  var placesApiKey = 'AIzaSyAX7TJ90X0S2WhHQ-67Pq_vUXftBBGeEU4';
+	  var startLocation = routeResult.routes[0].legs[0].start_location;
+	  var endLocation = routeResult.routes[0].legs[0].end_location;
+	  var placesApiUrl = `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${startLocation.lat()},${startLocation.lng()}&radius=50000&type=point_of_interest&key=${placesApiKey}`;
+
+	  fetch(placesApiUrl)
+		.then(response => response.json())
+		.then(data => {
+		  displayHotspotsAndActivities(data.results);
+		})
+		.catch(error => {
+		  console.error('Error fetching Places API data:', error);
+		});
+	}
+
+	function displayHotspotsAndActivities(places) {
+	  var hotspotsDiv = document.getElementById('hotspots');
+	  hotspotsDiv.innerHTML = '<h3>Hotspots and Activities:</h3>';
+
+	  places.forEach(function(place, index) {
+		hotspotsDiv.innerHTML += `<p>${index + 1}: ${place.name} - ${place.vicinity}</p>`;
+	  });
+	}
+
+	// Add the following line at the end of your initMap function to call retrieveHotspotsAndActivities
+	retrieveHotspotsAndActivities(result);
+
+
+  </script>
+  
+  <!--<link href="../../assets/css/bootstrap.js" rel="stylesheet" >-->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <script async defer
+  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAX7TJ90X0S2WhHQ-67Pq_vUXftBBGeEU4&callback=initMap">
+  </script>
+</body>
+</html>

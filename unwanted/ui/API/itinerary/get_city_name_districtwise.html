@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>District Cities</title>
+    <!-- Include Google Places API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAX7TJ90X0S2WhHQ-67Pq_vUXftBBGeEU4&libraries=places"></script>
+</head>
+<body>
+    <h1>District Cities</h1>
+    <form id="districtForm">
+        <label for="districtInput">Enter District:</label>
+        <input type="text" id="districtInput" required>
+        <button type="submit">Get Cities</button>
+    </form>
+    <div id="citiesContainer"></div>
+
+    <!-- Include your JavaScript file -->
+    <script>
+		document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('districtForm');
+    const citiesContainer = document.getElementById('citiesContainer');
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const districtInput = document.getElementById('districtInput').value;
+        getCities(districtInput);
+    });
+
+    function getCities(district) {
+        const request = {
+            query: `city in ${district}`,
+            fields: ['name'],
+        };
+
+        const placesService = new google.maps.places.PlacesService(citiesContainer);
+        placesService.findPlaceFromQuery(request, function (results, status) {
+            if (status === google.maps.places.PlacesServiceStatus.OK && results.length > 0) {
+                citiesContainer.innerHTML = '<h2>Cities in ' + district + ':</h2>';
+                results.forEach(result => {
+                    const cityName = result.name;
+                    const cityElement = document.createElement('p');
+                    cityElement.textContent = cityName;
+                    citiesContainer.appendChild(cityElement);
+                });
+            } else {
+                citiesContainer.innerHTML = 'Error fetching data';
+            }
+        });
+    }
+});
+
+	</script>
+</body>
+</html>

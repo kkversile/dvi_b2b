@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotspot Tour</title>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAX7TJ90X0S2WhHQ-67Pq_vUXftBBGeEU4&libraries=places,geometry&callback=initMap" async defer></script>
+</head>
+<body>
+    <form id="routeForm">
+        <label for="source">Source:</label>
+        <input type="text" id="source" name="source" placeholder="Enter source place name">
+
+        <label for="destination">Destination:</label>
+        <input type="text" id="destination" name="destination" placeholder="Enter destination place name">
+
+        <button type="button" onclick="getRoute()">Get Route</button>
+    </form>
+
+    <div id="map" style="height: 400px; width: 100%;"></div>
+    <div id="routeList"></div>
+
+    <script>
+        var map;
+        var directionsService;
+        var directionsDisplay;
+        var waypoints = [];
+        var autocompleteSource;
+        var autocompleteDestination;
+
+        function initMap() {
+            map = new google.maps.Map(document.getElementById('map'), {
+                zoom: 13
+            });
+
+            directionsService = new google.maps.DirectionsService();
+            directionsDisplay = new google.maps.DirectionsRenderer();
+            directionsDisplay.setMap(map);
+
+            var sourceInput = document.getElementById('source');
+            var destinationInput = document.getElementById('destination');
+
+            var autocompleteOptions = {
+                types: ['geocode']
+            };
+
+            autocompleteSource = new google.maps.places.Autocomplete(sourceInput, autocompleteOptions);
+            autocompleteDestination = new google.maps.places.Autocomplete(destinationInput, autocompleteOptions);
+        }
+
+        function getRoute() {
+            var sourcePlace = autocompleteSource.getPlace();
+            var destinationPlace = autocompleteDestination.getPlace();
+
+            if (!sourcePlace.place_id || !destinationPlace.place_id) {
+                alert('Please enter both source and destination place names.');
+                return;
+            }
+
+            waypoints = [];
+            calculateRoute(sourcePlace.place_id, destinationPlace.place_id);
+        }
+
+        function calculateRoute(sourcePlaceId, destinationPlaceId) {
+            var service = new google.maps.places.PlacesService(map);
+
+            service.getDetails({ placeId: sourcePlaceId }, function (sourceResult, sourceStatus) {
+                if (sourceStatus === google.maps.places.PlacesServiceStatus.OK) {
+                    var sourceCoords = sourceResult.geometry.location;
+
+                    service.getDetails({ placeId: destinationPlaceId }, function (destinationResult, destinationStatus) {
+                        if (destinationStatus === google.maps.places.PlacesServiceStatus.OK) {
+                            var destinationCoords = destinationResult.geometry.location;
+
+                            findHotspots(sourceCoords, destinationCoords);
+                        } else {
+                            alert('Place details request failed for the destination due to: ' + destinationStatus);
+                        }
+                    });
+                } else {
+                    alert('Place details request failed for the source due to: ' + sourceStatus);
+                }
+            });
+        }
+
+        function findHotspots(source, destination) {
+            var service = new google.maps.DistanceMatrixService();
+
+            var touristAttractions = [];  // Array to store tourist attractions
+
+            service.getDistanceMatrix({
+                origins: [source],
+                destinations: [destination],
+                travelMode: 'DRIVING',
+                unitSystem: google.maps.UnitSystem.METRIC,
+                avoidHighways: false,
+                avoidTolls: false
+            }, function (response, status) {
+                if (status === 'OK') {
+                    var totalDistance = response.rows[0].elements[0].distance.value;
+
+                    var distanceInterval = totalDistance / 5;  // Divide the route into 5 intervals
+
+                    for (var i = 1; i <= 4; i++) {
+                        var distanceAlongRoute = i * distanceInterval;
+                        var midPoint = google.maps.geometry.spherical.interpolate(source, destination, distanceAlongRoute / totalDistance);
+
+                        // Check if the midpoint is a top-rated tourist place
+                        findTopRatedTouristPlace(midPoint, function (touristPlace) {
+                            if (touristPlace) {
+                                touristAttractions.push({
+                                    location: touristPlace.geometry.location,
+                                    stopover: true
+                                });
+                            } else {
+                                // If not, find a nearby tourist place
+                                findNearbyTouristPlace(midPoint, function (nearbyTouristPlace) {
+                                    if (nearbyTouristPlace) {
+                                        touristAttractions.push({
+                                            location: nearbyTouristPlace.geometry.location,
+                                            stopover: true
+                                        });
+                                    }
+                                });
+                            }
+
+                            // If it's the last iteration, add the final destination
+                            if (i === 4) {
+                                touristAttractions.push({
+                                    location: destination,
+                                    stopover: true
+                                });
+
+                                waypoints = touristAttractions;
+
+                                calculateAndDisplayRoute(destination);
+                            }
+                        });
+                    }
+                } else {
+                    alert('Error calculating distance matrix: ' + status);
+                }
+            });
+        }
+
+        function findTopRatedTouristPlace(location, callback) {
+            var service = new google.maps.places.PlacesService(map);
+
+            var request = {
+                location: location,
+                radius: 500, // Adjust the radius as needed
+                types: ['tourist_attraction'],
+                rankby: 'prominence' // Sort by prominence (popularity and user reviews)
+            };
+
+            service.nearbySearch(request, function (results, status) {
+                if (status === google.maps.places.PlacesServiceStatus.OK && results.length > 0) {
+                    // Return the top-rated tourist place
+                    callback(results[0]);
+                } else {
+                    // No top-rated tourist place found
+                    callback(null);
+                }
+            });
+        }
+
+        function findNearbyTouristPlace(location, callback) {
+            var service = new google.maps.places.PlacesService(map);
+
+            var request = {
+                location: location,
+                radius: 5000, // Adjust the radius as needed
+                types: ['tourist_attraction'],
+                rankby: 'prominence' // Sort by prominence (popularity and user reviews)
+            };
+
+            service.nearbySearch(request, function (results, status) {
+                if (status === google.maps.places.PlacesServiceStatus.OK && results.length > 0) {
+                    // Return a nearby tourist place
+                    callback(results[0]);
+                } else {
+                    // No nearby tourist place found
+                    callback(null);
+                }
+            });
+        }
+
+        function calculateAndDisplayRoute(destination) {
+            var request = {
+                origin: waypoints[0].location,
+                destination: destination,
+                waypoints: waypoints.slice(1),
+                optimizeWaypoints: true,
+                travelMode: 'DRIVING'
+            };
+
+            directionsService.route(request, function (response, status) {
+                if (status === 'OK') {
+                    directionsDisplay.setDirections(response);
+                    displayRouteList(response.routes[0]);
+                } else {
+                    console.error('Directions request failed due to ' + status);
+                }
+            });
+        }
+
+        function displayRouteList(route) {
+            var routeListDiv = document.getElementById('routeList');
+            routeListDiv.innerHTML = '<h2>Route List</h2>';
+
+            for (var i = 0; i < route.legs.length; i++) {
+                routeListDiv.innerHTML += '<p>' + (i + 1) + '. ' + route.legs[i].start_address + ' to ' + route.legs[i].end_address + '</p>';
+            }
+        }
+
+        // Replace AIzaSyAX7TJ90X0S2WhHQ-67Pq_vUXftBBGeEU4 with your actual API key
+    </script>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAX7TJ90X0S2WhHQ-67Pq_vUXftBBGeEU4&callback=initMap&libraries=places,geometry"></script>
+</body>
+</html>

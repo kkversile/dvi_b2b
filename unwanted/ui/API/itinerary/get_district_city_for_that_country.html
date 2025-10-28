@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Districts</title>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Specify the country for which you want to get districts
+            var country = 'india';
+
+            // Make a request to OSM Nominatim API
+            $.ajax({
+                url: 'https://nominatim.openstreetmap.org/search',
+                method: 'GET',
+                dataType: 'json',
+                data: {
+                    format: 'json',
+                    country: country,
+                    addressdetails: 1,
+                    limit: 1000, // You may need to adjust this based on the number of districts
+                },
+                success: function (data) {
+                    // Display the districts in the console
+                    for (var i = 0; i < data.length; i++) {
+                        console.log(data[i].address.city_district);
+                    }
+                },
+                error: function (error) {
+                    console.error('Error fetching data: ' + JSON.stringify(error));
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+</body>
+</html>

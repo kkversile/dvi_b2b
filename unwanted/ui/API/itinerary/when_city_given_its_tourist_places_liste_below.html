@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tourist Places and Restaurants</title>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAX7TJ90X0S2WhHQ-67Pq_vUXftBBGeEU4&libraries=places"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <style>
+    #map {
+      height: 400px;
+      width: 100%;
+      float: left;
+    }
+    #touristList,
+    #restaurantList {
+      list-style: none;
+      padding: 0;
+      width: 50%;
+      float: left;
+    }
+    #formContainer {
+      clear: both;
+    }
+  </style>
+</head>
+<body>
+
+	<div class="row p-2 justify-content-center">
+		<div class="col-md-auto">
+			<div id="formContainer">
+				<form id="touristForm">
+				  <div class="row align-items-center">
+					<div class="col-auto">
+					  <label class="sr-only" for="cityInput">City</label>
+					  <input type="text" class="form-control mb-2" id="cityInput" placeholder="Enter City">
+					</div>
+					<div class="col-auto">
+					  <label class="sr-only" for="radiusInput">Radius (in meters):</label>
+					  <input type="text" class="form-control mb-2" id="radiusInput" placeholder="Enter Radius">
+					</div>
+					<div class="col-auto">
+					  <button type="submit" class="btn btn-primary mt-3">Submit</button>
+					</div>
+				  </div>
+				</form>
+			</div>
+		</div>
+		<div class="col-12">
+			<div id="map"></div>
+		</div>
+		<div class="col-12">
+			<div id="touristPlaces">
+				<h2>Tourist Places</h2>
+				<ul id="touristList"></ul>
+			</div>
+		</div>
+		<div class="col-12">
+			<div id="restaurantPlaces">
+				<h2>Restaurants</h2>
+				<ul id="restaurantList"></ul>
+			</div>
+		</div>
+	</div>
+  <script>
+    document.getElementById('touristForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var city = document.getElementById('cityInput').value;
+      var radius = parseInt(document.getElementById('radiusInput').value, 10);
+      if (!city || isNaN(radius)) {
+        alert('Please enter valid values for city and radius.');
+        return;
+      }
+      initMap(city, radius);
+    });
+
+    function initMap(city, radius) {
+      var geocoder = new google.maps.Geocoder();
+      geocoder.geocode({ 'address': city }, function (results, status) {
+        if (status === 'OK') {
+          var cityLocation = results[0].geometry.location;
+
+          var map = new google.maps.Map(document.getElementById('map'), {
+            center: cityLocation,
+            zoom: 12
+          });
+
+          var placesService = new google.maps.places.PlacesService(map);
+          placesService.nearbySearch({
+            location: cityLocation,
+            radius: radius,
+            keyword: 'tourist attraction'
+          }, function (touristResults, touristStatus) {
+            if (touristStatus === google.maps.places.PlacesServiceStatus.OK) {
+              displayPlaces(touristResults, 'touristList');
+            } else {
+              console.error('Error fetching tourist places:', touristStatus);
+            }
+          });
+
+          placesService.nearbySearch({
+            location: cityLocation,
+            radius: radius,
+            keyword: 'restaurant'
+          }, function (restaurantResults, restaurantStatus) {
+            if (restaurantStatus === google.maps.places.PlacesServiceStatus.OK) {
+              displayPlaces(restaurantResults, 'restaurantList');
+            } else {
+              console.error('Error fetching restaurant places:', restaurantStatus);
+            }
+          });
+        } else {
+          console.error('Geocode was not successful for the following reason: ' + status);
+        }
+      });
+    }
+
+    function displayPlaces(places, listId) {
+      var placesList = document.getElementById(listId);
+      placesList.innerHTML = '';
+
+      for (var i = 0; i < places.length; i++) {
+        var place = places[i];
+
+        var listItem = document.createElement('li');
+        listItem.textContent = place.name + ': ' + place.vicinity;
+
+        placesList.appendChild(listItem);
+
+        // Create a marker for each place
+        var marker = new google.maps.Marker({
+          map: map,
+          position: place.geometry.location,
+          title: place.name
+        });
+
+        // Add a click event to zoom in when a list item is clicked
+        listItem.addEventListener('click', function () {
+          map.setCenter(place.geometry.location);
+          map.setZoom(15);
+        });
+      }
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAX7TJ90X0S2WhHQ-67Pq_vUXftBBGeEU4&libraries=places&callback=initMap">
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1006 @@
+[11-Mar-2025 12:03:43 Asia/Kolkata] PHP Warning:  Undefined variable $total_hotel_margin in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27065
+[11-Mar-2025 12:03:44 Asia/Kolkata] PHP Warning:  Undefined array key "price_changed_details" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27638
+[11-Mar-2025 12:03:44 Asia/Kolkata] PHP Warning:  Undefined array key "price_changed_details" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27646
+[11-Mar-2025 12:03:45 Asia/Kolkata] PHP Warning:  Undefined variable $reply_to in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_itinerary_confirmation_email_notification.php on line 921
+[11-Mar-2025 12:03:52 Asia/Kolkata] PHP Warning:  Undefined array key "infant_name" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27788
+[11-Mar-2025 12:03:52 Asia/Kolkata] PHP Warning:  Undefined array key "infant_age" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27789
+[11-Mar-2025 12:03:54 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'confirmed_itinerary_plan_hotel_details_id' in 'field list' in D:\xampp\htdocs\dvi_travels\head\controller\core\global_SQLifunctions.php:121
+Stack trace:
+#0 D:\xampp\htdocs\dvi_travels\head\controller\core\global_SQLifunctions.php(121): mysqli_query(Object(mysqli), 'INSERT INTO `dv...')
+#1 D:\xampp\htdocs\dvi_travels\head\controller\core\global_SQLifunctions.php(228): sqlQUERY('INSERT INTO `dv...')
+#2 D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php(28014): sqlACTIONS('INSERT', 'dvi_confirmed_i...', Array, Array, '')
+#3 {main}
+  thrown in D:\xampp\htdocs\dvi_travels\head\controller\core\global_SQLifunctions.php on line 121
+[11-Mar-2025 12:07:02 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_preference in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27059
+[11-Mar-2025 12:07:02 Asia/Kolkata] PHP Warning:  Undefined variable $total_hotel_margin in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27078
+[11-Mar-2025 12:07:02 Asia/Kolkata] PHP Warning:  Undefined variable $vendor_margin_amount in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27078
+[11-Mar-2025 12:07:02 Asia/Kolkata] PHP Warning:  Undefined variable $guide_for_itinerary in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27139
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_quote_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27688
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_quote_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27700
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_preference in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27702
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_preference in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27705
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_preference in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $location_id in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $arrival_location in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $departure_location in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $trip_start_date_and_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $trip_end_date_and_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $arrival_type in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $departure_type in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $no_of_nights in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $no_of_days in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $expecting_budget in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_type in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $entry_ticket_required in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $total_adult in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $total_children in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $total_infants in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $no_of_routes in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $guide_for_itinerary in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $preferred_room_count in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $total_extra_bed in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $total_child_with_bed in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $total_child_without_bed in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $food_type in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $nationality in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $meal_plan_breakfast in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $meal_plan_lunch in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $meal_plan_dinner in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $special_instructions in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $pick_up_date_and_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $hotel_rates_visibility in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27715
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $arrival_location in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27723
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $departure_location in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27724
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $no_of_days in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27725
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $no_of_nights in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27726
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $trip_start_date_and_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27727
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $trip_end_date_and_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27728
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_itinerary_confirmation_email_notification.php on line 763
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_itinerary_confirmation_email_notification.php on line 763
+[11-Mar-2025 12:07:03 Asia/Kolkata] PHP Warning:  Undefined variable $reply_to in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_itinerary_confirmation_email_notification.php on line 921
+[11-Mar-2025 12:07:10 Asia/Kolkata] PHP Warning:  Undefined array key "infant_name" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27788
+[11-Mar-2025 12:07:10 Asia/Kolkata] PHP Warning:  Undefined array key "infant_age" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 27789
+[26-Mar-2025 12:23:24 Asia/Kolkata] PHP Warning:  Undefined variable $total_hotel_margin in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 29331
+[26-Mar-2025 12:23:24 Asia/Kolkata] PHP Warning:  Undefined variable $total_vehicle_margin in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 29343
+[26-Mar-2025 12:23:25 Asia/Kolkata] PHP Warning:  Undefined variable $vendor_vehicle_type_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 29600
+[26-Mar-2025 12:23:25 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 3520
+[26-Mar-2025 12:23:25 Asia/Kolkata] PHP Warning:  Undefined variable $vendor_vehicle_type_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 29600
+[26-Mar-2025 12:23:25 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 3520
+[26-Mar-2025 12:23:25 Asia/Kolkata] PHP Warning:  Undefined array key "price_changed_details" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 29907
+[26-Mar-2025 12:23:25 Asia/Kolkata] PHP Warning:  Undefined array key "price_changed_details" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 29915
+[26-Mar-2025 12:23:26 Asia/Kolkata] PHP Warning:  Undefined variable $reply_to in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_itinerary_confirmation_email_notification.php on line 921
+[26-Mar-2025 12:23:31 Asia/Kolkata] PHP Warning:  Undefined array key "infant_name" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 30057
+[26-Mar-2025 12:23:31 Asia/Kolkata] PHP Warning:  Undefined array key "infant_age" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 30058
+[26-Mar-2025 12:23:33 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'confirmed_itinerary_plan_hotel_details_id' in 'field list' in D:\xampp\htdocs\dvi_travels\head\controller\core\global_SQLifunctions.php:121
+Stack trace:
+#0 D:\xampp\htdocs\dvi_travels\head\controller\core\global_SQLifunctions.php(121): mysqli_query(Object(mysqli), 'INSERT INTO `dv...')
+#1 D:\xampp\htdocs\dvi_travels\head\controller\core\global_SQLifunctions.php(228): sqlQUERY('INSERT INTO `dv...')
+#2 D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php(30283): sqlACTIONS('INSERT', 'dvi_confirmed_i...', Array, Array, '')
+#3 {main}
+  thrown in D:\xampp\htdocs\dvi_travels\head\controller\core\global_SQLifunctions.php on line 121
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined array key "meal_plan_lunch" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 7537
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined array key "meal_plan_dinner" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 7538
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined array key "hidden_vehicle_details_ID" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12573
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12573
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined array key "hidden_traveller_details_ID" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12616
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12616
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12616
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $no_of_route_count in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12653
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12788
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_travel_type_buffer_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13930
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12788
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_travel_type_buffer_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13930
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12788
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $bufferInSeconds in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13338
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_date in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13371
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13371
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:19 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:29:20 Asia/Kolkata] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'hotel_margin' in 'field list' in D:\xampp\htdocs\dvi_travels\head\controller\core\global_SQLifunctions.php:41
+Stack trace:
+#0 D:\xampp\htdocs\dvi_travels\head\controller\core\global_SQLifunctions.php(41): mysqli_query(Object(mysqli), 'SELECT `hotel_c...')
+#1 D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php(14625): sqlQUERY_LABEL('SELECT `hotel_c...')
+#2 {main}
+  thrown in D:\xampp\htdocs\dvi_travels\head\controller\core\global_SQLifunctions.php on line 41
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined array key "meal_plan_lunch" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 7537
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined array key "meal_plan_dinner" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 7538
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined array key "hidden_vehicle_details_ID" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12573
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12573
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined array key "hidden_traveller_details_ID" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12616
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12616
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12616
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $no_of_route_count in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12653
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12788
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_travel_type_buffer_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13930
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12788
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_travel_type_buffer_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13930
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12657
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 12788
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $bufferInSeconds in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13338
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_date in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13371
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13371
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:01 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14628
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin_gst_type" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14629
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin_gst_percentage" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14630
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14628
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin_gst_type" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14629
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin_gst_percentage" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14630
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14628
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin_gst_type" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14629
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin_gst_percentage" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14630
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14628
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin_gst_type" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14629
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin_gst_percentage" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14630
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14628
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin_gst_type" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14629
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin_gst_percentage" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14630
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14628
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin_gst_type" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14629
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin_gst_percentage" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14630
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14628
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin_gst_type" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14629
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin_gst_percentage" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14630
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14628
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin_gst_type" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14629
+[09-Sep-2025 15:30:02 Asia/Kolkata] PHP Warning:  Undefined array key "hotel_margin_gst_percentage" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14630
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined array key "child_bed_type" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 7721
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined array key "meal_plan_lunch" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 7794
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined array key "hidden_vehicle_details_ID" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13327
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13327
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined array key "children_age" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13346
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined array key "child_bed_type" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13347
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $no_of_route_count in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13407
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13542
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_travel_type_buffer_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14684
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13542
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_travel_type_buffer_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14684
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13542
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_travel_type_buffer_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14684
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:27 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13542
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_travel_type_buffer_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14684
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13542
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_travel_type_buffer_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14684
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13542
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_travel_type_buffer_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14684
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13542
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Warning:  Undefined variable $bufferInSeconds in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14092
+[11-Sep-2025 18:59:28 Asia/Kolkata] PHP Fatal error:  Uncaught Error: Call to undefined function build_picks() in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php:14738
+Stack trace:
+#0 {main}
+  thrown in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14738
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined array key "child_bed_type" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 7721
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined array key "meal_plan_lunch" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 7794
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined array key "hidden_vehicle_details_ID" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13327
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13327
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined array key "children_age" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13346
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined array key "child_bed_type" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13347
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $no_of_route_count in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13407
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13542
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_travel_type_buffer_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14684
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13542
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_travel_type_buffer_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14684
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13542
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_travel_type_buffer_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14684
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13542
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_travel_type_buffer_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14684
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13542
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:54 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_travel_type_buffer_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14684
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13542
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  foreach() argument must be of type array|object, string given in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15728
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_adult_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_child_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hotspot_foreign_infant_entry_cost in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 15244
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10403
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in D:\xampp\htdocs\dvi_travels\head\controller\core\sql_functions.php on line 10404
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $itinerary_travel_type_buffer_time in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14684
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined array key "direct_destination_visit" in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Trying to access array offset on value of type null in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13411
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $hidden_itinerary_route_ID in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 13542
+[11-Sep-2025 19:01:55 Asia/Kolkata] PHP Warning:  Undefined variable $bufferInSeconds in D:\xampp\htdocs\dvi_travels\head\engine\ajax\ajax_latest_manage_itineary.php on line 14092

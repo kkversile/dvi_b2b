@@ -1,0 +1,1807 @@
+S.NO,Hotspot Name,Vehicle Type,Parking Charge
+1,Anamudi Peak,Sedan,100
+2,Kundala Lake,Sedan,100
+3,Sabarimala Swamy Ayyappa Temple,Sedan,100
+4,Guruvayur Temple,Sedan,100
+5,Alleppey Backwater,Sedan,100
+6,Anamudi Peak,Minibuses,200
+7,Kundala Lake,Minibuses,200
+8,Sabarimala Swamy Ayyappa Temple,Minibuses,200
+9,Guruvayur Temple,Minibuses,200
+10,Alleppey Backwater,Minibuses,200
+11,Anamudi Peak,Tempo Travellers,100
+12,Anamudi Peak,SUVs,100
+13,Anamudi Peak,Vans,100
+14,Anamudi Peak,Motorcycles and Scooters,100
+15,Anamudi Peak,Luxury Cars,200
+16,INTERNATIONAL COIR MUSEUM,Sedan,100
+17,INTERNATIONAL COIR MUSEUM,Tempo Travellers,200
+18,INTERNATIONAL COIR MUSEUM,SUVs,200
+19,INTERNATIONAL COIR MUSEUM,Vans,200
+20,INTERNATIONAL COIR MUSEUM,Minibuses,200
+21,INTERNATIONAL COIR MUSEUM,Motorcycles and Scooters,200
+22,INTERNATIONAL COIR MUSEUM,Luxury Cars,200
+30,Kali Temple,Sedan,200
+31,Kali Temple,Tempo Travellers,200
+32,Kali Temple,SUVs,200
+33,Kali Temple,Vans,200
+34,Kali Temple,Minibuses,200
+35,Kali Temple,Motorcycles and Scooters,200
+36,Kali Temple,Luxury Cars,200
+37,Serenity Beach,Sedan,200
+38,Serenity Beach,Tempo Travellers,200
+39,Serenity Beach,SUVs,200
+40,Serenity Beach,Vans,200
+41,Serenity Beach,Minibuses,200
+42,Serenity Beach,Motorcycles and Scooters,200
+43,Serenity Beach,Luxury Cars,200
+44,Kapaaleswarar Temple,Sedan,200
+45,Kapaaleswarar Temple,Tempo Travellers,200
+46,Kapaaleswarar Temple,SUVs,200
+47,Kapaaleswarar Temple,Vans,200
+48,Kapaaleswarar Temple,Minibuses,200
+49,Kapaaleswarar Temple,Motorcycles and Scooters,200
+50,Kapaaleswarar Temple,Luxury Cars,200
+51,Kapaleeshwarar Temple,Sedan,200
+52,Kapaleeshwarar Temple,Tempo Travellers,200
+53,Kapaleeshwarar Temple,SUVs,200
+54,Kapaleeshwarar Temple,Vans,200
+55,Kapaleeshwarar Temple,Minibuses,200
+56,Kapaleeshwarar Temple,Motorcycles and Scooters,200
+57,Kapaleeshwarar Temple,Luxury Cars,200
+58,Marina Beach,Sedan,200
+59,Marina Beach,Tempo Travellers,200
+60,Marina Beach,SUVs,200
+61,Marina Beach,Vans,200
+62,Marina Beach,Minibuses,200
+63,Marina Beach,Motorcycles and Scooters,200
+64,Marina Beach,Luxury Cars,200
+65,Fort St.George Museum,Sedan,200
+66,Fort St.George Museum,Tempo Travellers,200
+67,Fort St.George Museum,SUVs,200
+68,Fort St.George Museum,Vans,200
+69,Fort St.George Museum,Minibuses,200
+70,Fort St.George Museum,Motorcycles and Scooters,200
+71,Fort St.George Museum,Luxury Cars,200
+72,Government Museum Chennai,Sedan,200
+73,Government Museum Chennai,Tempo Travellers,200
+74,Government Museum Chennai,SUVs,200
+75,Government Museum Chennai,Vans,200
+76,Government Museum Chennai,Minibuses,200
+77,Government Museum Chennai,Motorcycles and Scooters,200
+78,Government Museum Chennai,Luxury Cars,200
+79,Santhome Cathedral Basilica,Sedan,200
+80,Santhome Cathedral Basilica,Tempo Travellers,200
+81,Santhome Cathedral Basilica,SUVs,200
+82,Santhome Cathedral Basilica,Vans,200
+83,Santhome Cathedral Basilica,Minibuses,200
+84,Santhome Cathedral Basilica,Motorcycles and Scooters,200
+85,Santhome Cathedral Basilica,Luxury Cars,200
+86,Thousand Lights Mosque,Sedan,200
+87,Thousand Lights Mosque,Tempo Travellers,200
+88,Thousand Lights Mosque,SUVs,200
+89,Thousand Lights Mosque,Vans,200
+90,Thousand Lights Mosque,Minibuses,200
+91,Thousand Lights Mosque,Motorcycles and Scooters,200
+92,Thousand Lights Mosque,Luxury Cars,200
+93,Guindy National Park,Sedan,200
+94,Guindy National Park,Tempo Travellers,200
+95,Guindy National Park,SUVs,200
+96,Guindy National Park,Vans,200
+97,Guindy National Park,Minibuses,200
+98,Guindy National Park,Motorcycles and Scooters,200
+99,Guindy National Park,Luxury Cars,200
+100,Parthasarathy Temple,Sedan,200
+101,Parthasarathy Temple,Tempo Travellers,200
+102,Parthasarathy Temple,SUVs,200
+103,Parthasarathy Temple,Vans,200
+104,Parthasarathy Temple,Minibuses,200
+105,Parthasarathy Temple,Motorcycles and Scooters,200
+106,Parthasarathy Temple,Luxury Cars,200
+107,Vivekanandar House,Sedan,200
+108,Vivekanandar House,Tempo Travellers,200
+109,Vivekanandar House,SUVs,200
+110,Vivekanandar House,Vans,200
+111,Vivekanandar House,Minibuses,200
+112,Vivekanandar House,Motorcycles and Scooters,200
+113,Vivekanandar House,Luxury Cars,200
+114,Arignar Anna Zoological Park,Sedan,200
+115,Arignar Anna Zoological Park,Tempo Travellers,200
+116,Arignar Anna Zoological Park,SUVs,200
+117,Arignar Anna Zoological Park,Vans,200
+118,Arignar Anna Zoological Park,Minibuses,200
+119,Arignar Anna Zoological Park,Motorcycles and Scooters,200
+120,Arignar Anna Zoological Park,Luxury Cars,200
+121,Crocodile Bank,Sedan,200
+122,Crocodile Bank,Tempo Travellers,200
+123,Crocodile Bank,SUVs,200
+124,Crocodile Bank,Vans,200
+125,Crocodile Bank,Minibuses,200
+126,Crocodile Bank,Motorcycles and Scooters,200
+127,Crocodile Bank,Luxury Cars,200
+128,Mahabalipuram Shore Temple,Sedan,200
+129,Mahabalipuram Shore Temple,Tempo Travellers,200
+130,Mahabalipuram Shore Temple,SUVs,200
+131,Mahabalipuram Shore Temple,Vans,200
+132,Mahabalipuram Shore Temple,Minibuses,200
+133,Mahabalipuram Shore Temple,Motorcycles and Scooters,200
+134,Mahabalipuram Shore Temple,Luxury Cars,200
+135,Paradise Beach,Sedan,200
+136,Paradise Beach,Tempo Travellers,200
+137,Paradise Beach,SUVs,200
+138,Paradise Beach,Vans,200
+139,Paradise Beach,Minibuses,200
+140,Paradise Beach,Motorcycles and Scooters,200
+141,Paradise Beach,Luxury Cars,200
+142,Sri Aurobindo Ashram,Sedan,200
+143,Sri Aurobindo Ashram,Tempo Travellers,200
+144,Sri Aurobindo Ashram,SUVs,200
+145,Sri Aurobindo Ashram,Vans,200
+146,Sri Aurobindo Ashram,Minibuses,200
+147,Sri Aurobindo Ashram,Motorcycles and Scooters,200
+148,Sri Aurobindo Ashram,Luxury Cars,200
+149,Auroville,Sedan,200
+150,Auroville,Tempo Travellers,200
+151,Auroville,SUVs,200
+152,Auroville,Vans,200
+153,Auroville,Minibuses,200
+154,Auroville,Motorcycles and Scooters,200
+155,Auroville,Luxury Cars,200
+156,Promenade Beach,Sedan,200
+157,Promenade Beach,Tempo Travellers,200
+158,Promenade Beach,SUVs,200
+159,Promenade Beach,Vans,200
+160,Promenade Beach,Minibuses,200
+161,Promenade Beach,Motorcycles and Scooters,200
+162,Promenade Beach,Luxury Cars,200
+163,Chunnambar Boathouse,Sedan,200
+164,Chunnambar Boathouse,Tempo Travellers,200
+165,Chunnambar Boathouse,SUVs,200
+166,Chunnambar Boathouse,Vans,200
+167,Chunnambar Boathouse,Minibuses,200
+168,Chunnambar Boathouse,Motorcycles and Scooters,200
+169,Chunnambar Boathouse,Luxury Cars,200
+170,The Basilica of the Sacred Heart of Jesus,Sedan,200
+171,The Basilica of the Sacred Heart of Jesus,Tempo Travellers,200
+172,The Basilica of the Sacred Heart of Jesus,SUVs,200
+173,The Basilica of the Sacred Heart of Jesus,Vans,200
+174,The Basilica of the Sacred Heart of Jesus,Minibuses,200
+175,The Basilica of the Sacred Heart of Jesus,Motorcycles and Scooters,200
+176,The Basilica of the Sacred Heart of Jesus,Luxury Cars,200
+177,The Pondicherry Botanical Garden,Sedan,200
+178,The Pondicherry Botanical Garden,Tempo Travellers,200
+179,The Pondicherry Botanical Garden,SUVs,200
+180,The Pondicherry Botanical Garden,Vans,200
+181,The Pondicherry Botanical Garden,Minibuses,200
+182,The Pondicherry Botanical Garden,Motorcycles and Scooters,200
+183,The Pondicherry Botanical Garden,Luxury Cars,200
+184,French War Memorial,Sedan,200
+185,French War Memorial,Tempo Travellers,200
+186,French War Memorial,SUVs,200
+187,French War Memorial,Vans,200
+188,French War Memorial,Minibuses,200
+189,French War Memorial,Motorcycles and Scooters,200
+190,French War Memorial,Luxury Cars,200
+191,The Pondicherry Museum,Sedan,200
+192,The Pondicherry Museum,Tempo Travellers,200
+193,The Pondicherry Museum,SUVs,200
+194,The Pondicherry Museum,Vans,200
+195,The Pondicherry Museum,Minibuses,200
+196,The Pondicherry Museum,Motorcycles and Scooters,200
+197,The Pondicherry Museum,Luxury Cars,200
+198,Manakula Vinayagar Temple,Sedan,200
+199,Manakula Vinayagar Temple,Tempo Travellers,200
+200,Manakula Vinayagar Temple,SUVs,200
+201,Manakula Vinayagar Temple,Vans,200
+202,Manakula Vinayagar Temple,Minibuses,200
+203,Manakula Vinayagar Temple,Motorcycles and Scooters,200
+204,Manakula Vinayagar Temple,Luxury Cars,200
+205,Meenakshi Amman Temple,Sedan,200
+206,Meenakshi Amman Temple,Tempo Travellers,200
+207,Meenakshi Amman Temple,SUVs,200
+208,Meenakshi Amman Temple,Vans,200
+209,Meenakshi Amman Temple,Minibuses,200
+210,Meenakshi Amman Temple,Motorcycles and Scooters,200
+211,Meenakshi Amman Temple,Luxury Cars,200
+212,Thirumalai Nayakkar Mahal,Sedan,200
+213,Thirumalai Nayakkar Mahal,Tempo Travellers,200
+214,Thirumalai Nayakkar Mahal,SUVs,200
+215,Thirumalai Nayakkar Mahal,Vans,200
+216,Thirumalai Nayakkar Mahal,Minibuses,200
+217,Thirumalai Nayakkar Mahal,Motorcycles and Scooters,200
+218,Thirumalai Nayakkar Mahal,Luxury Cars,200
+219,Alagar Koyil,Sedan,200
+220,Alagar Koyil,Tempo Travellers,200
+221,Alagar Koyil,SUVs,200
+222,Alagar Koyil,Vans,200
+223,Alagar Koyil,Minibuses,200
+224,Alagar Koyil,Motorcycles and Scooters,200
+225,Alagar Koyil,Luxury Cars,200
+226,Samanar Hills,Sedan,200
+227,Samanar Hills,Tempo Travellers,200
+228,Samanar Hills,SUVs,200
+229,Samanar Hills,Vans,200
+230,Samanar Hills,Minibuses,200
+231,Samanar Hills,Motorcycles and Scooters,200
+232,Samanar Hills,Luxury Cars,200
+233,Koodal Azhagar Temple,Sedan,200
+234,Koodal Azhagar Temple,Tempo Travellers,200
+235,Koodal Azhagar Temple,SUVs,200
+236,Koodal Azhagar Temple,Vans,200
+237,Koodal Azhagar Temple,Minibuses,200
+238,Koodal Azhagar Temple,Motorcycles and Scooters,200
+239,Koodal Azhagar Temple,Luxury Cars,200
+240,Gandhi Museum,Sedan,200
+241,Gandhi Museum,Tempo Travellers,200
+242,Gandhi Museum,SUVs,200
+243,Gandhi Museum,Vans,200
+244,Gandhi Museum,Minibuses,200
+245,Gandhi Museum,Motorcycles and Scooters,200
+246,Gandhi Museum,Luxury Cars,200
+247,Mariamman Temple Teppakulam,Sedan,200
+248,Mariamman Temple Teppakulam,Tempo Travellers,200
+249,Mariamman Temple Teppakulam,SUVs,200
+250,Mariamman Temple Teppakulam,Vans,200
+251,Mariamman Temple Teppakulam,Minibuses,200
+252,Mariamman Temple Teppakulam,Motorcycles and Scooters,200
+253,Mariamman Temple Teppakulam,Luxury Cars,200
+254,St. Mary&#039;s Cathedral Church,Sedan,200
+255,St. Mary&#039;s Cathedral Church,Tempo Travellers,200
+256,St. Mary&#039;s Cathedral Church,SUVs,200
+257,St. Mary&#039;s Cathedral Church,Vans,200
+258,St. Mary&#039;s Cathedral Church,Minibuses,200
+259,St. Mary&#039;s Cathedral Church,Motorcycles and Scooters,200
+260,St. Mary&#039;s Cathedral Church,Luxury Cars,200
+261,Thiruparankundram Murugan Temple,Sedan,200
+262,Thiruparankundram Murugan Temple,Tempo Travellers,200
+263,Thiruparankundram Murugan Temple,SUVs,200
+264,Thiruparankundram Murugan Temple,Vans,200
+265,Thiruparankundram Murugan Temple,Minibuses,200
+266,Thiruparankundram Murugan Temple,Motorcycles and Scooters,200
+267,Thiruparankundram Murugan Temple,Luxury Cars,200
+268,Ramanathaswamy Temple,Sedan,200
+269,Ramanathaswamy Temple,Tempo Travellers,200
+270,Ramanathaswamy Temple,SUVs,200
+271,Ramanathaswamy Temple,Vans,200
+272,Ramanathaswamy Temple,Minibuses,200
+273,Ramanathaswamy Temple,Motorcycles and Scooters,200
+274,Ramanathaswamy Temple,Luxury Cars,200
+275,Agniteertham,Sedan,200
+276,Agniteertham,Tempo Travellers,200
+277,Agniteertham,SUVs,200
+278,Agniteertham,Vans,200
+279,Agniteertham,Minibuses,200
+280,Agniteertham,Motorcycles and Scooters,200
+281,Agniteertham,Luxury Cars,200
+282,Five Faced Hanuman Temple,Sedan,200
+283,Five Faced Hanuman Temple,Tempo Travellers,200
+284,Five Faced Hanuman Temple,SUVs,200
+285,Five Faced Hanuman Temple,Vans,200
+286,Five Faced Hanuman Temple,Minibuses,200
+287,Five Faced Hanuman Temple,Motorcycles and Scooters,200
+288,Five Faced Hanuman Temple,Luxury Cars,200
+289,Gandhamadhana Parvatham,Sedan,200
+290,Gandhamadhana Parvatham,Tempo Travellers,200
+291,Gandhamadhana Parvatham,SUVs,200
+292,Gandhamadhana Parvatham,Vans,200
+293,Gandhamadhana Parvatham,Minibuses,200
+294,Gandhamadhana Parvatham,Motorcycles and Scooters,200
+295,Gandhamadhana Parvatham,Luxury Cars,200
+296,Kothandaramaswamy Temple,Sedan,200
+297,Kothandaramaswamy Temple,Tempo Travellers,200
+298,Kothandaramaswamy Temple,SUVs,200
+299,Kothandaramaswamy Temple,Vans,200
+300,Kothandaramaswamy Temple,Minibuses,200
+301,Kothandaramaswamy Temple,Motorcycles and Scooters,200
+302,Kothandaramaswamy Temple,Luxury Cars,200
+303,Pamban Bridge,Sedan,200
+304,Pamban Bridge,Tempo Travellers,200
+305,Pamban Bridge,SUVs,200
+306,Pamban Bridge,Vans,200
+307,Pamban Bridge,Minibuses,200
+308,Pamban Bridge,Motorcycles and Scooters,200
+309,Pamban Bridge,Luxury Cars,200
+310,Kalam National Memorial,Sedan,200
+311,Kalam National Memorial,Tempo Travellers,200
+312,Kalam National Memorial,SUVs,200
+313,Kalam National Memorial,Vans,200
+314,Kalam National Memorial,Minibuses,200
+315,Kalam National Memorial,Motorcycles and Scooters,200
+316,Kalam National Memorial,Luxury Cars,200
+317,Dhanushkodi,Sedan,200
+318,Dhanushkodi,Tempo Travellers,200
+319,Dhanushkodi,SUVs,200
+320,Dhanushkodi,Vans,200
+321,Dhanushkodi,Minibuses,200
+322,Dhanushkodi,Motorcycles and Scooters,200
+323,Dhanushkodi,Luxury Cars,200
+324,Thirparappu Falls,Sedan,200
+325,Thirparappu Falls,Tempo Travellers,200
+326,Thirparappu Falls,SUVs,200
+327,Thirparappu Falls,Vans,200
+328,Thirparappu Falls,Minibuses,200
+329,Thirparappu Falls,Motorcycles and Scooters,200
+330,Thirparappu Falls,Luxury Cars,200
+331,Vivekananda Rock Memorial,Sedan,200
+332,Vivekananda Rock Memorial,Tempo Travellers,200
+333,Vivekananda Rock Memorial,SUVs,200
+334,Vivekananda Rock Memorial,Vans,200
+335,Vivekananda Rock Memorial,Minibuses,200
+336,Vivekananda Rock Memorial,Motorcycles and Scooters,200
+337,Vivekananda Rock Memorial,Luxury Cars,200
+338,Thanumalayan Temple Sthanumalayan Kovil,Sedan,200
+339,Thanumalayan Temple Sthanumalayan Kovil,Tempo Travellers,200
+340,Thanumalayan Temple Sthanumalayan Kovil,SUVs,200
+341,Thanumalayan Temple Sthanumalayan Kovil,Vans,200
+342,Thanumalayan Temple Sthanumalayan Kovil,Minibuses,200
+343,Thanumalayan Temple Sthanumalayan Kovil,Motorcycles and Scooters,200
+344,Thanumalayan Temple Sthanumalayan Kovil,Luxury Cars,200
+345,Thiruvalluvar Statue,Sedan,200
+346,Thiruvalluvar Statue,Tempo Travellers,200
+347,Thiruvalluvar Statue,SUVs,200
+348,Thiruvalluvar Statue,Vans,200
+349,Thiruvalluvar Statue,Minibuses,200
+350,Thiruvalluvar Statue,Motorcycles and Scooters,200
+351,Thiruvalluvar Statue,Luxury Cars,200
+352,Padmanabhapuram Palace,Sedan,200
+353,Padmanabhapuram Palace,Tempo Travellers,200
+354,Padmanabhapuram Palace,SUVs,200
+355,Padmanabhapuram Palace,Vans,200
+356,Padmanabhapuram Palace,Minibuses,200
+357,Padmanabhapuram Palace,Motorcycles and Scooters,200
+358,Padmanabhapuram Palace,Luxury Cars,200
+359,Padmanabhapuram Palace,Sedan,200
+360,Padmanabhapuram Palace,Tempo Travellers,200
+361,Padmanabhapuram Palace,SUVs,200
+362,Padmanabhapuram Palace,Vans,200
+363,Padmanabhapuram Palace,Minibuses,200
+364,Padmanabhapuram Palace,Motorcycles and Scooters,200
+365,Padmanabhapuram Palace,Luxury Cars,200
+366,Mahatma Gandhi Mandapam,Sedan,200
+367,Mahatma Gandhi Mandapam,Tempo Travellers,200
+368,Mahatma Gandhi Mandapam,SUVs,200
+369,Mahatma Gandhi Mandapam,Vans,200
+370,Mahatma Gandhi Mandapam,Minibuses,200
+371,Mahatma Gandhi Mandapam,Motorcycles and Scooters,200
+372,Mahatma Gandhi Mandapam,Luxury Cars,200
+373,Vattakottai Fort,Sedan,200
+374,Vattakottai Fort,Tempo Travellers,200
+375,Vattakottai Fort,SUVs,200
+376,Vattakottai Fort,Vans,200
+377,Vattakottai Fort,Minibuses,200
+378,Vattakottai Fort,Motorcycles and Scooters,200
+379,Vattakottai Fort,Luxury Cars,200
+380,Our Lady Of Ransom Church,Sedan,200
+381,Our Lady Of Ransom Church,Tempo Travellers,200
+382,Our Lady Of Ransom Church,SUVs,200
+383,Our Lady Of Ransom Church,Vans,200
+384,Our Lady Of Ransom Church,Minibuses,200
+385,Our Lady Of Ransom Church,Motorcycles and Scooters,200
+386,Our Lady Of Ransom Church,Luxury Cars,200
+387,Mathur Aqueduct,Sedan,200
+388,Mathur Aqueduct,Tempo Travellers,200
+389,Mathur Aqueduct,SUVs,200
+390,Mathur Aqueduct,Vans,200
+391,Mathur Aqueduct,Minibuses,200
+392,Mathur Aqueduct,Motorcycles and Scooters,200
+393,Mathur Aqueduct,Luxury Cars,200
+394,Keeladi museum,Sedan,200
+395,Keeladi museum,Tempo Travellers,200
+396,Keeladi museum,SUVs,200
+397,Keeladi museum,Vans,200
+398,Keeladi museum,Minibuses,200
+399,Keeladi museum,Motorcycles and Scooters,200
+400,Keeladi museum,Luxury Cars,200
+401,Brihadeeswara Temple,Sedan,200
+402,Brihadeeswara Temple,Tempo Travellers,200
+403,Brihadeeswara Temple,SUVs,200
+404,Brihadeeswara Temple,Vans,200
+405,Brihadeeswara Temple,Minibuses,200
+406,Brihadeeswara Temple,Motorcycles and Scooters,200
+407,Brihadeeswara Temple,Luxury Cars,200
+408,Thanjavur Maratha Palace,Sedan,200
+409,Thanjavur Maratha Palace,Tempo Travellers,200
+410,Thanjavur Maratha Palace,SUVs,200
+411,Thanjavur Maratha Palace,Vans,200
+412,Thanjavur Maratha Palace,Minibuses,200
+413,Thanjavur Maratha Palace,Motorcycles and Scooters,200
+414,Thanjavur Maratha Palace,Luxury Cars,200
+415,Sri Kamakshi Amman Temple,Sedan,200
+416,Sri Kamakshi Amman Temple,Tempo Travellers,200
+417,Sri Kamakshi Amman Temple,SUVs,200
+418,Sri Kamakshi Amman Temple,Vans,200
+419,Sri Kamakshi Amman Temple,Minibuses,200
+420,Sri Kamakshi Amman Temple,Motorcycles and Scooters,200
+421,Sri Kamakshi Amman Temple,Luxury Cars,200
+422,Kailasanathar Temple,Sedan,200
+423,Kailasanathar Temple,Tempo Travellers,200
+424,Kailasanathar Temple,SUVs,200
+425,Kailasanathar Temple,Vans,200
+426,Kailasanathar Temple,Minibuses,200
+427,Kailasanathar Temple,Motorcycles and Scooters,200
+428,Kailasanathar Temple,Luxury Cars,200
+429,Varadharaja Perumal Temple,Sedan,200
+430,Varadharaja Perumal Temple,Tempo Travellers,200
+431,Varadharaja Perumal Temple,SUVs,200
+432,Varadharaja Perumal Temple,Vans,200
+433,Varadharaja Perumal Temple,Minibuses,200
+434,Varadharaja Perumal Temple,Motorcycles and Scooters,200
+435,Varadharaja Perumal Temple,Luxury Cars,200
+436,Ekambaranathar Temple,Sedan,200
+437,Ekambaranathar Temple,Tempo Travellers,200
+438,Ekambaranathar Temple,SUVs,200
+439,Ekambaranathar Temple,Vans,200
+440,Ekambaranathar Temple,Minibuses,200
+441,Ekambaranathar Temple,Motorcycles and Scooters,200
+442,Ekambaranathar Temple,Luxury Cars,200
+443,Arunachaleswarar Temple,Sedan,200
+444,Arunachaleswarar Temple,Tempo Travellers,200
+445,Arunachaleswarar Temple,SUVs,200
+446,Arunachaleswarar Temple,Vans,200
+447,Arunachaleswarar Temple,Minibuses,200
+448,Arunachaleswarar Temple,Motorcycles and Scooters,200
+449,Arunachaleswarar Temple,Luxury Cars,200
+450,Thiruchendur Murugan Temple,Sedan,200
+451,Thiruchendur Murugan Temple,Tempo Travellers,200
+452,Thiruchendur Murugan Temple,SUVs,200
+453,Thiruchendur Murugan Temple,Vans,200
+454,Thiruchendur Murugan Temple,Minibuses,200
+455,Thiruchendur Murugan Temple,Motorcycles and Scooters,200
+456,Thiruchendur Murugan Temple,Luxury Cars,200
+457,Palani murugan temple,Sedan,200
+458,Palani murugan temple,Tempo Travellers,200
+459,Palani murugan temple,SUVs,200
+460,Palani murugan temple,Vans,200
+461,Palani murugan temple,Minibuses,200
+462,Palani murugan temple,Motorcycles and Scooters,200
+463,Palani murugan temple,Luxury Cars,200
+464,Arulmigu Swamimalai Swaminatha Swamy Temple,Sedan,200
+465,Arulmigu Swamimalai Swaminatha Swamy Temple,Tempo Travellers,200
+466,Arulmigu Swamimalai Swaminatha Swamy Temple,SUVs,200
+467,Arulmigu Swamimalai Swaminatha Swamy Temple,Vans,200
+468,Arulmigu Swamimalai Swaminatha Swamy Temple,Minibuses,200
+469,Arulmigu Swamimalai Swaminatha Swamy Temple,Motorcycles and Scooters,200
+470,Arulmigu Swamimalai Swaminatha Swamy Temple,Luxury Cars,200
+471,Arulmigu Thiruthani Murugan Temple,Sedan,200
+472,Arulmigu Thiruthani Murugan Temple,Tempo Travellers,200
+473,Arulmigu Thiruthani Murugan Temple,SUVs,200
+474,Arulmigu Thiruthani Murugan Temple,Vans,200
+475,Arulmigu Thiruthani Murugan Temple,Minibuses,200
+476,Arulmigu Thiruthani Murugan Temple,Motorcycles and Scooters,200
+477,Arulmigu Thiruthani Murugan Temple,Luxury Cars,200
+478,Palamuthircholai Murugan Temple,Sedan,200
+479,Palamuthircholai Murugan Temple,Tempo Travellers,200
+480,Palamuthircholai Murugan Temple,SUVs,200
+481,Palamuthircholai Murugan Temple,Vans,200
+482,Palamuthircholai Murugan Temple,Minibuses,200
+483,Palamuthircholai Murugan Temple,Motorcycles and Scooters,200
+484,Palamuthircholai Murugan Temple,Luxury Cars,200
+485,Tiruchirapalli Rock Fort Temple,Sedan,200
+486,Tiruchirapalli Rock Fort Temple,Tempo Travellers,200
+487,Tiruchirapalli Rock Fort Temple,SUVs,200
+488,Tiruchirapalli Rock Fort Temple,Vans,200
+489,Tiruchirapalli Rock Fort Temple,Minibuses,200
+490,Tiruchirapalli Rock Fort Temple,Motorcycles and Scooters,200
+491,Tiruchirapalli Rock Fort Temple,Luxury Cars,200
+492,Sri Ranganatha Swamy Temple,Sedan,200
+493,Sri Ranganatha Swamy Temple,Tempo Travellers,200
+494,Sri Ranganatha Swamy Temple,SUVs,200
+495,Sri Ranganatha Swamy Temple,Vans,200
+496,Sri Ranganatha Swamy Temple,Minibuses,200
+497,Sri Ranganatha Swamy Temple,Motorcycles and Scooters,200
+498,Sri Ranganatha Swamy Temple,Luxury Cars,200
+499,Kodaikanal Lake,Sedan,200
+500,Kodaikanal Lake,Tempo Travellers,200
+501,Kodaikanal Lake,SUVs,200
+502,Kodaikanal Lake,Vans,200
+503,Kodaikanal Lake,Minibuses,200
+504,Kodaikanal Lake,Motorcycles and Scooters,200
+505,Kodaikanal Lake,Luxury Cars,200
+506,Bryant Park,Sedan,200
+507,Bryant Park,Tempo Travellers,200
+508,Bryant Park,SUVs,200
+509,Bryant Park,Vans,200
+510,Bryant Park,Minibuses,200
+511,Bryant Park,Motorcycles and Scooters,200
+512,Bryant Park,Luxury Cars,200
+513,Coaker&#039;s Walk,Sedan,200
+514,Coaker&#039;s Walk,Tempo Travellers,200
+515,Coaker&#039;s Walk,SUVs,200
+516,Coaker&#039;s Walk,Vans,200
+517,Coaker&#039;s Walk,Minibuses,200
+518,Coaker&#039;s Walk,Motorcycles and Scooters,200
+519,Coaker&#039;s Walk,Luxury Cars,200
+520,Tiruvanaikovil Arulmigu Jambukeswarar Akilandeswari Temple,Sedan,200
+521,Tiruvanaikovil Arulmigu Jambukeswarar Akilandeswari Temple,Tempo Travellers,200
+522,Tiruvanaikovil Arulmigu Jambukeswarar Akilandeswari Temple,SUVs,200
+523,Tiruvanaikovil Arulmigu Jambukeswarar Akilandeswari Temple,Vans,200
+524,Tiruvanaikovil Arulmigu Jambukeswarar Akilandeswari Temple,Minibuses,200
+525,Tiruvanaikovil Arulmigu Jambukeswarar Akilandeswari Temple,Motorcycles and Scooters,200
+526,Tiruvanaikovil Arulmigu Jambukeswarar Akilandeswari Temple,Luxury Cars,200
+527,Kurinji Andavar temple,Sedan,200
+528,Kurinji Andavar temple,Tempo Travellers,200
+529,Kurinji Andavar temple,SUVs,200
+530,Kurinji Andavar temple,Vans,200
+531,Kurinji Andavar temple,Minibuses,200
+532,Kurinji Andavar temple,Motorcycles and Scooters,200
+533,Kurinji Andavar temple,Luxury Cars,200
+534,Green valley view point,Sedan,200
+535,Green valley view point,Tempo Travellers,200
+536,Green valley view point,SUVs,200
+537,Green valley view point,Vans,200
+538,Green valley view point,Minibuses,200
+539,Green valley view point,Motorcycles and Scooters,200
+540,Green valley view point,Luxury Cars,200
+541,Pillar Rocks Viewpoint,Sedan,200
+542,Pillar Rocks Viewpoint,Tempo Travellers,200
+543,Pillar Rocks Viewpoint,SUVs,200
+544,Pillar Rocks Viewpoint,Vans,200
+545,Pillar Rocks Viewpoint,Minibuses,200
+546,Pillar Rocks Viewpoint,Motorcycles and Scooters,200
+547,Pillar Rocks Viewpoint,Luxury Cars,200
+548,Kallanai Dam,Sedan,200
+549,Kallanai Dam,Tempo Travellers,200
+550,Kallanai Dam,SUVs,200
+551,Kallanai Dam,Vans,200
+552,Kallanai Dam,Minibuses,200
+553,Kallanai Dam,Motorcycles and Scooters,200
+554,Kallanai Dam,Luxury Cars,200
+555,Kallanai Dam,Sedan,200
+556,Kallanai Dam,Tempo Travellers,200
+557,Kallanai Dam,SUVs,200
+558,Kallanai Dam,Vans,200
+559,Kallanai Dam,Minibuses,200
+560,Kallanai Dam,Motorcycles and Scooters,200
+561,Kallanai Dam,Luxury Cars,200
+562,Guna Caves,Sedan,200
+563,Guna Caves,Tempo Travellers,200
+564,Guna Caves,SUVs,200
+565,Guna Caves,Vans,200
+566,Guna Caves,Minibuses,200
+567,Guna Caves,Motorcycles and Scooters,200
+568,Guna Caves,Luxury Cars,200
+569,Isha temple,Sedan,200
+570,Isha temple,Tempo Travellers,200
+571,Isha temple,SUVs,200
+572,Isha temple,Vans,200
+573,Isha temple,Minibuses,200
+574,Isha temple,Motorcycles and Scooters,200
+575,Isha temple,Luxury Cars,200
+576,Pine Forest,Sedan,200
+577,Pine Forest,Tempo Travellers,200
+578,Pine Forest,SUVs,200
+579,Pine Forest,Vans,200
+580,Pine Forest,Minibuses,200
+581,Pine Forest,Motorcycles and Scooters,200
+582,Pine Forest,Luxury Cars,200
+583,Suriyanar Koil Temple (Sun Temple),Sedan,200
+584,Suriyanar Koil Temple (Sun Temple),Tempo Travellers,200
+585,Suriyanar Koil Temple (Sun Temple),SUVs,200
+586,Suriyanar Koil Temple (Sun Temple),Vans,200
+587,Suriyanar Koil Temple (Sun Temple),Minibuses,200
+588,Suriyanar Koil Temple (Sun Temple),Motorcycles and Scooters,200
+589,Suriyanar Koil Temple (Sun Temple),Luxury Cars,200
+590,Mior Point,Sedan,200
+591,Mior Point,Tempo Travellers,200
+592,Mior Point,SUVs,200
+593,Mior Point,Vans,200
+594,Mior Point,Minibuses,200
+595,Mior Point,Motorcycles and Scooters,200
+596,Mior Point,Luxury Cars,200
+597,Sri Naganathaswamy Temple (Ketu Temple),Sedan,200
+598,Sri Naganathaswamy Temple (Ketu Temple),Tempo Travellers,200
+599,Sri Naganathaswamy Temple (Ketu Temple),SUVs,200
+600,Sri Naganathaswamy Temple (Ketu Temple),Vans,200
+601,Sri Naganathaswamy Temple (Ketu Temple),Minibuses,200
+602,Sri Naganathaswamy Temple (Ketu Temple),Motorcycles and Scooters,200
+603,Sri Naganathaswamy Temple (Ketu Temple),Luxury Cars,200
+604,Dolphin&#039;s Nose,Sedan,200
+605,Dolphin&#039;s Nose,Tempo Travellers,200
+606,Dolphin&#039;s Nose,SUVs,200
+607,Dolphin&#039;s Nose,Vans,200
+608,Dolphin&#039;s Nose,Minibuses,200
+609,Dolphin&#039;s Nose,Motorcycles and Scooters,200
+610,Dolphin&#039;s Nose,Luxury Cars,200
+611,Thiruvenkadu Sweathaaranyeshwarar Temple (Mercury Temple),Sedan,200
+612,Thiruvenkadu Sweathaaranyeshwarar Temple (Mercury Temple),Tempo Travellers,200
+613,Thiruvenkadu Sweathaaranyeshwarar Temple (Mercury Temple),SUVs,200
+614,Thiruvenkadu Sweathaaranyeshwarar Temple (Mercury Temple),Vans,200
+615,Thiruvenkadu Sweathaaranyeshwarar Temple (Mercury Temple),Minibuses,200
+616,Thiruvenkadu Sweathaaranyeshwarar Temple (Mercury Temple),Motorcycles and Scooters,200
+617,Thiruvenkadu Sweathaaranyeshwarar Temple (Mercury Temple),Luxury Cars,200
+618,Vaitheeswaran Koil (Mars Temple),Sedan,200
+619,Vaitheeswaran Koil (Mars Temple),Tempo Travellers,200
+620,Vaitheeswaran Koil (Mars Temple),SUVs,200
+621,Vaitheeswaran Koil (Mars Temple),Vans,200
+622,Vaitheeswaran Koil (Mars Temple),Minibuses,200
+623,Vaitheeswaran Koil (Mars Temple),Motorcycles and Scooters,200
+624,Vaitheeswaran Koil (Mars Temple),Luxury Cars,200
+625,Wax Museum,Sedan,200
+626,Wax Museum,Tempo Travellers,200
+627,Wax Museum,SUVs,200
+628,Wax Museum,Vans,200
+629,Wax Museum,Minibuses,200
+630,Wax Museum,Motorcycles and Scooters,200
+631,Wax Museum,Luxury Cars,200
+632,Berijam Lake,Sedan,200
+633,Berijam Lake,Tempo Travellers,200
+634,Berijam Lake,SUVs,200
+635,Berijam Lake,Vans,200
+636,Berijam Lake,Minibuses,200
+637,Berijam Lake,Motorcycles and Scooters,200
+638,Berijam Lake,Luxury Cars,200
+639,Botanical Garden,Sedan,200
+640,Botanical Garden,Tempo Travellers,200
+641,Botanical Garden,SUVs,200
+642,Botanical Garden,Vans,200
+643,Botanical Garden,Minibuses,200
+644,Botanical Garden,Motorcycles and Scooters,200
+645,Botanical Garden,Luxury Cars,200
+646,Government Botanical Garden,Sedan,200
+647,Government Botanical Garden,Tempo Travellers,200
+648,Government Botanical Garden,SUVs,200
+649,Government Botanical Garden,Vans,200
+650,Government Botanical Garden,Minibuses,200
+651,Government Botanical Garden,Motorcycles and Scooters,200
+652,Government Botanical Garden,Luxury Cars,200
+653,Rose Garden,Sedan,200
+654,Rose Garden,Tempo Travellers,200
+655,Rose Garden,SUVs,200
+656,Rose Garden,Vans,200
+657,Rose Garden,Minibuses,200
+658,Rose Garden,Motorcycles and Scooters,200
+659,Rose Garden,Luxury Cars,200
+660,Tea Museum,Sedan,200
+661,Tea Museum,Tempo Travellers,200
+662,Tea Museum,SUVs,200
+663,Tea Museum,Vans,200
+664,Tea Museum,Minibuses,200
+665,Tea Museum,Motorcycles and Scooters,200
+666,Tea Museum,Luxury Cars,200
+667,Toy Train Railway Station Ooty,Sedan,200
+668,Toy Train Railway Station Ooty,Tempo Travellers,200
+669,Toy Train Railway Station Ooty,SUVs,200
+670,Toy Train Railway Station Ooty,Vans,200
+671,Toy Train Railway Station Ooty,Minibuses,200
+672,Toy Train Railway Station Ooty,Motorcycles and Scooters,200
+673,Toy Train Railway Station Ooty,Luxury Cars,200
+674,Ooty Lake,Sedan,200
+675,Ooty Lake,Tempo Travellers,200
+676,Ooty Lake,SUVs,200
+677,Ooty Lake,Vans,200
+678,Ooty Lake,Minibuses,200
+679,Ooty Lake,Motorcycles and Scooters,200
+680,Ooty Lake,Luxury Cars,200
+681,Doddabetta Peak,Sedan,200
+682,Doddabetta Peak,Tempo Travellers,200
+683,Doddabetta Peak,SUVs,200
+684,Doddabetta Peak,Vans,200
+685,Doddabetta Peak,Minibuses,200
+686,Doddabetta Peak,Motorcycles and Scooters,200
+687,Doddabetta Peak,Luxury Cars,200
+688,Mudumalai National Park,Sedan,200
+689,Mudumalai National Park,Tempo Travellers,200
+690,Mudumalai National Park,SUVs,200
+691,Mudumalai National Park,Vans,200
+692,Mudumalai National Park,Minibuses,200
+693,Mudumalai National Park,Motorcycles and Scooters,200
+694,Mudumalai National Park,Luxury Cars,200
+695,Pykara Waterfalls,Sedan,200
+696,Pykara Waterfalls,Tempo Travellers,200
+697,Pykara Waterfalls,SUVs,200
+698,Pykara Waterfalls,Vans,200
+699,Pykara Waterfalls,Minibuses,200
+700,Pykara Waterfalls,Motorcycles and Scooters,200
+701,Pykara Waterfalls,Luxury Cars,200
+702,Sim&#039;s Park,Sedan,200
+703,Sim&#039;s Park,Tempo Travellers,200
+704,Sim&#039;s Park,SUVs,200
+705,Sim&#039;s Park,Vans,200
+706,Sim&#039;s Park,Minibuses,200
+707,Sim&#039;s Park,Motorcycles and Scooters,200
+708,Sim&#039;s Park,Luxury Cars,200
+709,Lamb&#039;s Rock,Sedan,200
+710,Lamb&#039;s Rock,Tempo Travellers,200
+711,Lamb&#039;s Rock,SUVs,200
+712,Lamb&#039;s Rock,Vans,200
+713,Lamb&#039;s Rock,Minibuses,200
+714,Lamb&#039;s Rock,Motorcycles and Scooters,200
+715,Lamb&#039;s Rock,Luxury Cars,200
+716,Dolphin&#039;s Nose Coonoor,Sedan,200
+717,Dolphin&#039;s Nose Coonoor,Tempo Travellers,200
+718,Dolphin&#039;s Nose Coonoor,SUVs,200
+719,Dolphin&#039;s Nose Coonoor,Vans,200
+720,Dolphin&#039;s Nose Coonoor,Minibuses,200
+721,Dolphin&#039;s Nose Coonoor,Motorcycles and Scooters,200
+722,Dolphin&#039;s Nose Coonoor,Luxury Cars,200
+723,Golden Temple,Sedan,200
+724,Golden Temple,Tempo Travellers,200
+725,Golden Temple,SUVs,200
+726,Golden Temple,Vans,200
+727,Golden Temple,Minibuses,200
+728,Golden Temple,Motorcycles and Scooters,200
+729,Golden Temple,Luxury Cars,200
+730,SHRI DHARBARANYESWARASWAMY TEMPLE (SATURN TEMPLE),Sedan,200
+731,SHRI DHARBARANYESWARASWAMY TEMPLE (SATURN TEMPLE),Tempo Travellers,200
+732,SHRI DHARBARANYESWARASWAMY TEMPLE (SATURN TEMPLE),SUVs,200
+733,SHRI DHARBARANYESWARASWAMY TEMPLE (SATURN TEMPLE),Vans,200
+734,SHRI DHARBARANYESWARASWAMY TEMPLE (SATURN TEMPLE),Minibuses,200
+735,SHRI DHARBARANYESWARASWAMY TEMPLE (SATURN TEMPLE),Motorcycles and Scooters,200
+736,SHRI DHARBARANYESWARASWAMY TEMPLE (SATURN TEMPLE),Luxury Cars,200
+737,Shri Kailasanathar Temple (Moon Temple),Sedan,200
+738,Shri Kailasanathar Temple (Moon Temple),Tempo Travellers,200
+739,Shri Kailasanathar Temple (Moon Temple),SUVs,200
+740,Shri Kailasanathar Temple (Moon Temple),Vans,200
+741,Shri Kailasanathar Temple (Moon Temple),Minibuses,200
+742,Shri Kailasanathar Temple (Moon Temple),Motorcycles and Scooters,200
+743,Shri Kailasanathar Temple (Moon Temple),Luxury Cars,200
+744,Arulmigu Abathsagayeswarar Temple (Jupiter Temple),Sedan,200
+745,Arulmigu Abathsagayeswarar Temple (Jupiter Temple),Tempo Travellers,200
+746,Arulmigu Abathsagayeswarar Temple (Jupiter Temple),SUVs,200
+747,Arulmigu Abathsagayeswarar Temple (Jupiter Temple),Vans,200
+748,Arulmigu Abathsagayeswarar Temple (Jupiter Temple),Minibuses,200
+749,Arulmigu Abathsagayeswarar Temple (Jupiter Temple),Motorcycles and Scooters,200
+750,Arulmigu Abathsagayeswarar Temple (Jupiter Temple),Luxury Cars,200
+751,Thirunageswaram Naganatha Samy Temple (Rahu Temple),Sedan,200
+752,Thirunageswaram Naganatha Samy Temple (Rahu Temple),Tempo Travellers,200
+753,Thirunageswaram Naganatha Samy Temple (Rahu Temple),SUVs,200
+754,Thirunageswaram Naganatha Samy Temple (Rahu Temple),Vans,200
+755,Thirunageswaram Naganatha Samy Temple (Rahu Temple),Minibuses,200
+756,Thirunageswaram Naganatha Samy Temple (Rahu Temple),Motorcycles and Scooters,200
+757,Thirunageswaram Naganatha Samy Temple (Rahu Temple),Luxury Cars,200
+758,Vellore Fort,Sedan,200
+759,Vellore Fort,Tempo Travellers,200
+760,Vellore Fort,SUVs,200
+761,Vellore Fort,Vans,200
+762,Vellore Fort,Minibuses,200
+763,Vellore Fort,Motorcycles and Scooters,200
+764,Vellore Fort,Luxury Cars,200
+765,Sri Agneeswarar Temple (Venus Temple),Sedan,200
+766,Sri Agneeswarar Temple (Venus Temple),Tempo Travellers,200
+767,Sri Agneeswarar Temple (Venus Temple),SUVs,200
+768,Sri Agneeswarar Temple (Venus Temple),Vans,200
+769,Sri Agneeswarar Temple (Venus Temple),Minibuses,200
+770,Sri Agneeswarar Temple (Venus Temple),Motorcycles and Scooters,200
+771,Sri Agneeswarar Temple (Venus Temple),Luxury Cars,200
+772,Courtallam water Falls,Sedan,200
+773,Courtallam water Falls,Tempo Travellers,200
+774,Courtallam water Falls,SUVs,200
+775,Courtallam water Falls,Vans,200
+776,Courtallam water Falls,Minibuses,200
+777,Courtallam water Falls,Motorcycles and Scooters,200
+778,Courtallam water Falls,Luxury Cars,200
+779,Bangalore Palace,Sedan,200
+780,Bangalore Palace,Tempo Travellers,200
+781,Bangalore Palace,SUVs,200
+782,Bangalore Palace,Vans,200
+783,Bangalore Palace,Minibuses,200
+784,Bangalore Palace,Motorcycles and Scooters,200
+785,Bangalore Palace,Luxury Cars,200
+786,Bull Temple,Sedan,200
+787,Bull Temple,Tempo Travellers,200
+788,Bull Temple,SUVs,200
+789,Bull Temple,Vans,200
+790,Bull Temple,Minibuses,200
+791,Bull Temple,Motorcycles and Scooters,200
+792,Bull Temple,Luxury Cars,200
+793,Cubbon Park,Sedan,200
+794,Cubbon Park,Tempo Travellers,200
+795,Cubbon Park,SUVs,200
+796,Cubbon Park,Vans,200
+797,Cubbon Park,Minibuses,200
+798,Cubbon Park,Motorcycles and Scooters,200
+799,Cubbon Park,Luxury Cars,200
+800,Government Museum Bangalore,Sedan,200
+801,Government Museum Bangalore,Tempo Travellers,200
+802,Government Museum Bangalore,SUVs,200
+803,Government Museum Bangalore,Vans,200
+804,Government Museum Bangalore,Minibuses,200
+805,Government Museum Bangalore,Motorcycles and Scooters,200
+806,Government Museum Bangalore,Luxury Cars,200
+807,HAL Aerospace Museum Bangalore,Sedan,200
+808,HAL Aerospace Museum Bangalore,Tempo Travellers,200
+809,HAL Aerospace Museum Bangalore,SUVs,200
+810,HAL Aerospace Museum Bangalore,Vans,200
+811,HAL Aerospace Museum Bangalore,Minibuses,200
+812,HAL Aerospace Museum Bangalore,Motorcycles and Scooters,200
+813,HAL Aerospace Museum Bangalore,Luxury Cars,200
+814,ISKCON Temple,Sedan,200
+815,ISKCON Temple,Tempo Travellers,200
+816,ISKCON Temple,SUVs,200
+817,ISKCON Temple,Vans,200
+818,ISKCON Temple,Minibuses,200
+819,ISKCON Temple,Motorcycles and Scooters,200
+820,ISKCON Temple,Luxury Cars,200
+821,Lalbagh Botanical Garden,Sedan,200
+822,Lalbagh Botanical Garden,Tempo Travellers,200
+823,Lalbagh Botanical Garden,SUVs,200
+824,Lalbagh Botanical Garden,Vans,200
+825,Lalbagh Botanical Garden,Minibuses,200
+826,Lalbagh Botanical Garden,Motorcycles and Scooters,200
+827,Lalbagh Botanical Garden,Luxury Cars,200
+828,Venkatappa Art Gallery,Sedan,200
+829,Venkatappa Art Gallery,Tempo Travellers,200
+830,Venkatappa Art Gallery,SUVs,200
+831,Venkatappa Art Gallery,Vans,200
+832,Venkatappa Art Gallery,Minibuses,200
+833,Venkatappa Art Gallery,Motorcycles and Scooters,200
+834,Venkatappa Art Gallery,Luxury Cars,200
+835,Ulsoor Lake,Sedan,200
+836,Ulsoor Lake,Tempo Travellers,200
+837,Ulsoor Lake,SUVs,200
+838,Ulsoor Lake,Vans,200
+839,Ulsoor Lake,Minibuses,200
+840,Ulsoor Lake,Motorcycles and Scooters,200
+841,Ulsoor Lake,Luxury Cars,200
+842,Vidhana Soudha,Sedan,200
+843,Vidhana Soudha,Tempo Travellers,200
+844,Vidhana Soudha,SUVs,200
+845,Vidhana Soudha,Vans,200
+846,Vidhana Soudha,Minibuses,200
+847,Vidhana Soudha,Motorcycles and Scooters,200
+848,Vidhana Soudha,Luxury Cars,200
+849,Tipu Sultan&#039;s Summer Palace,Sedan,200
+850,Tipu Sultan&#039;s Summer Palace,Tempo Travellers,200
+851,Tipu Sultan&#039;s Summer Palace,SUVs,200
+852,Tipu Sultan&#039;s Summer Palace,Vans,200
+853,Tipu Sultan&#039;s Summer Palace,Minibuses,200
+854,Tipu Sultan&#039;s Summer Palace,Motorcycles and Scooters,200
+855,Tipu Sultan&#039;s Summer Palace,Luxury Cars,200
+856,Manjarabad Fort,Sedan,200
+857,Manjarabad Fort,Tempo Travellers,200
+858,Manjarabad Fort,SUVs,200
+859,Manjarabad Fort,Vans,200
+860,Manjarabad Fort,Minibuses,200
+861,Manjarabad Fort,Motorcycles and Scooters,200
+862,Manjarabad Fort,Luxury Cars,200
+863,Mysore Palace,Sedan,200
+864,Mysore Palace,Tempo Travellers,200
+865,Mysore Palace,SUVs,200
+866,Mysore Palace,Vans,200
+867,Mysore Palace,Minibuses,200
+868,Mysore Palace,Motorcycles and Scooters,200
+869,Mysore Palace,Luxury Cars,200
+870,Brindavan Gardens,Sedan,200
+871,Brindavan Gardens,Tempo Travellers,200
+872,Brindavan Gardens,SUVs,200
+873,Brindavan Gardens,Vans,200
+874,Brindavan Gardens,Minibuses,200
+875,Brindavan Gardens,Motorcycles and Scooters,200
+876,Brindavan Gardens,Luxury Cars,200
+877,Chamundeshwari Temple,Sedan,200
+878,Chamundeshwari Temple,Tempo Travellers,200
+879,Chamundeshwari Temple,SUVs,200
+880,Chamundeshwari Temple,Vans,200
+881,Chamundeshwari Temple,Minibuses,200
+882,Chamundeshwari Temple,Motorcycles and Scooters,200
+883,Chamundeshwari Temple,Luxury Cars,200
+884,Mysore Railway Museum,Sedan,200
+885,Mysore Railway Museum,Tempo Travellers,200
+886,Mysore Railway Museum,SUVs,200
+887,Mysore Railway Museum,Vans,200
+888,Mysore Railway Museum,Minibuses,200
+889,Mysore Railway Museum,Motorcycles and Scooters,200
+890,Mysore Railway Museum,Luxury Cars,200
+891,Mysore Zoo,Sedan,200
+892,Mysore Zoo,Tempo Travellers,200
+893,Mysore Zoo,SUVs,200
+894,Mysore Zoo,Vans,200
+895,Mysore Zoo,Minibuses,200
+896,Mysore Zoo,Motorcycles and Scooters,200
+897,Mysore Zoo,Luxury Cars,200
+898,St. Philomena&#039;s Cathedral Church,Sedan,200
+899,St. Philomena&#039;s Cathedral Church,Tempo Travellers,200
+900,St. Philomena&#039;s Cathedral Church,SUVs,200
+901,St. Philomena&#039;s Cathedral Church,Vans,200
+902,St. Philomena&#039;s Cathedral Church,Minibuses,200
+903,St. Philomena&#039;s Cathedral Church,Motorcycles and Scooters,200
+904,St. Philomena&#039;s Cathedral Church,Luxury Cars,200
+905,Nagarahole Tiger Reserve,Sedan,200
+906,Nagarahole Tiger Reserve,Tempo Travellers,200
+907,Nagarahole Tiger Reserve,SUVs,200
+908,Nagarahole Tiger Reserve,Vans,200
+909,Nagarahole Tiger Reserve,Minibuses,200
+910,Nagarahole Tiger Reserve,Motorcycles and Scooters,200
+911,Nagarahole Tiger Reserve,Luxury Cars,200
+912,Mysore Sand Sculpture Museum,Sedan,200
+913,Mysore Sand Sculpture Museum,Tempo Travellers,200
+914,Mysore Sand Sculpture Museum,SUVs,200
+915,Mysore Sand Sculpture Museum,Vans,200
+916,Mysore Sand Sculpture Museum,Minibuses,200
+917,Mysore Sand Sculpture Museum,Motorcycles and Scooters,200
+918,Mysore Sand Sculpture Museum,Luxury Cars,200
+919,Sri Ranganathaswamy Temple,Sedan,200
+920,Sri Ranganathaswamy Temple,Tempo Travellers,200
+921,Sri Ranganathaswamy Temple,SUVs,200
+922,Sri Ranganathaswamy Temple,Vans,200
+923,Sri Ranganathaswamy Temple,Minibuses,200
+924,Sri Ranganathaswamy Temple,Motorcycles and Scooters,200
+925,Sri Ranganathaswamy Temple,Luxury Cars,200
+926,Tipu Sultan Fort,Sedan,200
+927,Tipu Sultan Fort,Tempo Travellers,200
+928,Tipu Sultan Fort,SUVs,200
+929,Tipu Sultan Fort,Vans,200
+930,Tipu Sultan Fort,Minibuses,200
+931,Tipu Sultan Fort,Motorcycles and Scooters,200
+932,Tipu Sultan Fort,Luxury Cars,200
+933,Tombs of Tipu Sultan &amp; Hyder Ali (Gumbaz),Sedan,200
+934,Tombs of Tipu Sultan &amp; Hyder Ali (Gumbaz),Tempo Travellers,200
+935,Tombs of Tipu Sultan &amp; Hyder Ali (Gumbaz),SUVs,200
+936,Tombs of Tipu Sultan &amp; Hyder Ali (Gumbaz),Vans,200
+937,Tombs of Tipu Sultan &amp; Hyder Ali (Gumbaz),Minibuses,200
+938,Tombs of Tipu Sultan &amp; Hyder Ali (Gumbaz),Motorcycles and Scooters,200
+939,Tombs of Tipu Sultan &amp; Hyder Ali (Gumbaz),Luxury Cars,200
+940,Abbey Falls Coorg,Sedan,200
+941,Abbey Falls Coorg,Tempo Travellers,200
+942,Abbey Falls Coorg,SUVs,200
+943,Abbey Falls Coorg,Vans,200
+944,Abbey Falls Coorg,Minibuses,200
+945,Abbey Falls Coorg,Motorcycles and Scooters,200
+946,Abbey Falls Coorg,Luxury Cars,200
+947,Bhagamandala Triveni Sangam,Sedan,200
+948,Bhagamandala Triveni Sangam,Tempo Travellers,200
+949,Bhagamandala Triveni Sangam,SUVs,200
+950,Bhagamandala Triveni Sangam,Vans,200
+951,Bhagamandala Triveni Sangam,Minibuses,200
+952,Bhagamandala Triveni Sangam,Motorcycles and Scooters,200
+953,Bhagamandala Triveni Sangam,Luxury Cars,200
+954,Dubare Elephant Camp,Sedan,200
+955,Dubare Elephant Camp,Tempo Travellers,200
+956,Dubare Elephant Camp,SUVs,200
+957,Dubare Elephant Camp,Vans,200
+958,Dubare Elephant Camp,Minibuses,200
+959,Dubare Elephant Camp,Motorcycles and Scooters,200
+960,Dubare Elephant Camp,Luxury Cars,200
+961,Tibetan Monastery - Golden Temple,Sedan,200
+962,Tibetan Monastery - Golden Temple,Tempo Travellers,200
+963,Tibetan Monastery - Golden Temple,SUVs,200
+964,Tibetan Monastery - Golden Temple,Vans,200
+965,Tibetan Monastery - Golden Temple,Minibuses,200
+966,Tibetan Monastery - Golden Temple,Motorcycles and Scooters,200
+967,Tibetan Monastery - Golden Temple,Luxury Cars,200
+968,Madikeri Fort Coorg,Sedan,200
+969,Madikeri Fort Coorg,Tempo Travellers,200
+970,Madikeri Fort Coorg,SUVs,200
+971,Madikeri Fort Coorg,Vans,200
+972,Madikeri Fort Coorg,Minibuses,200
+973,Madikeri Fort Coorg,Motorcycles and Scooters,200
+974,Madikeri Fort Coorg,Luxury Cars,200
+975,Omkareshwara Temple Coorg,Sedan,200
+976,Omkareshwara Temple Coorg,Tempo Travellers,200
+977,Omkareshwara Temple Coorg,SUVs,200
+978,Omkareshwara Temple Coorg,Vans,200
+979,Omkareshwara Temple Coorg,Minibuses,200
+980,Omkareshwara Temple Coorg,Motorcycles and Scooters,200
+981,Omkareshwara Temple Coorg,Luxury Cars,200
+982,Raja&#039;s Seat,Sedan,200
+983,Raja&#039;s Seat,Tempo Travellers,200
+984,Raja&#039;s Seat,SUVs,200
+985,Raja&#039;s Seat,Vans,200
+986,Raja&#039;s Seat,Minibuses,200
+987,Raja&#039;s Seat,Motorcycles and Scooters,200
+988,Raja&#039;s Seat,Luxury Cars,200
+989,Talakaveri,Sedan,200
+990,Talakaveri,Tempo Travellers,200
+991,Talakaveri,SUVs,200
+992,Talakaveri,Vans,200
+993,Talakaveri,Minibuses,200
+994,Talakaveri,Motorcycles and Scooters,200
+995,Talakaveri,Luxury Cars,200
+996,Kaveri Nisargadhama Forest Park,Sedan,200
+997,Kaveri Nisargadhama Forest Park,Tempo Travellers,200
+998,Kaveri Nisargadhama Forest Park,SUVs,200
+999,Kaveri Nisargadhama Forest Park,Vans,200
+1000,Kaveri Nisargadhama Forest Park,Minibuses,200
+1001,Kaveri Nisargadhama Forest Park,Motorcycles and Scooters,200
+1002,Kaveri Nisargadhama Forest Park,Luxury Cars,200
+1003,Pushpagiri Wildlife Sanctuary,Sedan,200
+1004,Pushpagiri Wildlife Sanctuary,Tempo Travellers,200
+1005,Pushpagiri Wildlife Sanctuary,SUVs,200
+1006,Pushpagiri Wildlife Sanctuary,Vans,200
+1007,Pushpagiri Wildlife Sanctuary,Minibuses,200
+1008,Pushpagiri Wildlife Sanctuary,Motorcycles and Scooters,200
+1009,Pushpagiri Wildlife Sanctuary,Luxury Cars,200
+1010,Hebbe Falls,Sedan,200
+1011,Hebbe Falls,Tempo Travellers,200
+1012,Hebbe Falls,SUVs,200
+1013,Hebbe Falls,Vans,200
+1014,Hebbe Falls,Minibuses,200
+1015,Hebbe Falls,Motorcycles and Scooters,200
+1016,Hebbe Falls,Luxury Cars,200
+1017,Mahatobhara Sri Mangaladevi Temple,Sedan,200
+1018,Mahatobhara Sri Mangaladevi Temple,Tempo Travellers,200
+1019,Mahatobhara Sri Mangaladevi Temple,SUVs,200
+1020,Mahatobhara Sri Mangaladevi Temple,Vans,200
+1021,Mahatobhara Sri Mangaladevi Temple,Minibuses,200
+1022,Mahatobhara Sri Mangaladevi Temple,Motorcycles and Scooters,200
+1023,Mahatobhara Sri Mangaladevi Temple,Luxury Cars,200
+1024,Gokarnanatheshwara Temple,Sedan,200
+1025,Gokarnanatheshwara Temple,Tempo Travellers,200
+1026,Gokarnanatheshwara Temple,SUVs,200
+1027,Gokarnanatheshwara Temple,Vans,200
+1028,Gokarnanatheshwara Temple,Minibuses,200
+1029,Gokarnanatheshwara Temple,Motorcycles and Scooters,200
+1030,Gokarnanatheshwara Temple,Luxury Cars,200
+1031,Udupi Shri Krishna Temple,Sedan,200
+1032,Udupi Shri Krishna Temple,Tempo Travellers,200
+1033,Udupi Shri Krishna Temple,SUVs,200
+1034,Udupi Shri Krishna Temple,Vans,200
+1035,Udupi Shri Krishna Temple,Minibuses,200
+1036,Udupi Shri Krishna Temple,Motorcycles and Scooters,200
+1037,Udupi Shri Krishna Temple,Luxury Cars,200
+1038,Sri Kshetra Dharmasthala Manjunatha Swamy Temple,Sedan,200
+1039,Sri Kshetra Dharmasthala Manjunatha Swamy Temple,Tempo Travellers,200
+1040,Sri Kshetra Dharmasthala Manjunatha Swamy Temple,SUVs,200
+1041,Sri Kshetra Dharmasthala Manjunatha Swamy Temple,Vans,200
+1042,Sri Kshetra Dharmasthala Manjunatha Swamy Temple,Minibuses,200
+1043,Sri Kshetra Dharmasthala Manjunatha Swamy Temple,Motorcycles and Scooters,200
+1044,Sri Kshetra Dharmasthala Manjunatha Swamy Temple,Luxury Cars,200
+1045,Hoysaleshwara Temple,Sedan,200
+1046,Hoysaleshwara Temple,Tempo Travellers,200
+1047,Hoysaleshwara Temple,SUVs,200
+1048,Hoysaleshwara Temple,Vans,200
+1049,Hoysaleshwara Temple,Minibuses,200
+1050,Hoysaleshwara Temple,Motorcycles and Scooters,200
+1051,Hoysaleshwara Temple,Luxury Cars,200
+1052,Sri Mookambika Temple,Sedan,200
+1053,Sri Mookambika Temple,Tempo Travellers,200
+1054,Sri Mookambika Temple,SUVs,200
+1055,Sri Mookambika Temple,Vans,200
+1056,Sri Mookambika Temple,Minibuses,200
+1057,Sri Mookambika Temple,Motorcycles and Scooters,200
+1058,Sri Mookambika Temple,Luxury Cars,200
+1059,Shri Mahabaleshwara Temple,Sedan,200
+1060,Shri Mahabaleshwara Temple,Tempo Travellers,200
+1061,Shri Mahabaleshwara Temple,SUVs,200
+1062,Shri Mahabaleshwara Temple,Vans,200
+1063,Shri Mahabaleshwara Temple,Minibuses,200
+1064,Shri Mahabaleshwara Temple,Motorcycles and Scooters,200
+1065,Shri Mahabaleshwara Temple,Luxury Cars,200
+1066,Shri Murudeshwar Shivana Temple,Sedan,200
+1067,Shri Murudeshwar Shivana Temple,Tempo Travellers,200
+1068,Shri Murudeshwar Shivana Temple,SUVs,200
+1069,Shri Murudeshwar Shivana Temple,Vans,200
+1070,Shri Murudeshwar Shivana Temple,Minibuses,200
+1071,Shri Murudeshwar Shivana Temple,Motorcycles and Scooters,200
+1072,Shri Murudeshwar Shivana Temple,Luxury Cars,200
+1073,St. Aloysius Church,Sedan,200
+1074,St. Aloysius Church,Tempo Travellers,200
+1075,St. Aloysius Church,SUVs,200
+1076,St. Aloysius Church,Vans,200
+1077,St. Aloysius Church,Minibuses,200
+1078,St. Aloysius Church,Motorcycles and Scooters,200
+1079,St. Aloysius Church,Luxury Cars,200
+1080,Gommateshwara statue,Sedan,200
+1081,Gommateshwara statue,Tempo Travellers,200
+1082,Gommateshwara statue,SUVs,200
+1083,Gommateshwara statue,Vans,200
+1084,Gommateshwara statue,Minibuses,200
+1085,Gommateshwara statue,Motorcycles and Scooters,200
+1086,Gommateshwara statue,Luxury Cars,200
+1087,Surathkal Beach,Sedan,200
+1088,Surathkal Beach,Tempo Travellers,200
+1089,Surathkal Beach,SUVs,200
+1090,Surathkal Beach,Vans,200
+1091,Surathkal Beach,Minibuses,200
+1092,Surathkal Beach,Motorcycles and Scooters,200
+1093,Surathkal Beach,Luxury Cars,200
+1094,Sri Vidyashankara Temple,Sedan,200
+1095,Sri Vidyashankara Temple,Tempo Travellers,200
+1096,Sri Vidyashankara Temple,SUVs,200
+1097,Sri Vidyashankara Temple,Vans,200
+1098,Sri Vidyashankara Temple,Minibuses,200
+1099,Sri Vidyashankara Temple,Motorcycles and Scooters,200
+1100,Sri Vidyashankara Temple,Luxury Cars,200
+1101,Sri Vidyashankara Temple,Sedan,200
+1102,Sri Vidyashankara Temple,Tempo Travellers,200
+1103,Sri Vidyashankara Temple,SUVs,200
+1104,Sri Vidyashankara Temple,Vans,200
+1105,Sri Vidyashankara Temple,Minibuses,200
+1106,Sri Vidyashankara Temple,Motorcycles and Scooters,200
+1107,Sri Vidyashankara Temple,Luxury Cars,200
+1108,Jog Falls,Sedan,200
+1109,Jog Falls,Tempo Travellers,200
+1110,Jog Falls,SUVs,200
+1111,Jog Falls,Vans,200
+1112,Jog Falls,Minibuses,200
+1113,Jog Falls,Motorcycles and Scooters,200
+1114,Jog Falls,Luxury Cars,200
+1115,Badami Cave,Sedan,200
+1116,Badami Cave,Tempo Travellers,200
+1117,Badami Cave,SUVs,200
+1118,Badami Cave,Vans,200
+1119,Badami Cave,Minibuses,200
+1120,Badami Cave,Motorcycles and Scooters,200
+1121,Badami Cave,Luxury Cars,200
+1122,Virupaksha Temple,Sedan,200
+1123,Virupaksha Temple,Tempo Travellers,200
+1124,Virupaksha Temple,SUVs,200
+1125,Virupaksha Temple,Vans,200
+1126,Virupaksha Temple,Minibuses,200
+1127,Virupaksha Temple,Motorcycles and Scooters,200
+1128,Virupaksha Temple,Luxury Cars,200
+1129,Vijaya Vittala Temple,Sedan,200
+1130,Vijaya Vittala Temple,Tempo Travellers,200
+1131,Vijaya Vittala Temple,SUVs,200
+1132,Vijaya Vittala Temple,Vans,200
+1133,Vijaya Vittala Temple,Minibuses,200
+1134,Vijaya Vittala Temple,Motorcycles and Scooters,200
+1135,Vijaya Vittala Temple,Luxury Cars,200
+1136,Lotus Mahal,Sedan,200
+1137,Lotus Mahal,Tempo Travellers,200
+1138,Lotus Mahal,SUVs,200
+1139,Lotus Mahal,Vans,200
+1140,Lotus Mahal,Minibuses,200
+1141,Lotus Mahal,Motorcycles and Scooters,200
+1142,Lotus Mahal,Luxury Cars,200
+1143,Yantrodharaka Hanuman Temple,Sedan,200
+1144,Yantrodharaka Hanuman Temple,Tempo Travellers,200
+1145,Yantrodharaka Hanuman Temple,SUVs,200
+1146,Yantrodharaka Hanuman Temple,Vans,200
+1147,Yantrodharaka Hanuman Temple,Minibuses,200
+1148,Yantrodharaka Hanuman Temple,Motorcycles and Scooters,200
+1149,Yantrodharaka Hanuman Temple,Luxury Cars,200
+1150,Hampi Bazaar,Sedan,200
+1151,Hampi Bazaar,Tempo Travellers,200
+1152,Hampi Bazaar,SUVs,200
+1153,Hampi Bazaar,Vans,200
+1154,Hampi Bazaar,Minibuses,200
+1155,Hampi Bazaar,Motorcycles and Scooters,200
+1156,Hampi Bazaar,Luxury Cars,200
+1157,Charminar,Sedan,200
+1158,Charminar,Tempo Travellers,200
+1159,Charminar,SUVs,200
+1160,Charminar,Vans,200
+1161,Charminar,Minibuses,200
+1162,Charminar,Motorcycles and Scooters,200
+1163,Charminar,Luxury Cars,200
+1164,Golconda Fort,Sedan,200
+1165,Golconda Fort,Tempo Travellers,200
+1166,Golconda Fort,SUVs,200
+1167,Golconda Fort,Vans,200
+1168,Golconda Fort,Minibuses,200
+1169,Golconda Fort,Motorcycles and Scooters,200
+1170,Golconda Fort,Luxury Cars,200
+1171,Sunset point - Hippie Island,Sedan,200
+1172,Sunset point - Hippie Island,Tempo Travellers,200
+1173,Sunset point - Hippie Island,SUVs,200
+1174,Sunset point - Hippie Island,Vans,200
+1175,Sunset point - Hippie Island,Minibuses,200
+1176,Sunset point - Hippie Island,Motorcycles and Scooters,200
+1177,Sunset point - Hippie Island,Luxury Cars,200
+1178,Salar Jung Museum,Sedan,200
+1179,Salar Jung Museum,Tempo Travellers,200
+1180,Salar Jung Museum,SUVs,200
+1181,Salar Jung Museum,Vans,200
+1182,Salar Jung Museum,Minibuses,200
+1183,Salar Jung Museum,Motorcycles and Scooters,200
+1184,Salar Jung Museum,Luxury Cars,200
+1185,Birla Mandir,Sedan,200
+1186,Birla Mandir,Tempo Travellers,200
+1187,Birla Mandir,SUVs,200
+1188,Birla Mandir,Vans,200
+1189,Birla Mandir,Minibuses,200
+1190,Birla Mandir,Motorcycles and Scooters,200
+1191,Birla Mandir,Luxury Cars,200
+1192,Queen&#039;s Bath House,Sedan,200
+1193,Queen&#039;s Bath House,Tempo Travellers,200
+1194,Queen&#039;s Bath House,SUVs,200
+1195,Queen&#039;s Bath House,Vans,200
+1196,Queen&#039;s Bath House,Minibuses,200
+1197,Queen&#039;s Bath House,Motorcycles and Scooters,200
+1198,Queen&#039;s Bath House,Luxury Cars,200
+1199,Chowmahalla Palace,Sedan,200
+1200,Chowmahalla Palace,Tempo Travellers,200
+1201,Chowmahalla Palace,SUVs,200
+1202,Chowmahalla Palace,Vans,200
+1203,Chowmahalla Palace,Minibuses,200
+1204,Chowmahalla Palace,Motorcycles and Scooters,200
+1205,Chowmahalla Palace,Luxury Cars,200
+1206,Matanga Hill,Sedan,200
+1207,Matanga Hill,Tempo Travellers,200
+1208,Matanga Hill,SUVs,200
+1209,Matanga Hill,Vans,200
+1210,Matanga Hill,Minibuses,200
+1211,Matanga Hill,Motorcycles and Scooters,200
+1212,Matanga Hill,Luxury Cars,200
+1213,Qutub Shahi Tombs,Sedan,200
+1214,Qutub Shahi Tombs,Tempo Travellers,200
+1215,Qutub Shahi Tombs,SUVs,200
+1216,Qutub Shahi Tombs,Vans,200
+1217,Qutub Shahi Tombs,Minibuses,200
+1218,Qutub Shahi Tombs,Motorcycles and Scooters,200
+1219,Qutub Shahi Tombs,Luxury Cars,200
+1220,Elephant Stables,Sedan,200
+1221,Elephant Stables,Tempo Travellers,200
+1222,Elephant Stables,SUVs,200
+1223,Elephant Stables,Vans,200
+1224,Elephant Stables,Minibuses,200
+1225,Elephant Stables,Motorcycles and Scooters,200
+1226,Elephant Stables,Luxury Cars,200
+1227,Macca Masjid,Sedan,200
+1228,Macca Masjid,Tempo Travellers,200
+1229,Macca Masjid,SUVs,200
+1230,Macca Masjid,Vans,200
+1231,Macca Masjid,Minibuses,200
+1232,Macca Masjid,Motorcycles and Scooters,200
+1233,Macca Masjid,Luxury Cars,200
+1234,Monolithic Bull,Sedan,200
+1235,Monolithic Bull,Tempo Travellers,200
+1236,Monolithic Bull,SUVs,200
+1237,Monolithic Bull,Vans,200
+1238,Monolithic Bull,Minibuses,200
+1239,Monolithic Bull,Motorcycles and Scooters,200
+1240,Monolithic Bull,Luxury Cars,200
+1241,Nehru Zoological Park Hyderabad,Sedan,200
+1242,Nehru Zoological Park Hyderabad,Tempo Travellers,200
+1243,Nehru Zoological Park Hyderabad,SUVs,200
+1244,Nehru Zoological Park Hyderabad,Vans,200
+1245,Nehru Zoological Park Hyderabad,Minibuses,200
+1246,Nehru Zoological Park Hyderabad,Motorcycles and Scooters,200
+1247,Nehru Zoological Park Hyderabad,Luxury Cars,200
+1248,Badavilinga Temple,Sedan,200
+1249,Badavilinga Temple,Tempo Travellers,200
+1250,Badavilinga Temple,SUVs,200
+1251,Badavilinga Temple,Vans,200
+1252,Badavilinga Temple,Minibuses,200
+1253,Badavilinga Temple,Motorcycles and Scooters,200
+1254,Badavilinga Temple,Luxury Cars,200
+1255,B.M. Birla Science Museum,Sedan,200
+1256,B.M. Birla Science Museum,Tempo Travellers,200
+1257,B.M. Birla Science Museum,SUVs,200
+1258,B.M. Birla Science Museum,Vans,200
+1259,B.M. Birla Science Museum,Minibuses,200
+1260,B.M. Birla Science Museum,Motorcycles and Scooters,200
+1261,B.M. Birla Science Museum,Luxury Cars,200
+1262,Zanana Enclosure,Sedan,200
+1263,Zanana Enclosure,Tempo Travellers,200
+1264,Zanana Enclosure,SUVs,200
+1265,Zanana Enclosure,Vans,200
+1266,Zanana Enclosure,Minibuses,200
+1267,Zanana Enclosure,Motorcycles and Scooters,200
+1268,Zanana Enclosure,Luxury Cars,200
+1269,Lakshmi Narasimha Temple,Sedan,200
+1270,Lakshmi Narasimha Temple,Tempo Travellers,200
+1271,Lakshmi Narasimha Temple,SUVs,200
+1272,Lakshmi Narasimha Temple,Vans,200
+1273,Lakshmi Narasimha Temple,Minibuses,200
+1274,Lakshmi Narasimha Temple,Motorcycles and Scooters,200
+1275,Lakshmi Narasimha Temple,Luxury Cars,200
+1276,Daroji Sloth Bear Sanctuary,Sedan,200
+1277,Daroji Sloth Bear Sanctuary,Tempo Travellers,200
+1278,Daroji Sloth Bear Sanctuary,SUVs,200
+1279,Daroji Sloth Bear Sanctuary,Vans,200
+1280,Daroji Sloth Bear Sanctuary,Minibuses,200
+1281,Daroji Sloth Bear Sanctuary,Motorcycles and Scooters,200
+1282,Daroji Sloth Bear Sanctuary,Luxury Cars,200
+1283,Old Palace (Gagan Mahal),Sedan,200
+1284,Old Palace (Gagan Mahal),Tempo Travellers,200
+1285,Old Palace (Gagan Mahal),SUVs,200
+1286,Old Palace (Gagan Mahal),Vans,200
+1287,Old Palace (Gagan Mahal),Minibuses,200
+1288,Old Palace (Gagan Mahal),Motorcycles and Scooters,200
+1289,Old Palace (Gagan Mahal),Luxury Cars,200
+1290,NTR Gardens,Sedan,200
+1291,NTR Gardens,Tempo Travellers,200
+1292,NTR Gardens,SUVs,200
+1293,NTR Gardens,Vans,200
+1294,NTR Gardens,Minibuses,200
+1295,NTR Gardens,Motorcycles and Scooters,200
+1296,NTR Gardens,Luxury Cars,200
+1297,Hemakuta Hill Temples,Sedan,200
+1298,Hemakuta Hill Temples,Tempo Travellers,200
+1299,Hemakuta Hill Temples,SUVs,200
+1300,Hemakuta Hill Temples,Vans,200
+1301,Hemakuta Hill Temples,Minibuses,200
+1302,Hemakuta Hill Temples,Motorcycles and Scooters,200
+1303,Hemakuta Hill Temples,Luxury Cars,200
+1304,Achyutaraya Temple,Sedan,200
+1305,Achyutaraya Temple,Tempo Travellers,200
+1306,Achyutaraya Temple,SUVs,200
+1307,Achyutaraya Temple,Vans,200
+1308,Achyutaraya Temple,Minibuses,200
+1309,Achyutaraya Temple,Motorcycles and Scooters,200
+1310,Achyutaraya Temple,Luxury Cars,200
+1311,Hazara Rama Temple,Sedan,200
+1312,Hazara Rama Temple,Tempo Travellers,200
+1313,Hazara Rama Temple,SUVs,200
+1314,Hazara Rama Temple,Vans,200
+1315,Hazara Rama Temple,Minibuses,200
+1316,Hazara Rama Temple,Motorcycles and Scooters,200
+1317,Hazara Rama Temple,Luxury Cars,200
+1318,Archaeological Museum,Sedan,200
+1319,Archaeological Museum,Tempo Travellers,200
+1320,Archaeological Museum,SUVs,200
+1321,Archaeological Museum,Vans,200
+1322,Archaeological Museum,Minibuses,200
+1323,Archaeological Museum,Motorcycles and Scooters,200
+1324,Archaeological Museum,Luxury Cars,200
+1325,Shree Jagannath Temple,Sedan,200
+1326,Shree Jagannath Temple,Tempo Travellers,200
+1327,Shree Jagannath Temple,SUVs,200
+1328,Shree Jagannath Temple,Vans,200
+1329,Shree Jagannath Temple,Minibuses,200
+1330,Shree Jagannath Temple,Motorcycles and Scooters,200
+1331,Shree Jagannath Temple,Luxury Cars,200
+1332,Prasanna Virupaksha Temple,Sedan,200
+1333,Prasanna Virupaksha Temple,Tempo Travellers,200
+1334,Prasanna Virupaksha Temple,SUVs,200
+1335,Prasanna Virupaksha Temple,Vans,200
+1336,Prasanna Virupaksha Temple,Minibuses,200
+1337,Prasanna Virupaksha Temple,Motorcycles and Scooters,200
+1338,Prasanna Virupaksha Temple,Luxury Cars,200
+1339,Sri Krishna Temple,Sedan,200
+1340,Sri Krishna Temple,Tempo Travellers,200
+1341,Sri Krishna Temple,SUVs,200
+1342,Sri Krishna Temple,Vans,200
+1343,Sri Krishna Temple,Minibuses,200
+1344,Sri Krishna Temple,Motorcycles and Scooters,200
+1345,Sri Krishna Temple,Luxury Cars,200
+1346,Kasu Brahmanandha Reddy National Park,Sedan,200
+1347,Kasu Brahmanandha Reddy National Park,Tempo Travellers,200
+1348,Kasu Brahmanandha Reddy National Park,SUVs,200
+1349,Kasu Brahmanandha Reddy National Park,Vans,200
+1350,Kasu Brahmanandha Reddy National Park,Minibuses,200
+1351,Kasu Brahmanandha Reddy National Park,Motorcycles and Scooters,200
+1352,Kasu Brahmanandha Reddy National Park,Luxury Cars,200
+1353,Kadalekalu Ganesha,Sedan,200
+1354,Kadalekalu Ganesha,Tempo Travellers,200
+1355,Kadalekalu Ganesha,SUVs,200
+1356,Kadalekalu Ganesha,Vans,200
+1357,Kadalekalu Ganesha,Minibuses,200
+1358,Kadalekalu Ganesha,Motorcycles and Scooters,200
+1359,Kadalekalu Ganesha,Luxury Cars,200
+1360,Lumbini Park,Sedan,200
+1361,Lumbini Park,Tempo Travellers,200
+1362,Lumbini Park,SUVs,200
+1363,Lumbini Park,Vans,200
+1364,Lumbini Park,Minibuses,200
+1365,Lumbini Park,Motorcycles and Scooters,200
+1366,Lumbini Park,Luxury Cars,200
+1367,Pushkarani,Sedan,200
+1368,Pushkarani,Tempo Travellers,200
+1369,Pushkarani,SUVs,200
+1370,Pushkarani,Vans,200
+1371,Pushkarani,Minibuses,200
+1372,Pushkarani,Motorcycles and Scooters,200
+1373,Pushkarani,Luxury Cars,200
+1374,Sasivekalu Ganesha,Sedan,200
+1375,Sasivekalu Ganesha,Tempo Travellers,200
+1376,Sasivekalu Ganesha,SUVs,200
+1377,Sasivekalu Ganesha,Vans,200
+1378,Sasivekalu Ganesha,Minibuses,200
+1379,Sasivekalu Ganesha,Motorcycles and Scooters,200
+1380,Sasivekalu Ganesha,Luxury Cars,200
+1381,Ramoji Film City,Sedan,200
+1382,Ramoji Film City,Tempo Travellers,200
+1383,Ramoji Film City,SUVs,200
+1384,Ramoji Film City,Vans,200
+1385,Ramoji Film City,Minibuses,200
+1386,Ramoji Film City,Motorcycles and Scooters,200
+1387,Ramoji Film City,Luxury Cars,200
+1388,Hussain Sagar Lake,Sedan,200
+1389,Hussain Sagar Lake,Tempo Travellers,200
+1390,Hussain Sagar Lake,SUVs,200
+1391,Hussain Sagar Lake,Vans,200
+1392,Hussain Sagar Lake,Minibuses,200
+1393,Hussain Sagar Lake,Motorcycles and Scooters,200
+1394,Hussain Sagar Lake,Luxury Cars,200
+1395,Royal Enclosure,Sedan,200
+1396,Royal Enclosure,Tempo Travellers,200
+1397,Royal Enclosure,SUVs,200
+1398,Royal Enclosure,Vans,200
+1399,Royal Enclosure,Minibuses,200
+1400,Royal Enclosure,Motorcycles and Scooters,200
+1401,Royal Enclosure,Luxury Cars,200
+1402,Palace of Vira Harihara,Sedan,200
+1403,Palace of Vira Harihara,Tempo Travellers,200
+1404,Palace of Vira Harihara,SUVs,200
+1405,Palace of Vira Harihara,Vans,200
+1406,Palace of Vira Harihara,Minibuses,200
+1407,Palace of Vira Harihara,Motorcycles and Scooters,200
+1408,Palace of Vira Harihara,Luxury Cars,200
+1409,Sri Venkateswara Swamy Temple (Tirupathi - Balaji Temple),Sedan,200
+1410,Sri Venkateswara Swamy Temple (Tirupathi - Balaji Temple),Tempo Travellers,200
+1411,Sri Venkateswara Swamy Temple (Tirupathi - Balaji Temple),SUVs,200
+1412,Sri Venkateswara Swamy Temple (Tirupathi - Balaji Temple),Vans,200
+1413,Sri Venkateswara Swamy Temple (Tirupathi - Balaji Temple),Minibuses,200
+1414,Sri Venkateswara Swamy Temple (Tirupathi - Balaji Temple),Motorcycles and Scooters,200
+1415,Sri Venkateswara Swamy Temple (Tirupathi - Balaji Temple),Luxury Cars,200
+1416,Aakasa Ganga,Sedan,200
+1417,Aakasa Ganga,Tempo Travellers,200
+1418,Aakasa Ganga,SUVs,200
+1419,Aakasa Ganga,Vans,200
+1420,Aakasa Ganga,Minibuses,200
+1421,Aakasa Ganga,Motorcycles and Scooters,200
+1422,Aakasa Ganga,Luxury Cars,200
+1423,Silathoranam,Sedan,200
+1424,Silathoranam,Tempo Travellers,200
+1425,Silathoranam,SUVs,200
+1426,Silathoranam,Vans,200
+1427,Silathoranam,Minibuses,200
+1428,Silathoranam,Motorcycles and Scooters,200
+1429,Silathoranam,Luxury Cars,200
+1430,Sri Kapileswara Swamy Temple | Tirupati,Sedan,200
+1431,Sri Kapileswara Swamy Temple | Tirupati,Tempo Travellers,200
+1432,Sri Kapileswara Swamy Temple | Tirupati,SUVs,200
+1433,Sri Kapileswara Swamy Temple | Tirupati,Vans,200
+1434,Sri Kapileswara Swamy Temple | Tirupati,Minibuses,200
+1435,Sri Kapileswara Swamy Temple | Tirupati,Motorcycles and Scooters,200
+1436,Sri Kapileswara Swamy Temple | Tirupati,Luxury Cars,200
+1437,"Sri Prasanna Venkateswara Swamy Temple, Appalayagunta",Sedan,200
+1438,"Sri Prasanna Venkateswara Swamy Temple, Appalayagunta",Tempo Travellers,200
+1439,"Sri Prasanna Venkateswara Swamy Temple, Appalayagunta",SUVs,200
+1440,"Sri Prasanna Venkateswara Swamy Temple, Appalayagunta",Vans,200
+1441,"Sri Prasanna Venkateswara Swamy Temple, Appalayagunta",Minibuses,200
+1442,"Sri Prasanna Venkateswara Swamy Temple, Appalayagunta",Motorcycles and Scooters,200
+1443,"Sri Prasanna Venkateswara Swamy Temple, Appalayagunta",Luxury Cars,200
+1444,parasurameswara swamy,Sedan,200
+1445,parasurameswara swamy,Tempo Travellers,200
+1446,parasurameswara swamy,SUVs,200
+1447,parasurameswara swamy,Vans,200
+1448,parasurameswara swamy,Minibuses,200
+1449,parasurameswara swamy,Motorcycles and Scooters,200
+1450,parasurameswara swamy,Luxury Cars,200
+1451,Goovindraja Temple,Sedan,200
+1452,Goovindraja Temple,Tempo Travellers,200
+1453,Goovindraja Temple,SUVs,200
+1454,Goovindraja Temple,Vans,200
+1455,Goovindraja Temple,Minibuses,200
+1456,Goovindraja Temple,Motorcycles and Scooters,200
+1457,Goovindraja Temple,Luxury Cars,200
+1458,Srikalahasti Temple,Sedan,200
+1459,Srikalahasti Temple,Tempo Travellers,200
+1460,Srikalahasti Temple,SUVs,200
+1461,Srikalahasti Temple,Vans,200
+1462,Srikalahasti Temple,Minibuses,200
+1463,Srikalahasti Temple,Motorcycles and Scooters,200
+1464,Srikalahasti Temple,Luxury Cars,200
+1465,Sri Bhramaramba Mallikarjuna Swamy,Sedan,200
+1466,Sri Bhramaramba Mallikarjuna Swamy,Tempo Travellers,200
+1467,Sri Bhramaramba Mallikarjuna Swamy,SUVs,200
+1468,Sri Bhramaramba Mallikarjuna Swamy,Vans,200
+1469,Sri Bhramaramba Mallikarjuna Swamy,Minibuses,200
+1470,Sri Bhramaramba Mallikarjuna Swamy,Motorcycles and Scooters,200
+1471,Sri Bhramaramba Mallikarjuna Swamy,Luxury Cars,200
+1472,Periyar National Park,Sedan,200
+1473,Periyar National Park,Tempo Travellers,200
+1474,Periyar National Park,SUVs,200
+1475,Periyar National Park,Vans,200
+1476,Periyar National Park,Minibuses,200
+1477,Periyar National Park,Motorcycles and Scooters,200
+1478,Periyar National Park,Luxury Cars,200
+1479,Sree Padmanabhaswamy Temple,Sedan,200
+1480,Sree Padmanabhaswamy Temple,Tempo Travellers,200
+1481,Sree Padmanabhaswamy Temple,SUVs,200
+1482,Sree Padmanabhaswamy Temple,Vans,200
+1483,Sree Padmanabhaswamy Temple,Minibuses,200
+1484,Sree Padmanabhaswamy Temple,Motorcycles and Scooters,200
+1485,Sree Padmanabhaswamy Temple,Luxury Cars,200
+1486,Napier Museum,Sedan,200
+1487,Napier Museum,Tempo Travellers,200
+1488,Napier Museum,SUVs,200
+1489,Napier Museum,Vans,200
+1490,Napier Museum,Minibuses,200
+1491,Napier Museum,Motorcycles and Scooters,200
+1492,Napier Museum,Luxury Cars,200
+1493,The Thiruvananthapuram Zoological Park,Sedan,200
+1494,The Thiruvananthapuram Zoological Park,Tempo Travellers,200
+1495,The Thiruvananthapuram Zoological Park,SUVs,200
+1496,The Thiruvananthapuram Zoological Park,Vans,200
+1497,The Thiruvananthapuram Zoological Park,Minibuses,200
+1498,The Thiruvananthapuram Zoological Park,Motorcycles and Scooters,200
+1499,The Thiruvananthapuram Zoological Park,Luxury Cars,200
+1500,Kuthira Maliga Palace Museum,Sedan,200
+1501,Kuthira Maliga Palace Museum,Tempo Travellers,200
+1502,Kuthira Maliga Palace Museum,SUVs,200
+1503,Kuthira Maliga Palace Museum,Vans,200
+1504,Kuthira Maliga Palace Museum,Minibuses,200
+1505,Kuthira Maliga Palace Museum,Motorcycles and Scooters,200
+1506,Kuthira Maliga Palace Museum,Luxury Cars,200
+1507,Vizhinjam Lighthouse (Kovalam Lighthouse),Sedan,200
+1508,Vizhinjam Lighthouse (Kovalam Lighthouse),Tempo Travellers,200
+1509,Vizhinjam Lighthouse (Kovalam Lighthouse),SUVs,200
+1510,Vizhinjam Lighthouse (Kovalam Lighthouse),Vans,200
+1511,Vizhinjam Lighthouse (Kovalam Lighthouse),Minibuses,200
+1512,Vizhinjam Lighthouse (Kovalam Lighthouse),Motorcycles and Scooters,200
+1513,Vizhinjam Lighthouse (Kovalam Lighthouse),Luxury Cars,200
+1514,Hawa Beach,Sedan,200
+1515,Hawa Beach,Tempo Travellers,200
+1516,Hawa Beach,SUVs,200
+1517,Hawa Beach,Vans,200
+1518,Hawa Beach,Minibuses,200
+1519,Hawa Beach,Motorcycles and Scooters,200
+1520,Hawa Beach,Luxury Cars,200
+1521,Poovar Island,Sedan,200
+1522,Poovar Island,Tempo Travellers,200
+1523,Poovar Island,SUVs,200
+1524,Poovar Island,Vans,200
+1525,Poovar Island,Minibuses,200
+1526,Poovar Island,Motorcycles and Scooters,200
+1527,Poovar Island,Luxury Cars,200
+1528,Varkala Beach,Sedan,200
+1529,Varkala Beach,Tempo Travellers,200
+1530,Varkala Beach,SUVs,200
+1531,Varkala Beach,Vans,200
+1532,Varkala Beach,Minibuses,200
+1533,Varkala Beach,Motorcycles and Scooters,200
+1534,Varkala Beach,Luxury Cars,200
+1535,Jatayu Earth&#039;s Center,Sedan,200
+1536,Jatayu Earth&#039;s Center,Tempo Travellers,200
+1537,Jatayu Earth&#039;s Center,SUVs,200
+1538,Jatayu Earth&#039;s Center,Vans,200
+1539,Jatayu Earth&#039;s Center,Minibuses,200
+1540,Jatayu Earth&#039;s Center,Motorcycles and Scooters,200
+1541,Jatayu Earth&#039;s Center,Luxury Cars,200
+1542,Kolukkumalai Tea Estate,Sedan,200
+1543,Kolukkumalai Tea Estate,Tempo Travellers,200
+1544,Kolukkumalai Tea Estate,SUVs,200
+1545,Kolukkumalai Tea Estate,Vans,200
+1546,Kolukkumalai Tea Estate,Minibuses,200
+1547,Kolukkumalai Tea Estate,Motorcycles and Scooters,200
+1548,Kolukkumalai Tea Estate,Luxury Cars,200
+1549,Eravikulam National Park,Sedan,200
+1550,Eravikulam National Park,Tempo Travellers,200
+1551,Eravikulam National Park,SUVs,200
+1552,Eravikulam National Park,Vans,200
+1553,Eravikulam National Park,Minibuses,200
+1554,Eravikulam National Park,Motorcycles and Scooters,200
+1555,Eravikulam National Park,Luxury Cars,200
+1556,Pothamedu View Point,Sedan,200
+1557,Pothamedu View Point,Tempo Travellers,200
+1558,Pothamedu View Point,SUVs,200
+1559,Pothamedu View Point,Vans,200
+1560,Pothamedu View Point,Minibuses,200
+1561,Pothamedu View Point,Motorcycles and Scooters,200
+1562,Pothamedu View Point,Luxury Cars,200
+1563,Munnar Rose Garden,Sedan,200
+1564,Munnar Rose Garden,Tempo Travellers,200
+1565,Munnar Rose Garden,SUVs,200
+1566,Munnar Rose Garden,Vans,200
+1567,Munnar Rose Garden,Minibuses,200
+1568,Munnar Rose Garden,Motorcycles and Scooters,200
+1569,Munnar Rose Garden,Luxury Cars,200
+1570,Tea Museum - Munnar,Sedan,200
+1571,Tea Museum - Munnar,Tempo Travellers,200
+1572,Tea Museum - Munnar,SUVs,200
+1573,Tea Museum - Munnar,Vans,200
+1574,Tea Museum - Munnar,Minibuses,200
+1575,Tea Museum - Munnar,Motorcycles and Scooters,200
+1576,Tea Museum - Munnar,Luxury Cars,200
+1577,Attukad Waterfalls,Sedan,200
+1578,Attukad Waterfalls,Tempo Travellers,200
+1579,Attukad Waterfalls,SUVs,200
+1580,Attukad Waterfalls,Vans,200
+1581,Attukad Waterfalls,Minibuses,200
+1582,Attukad Waterfalls,Motorcycles and Scooters,200
+1583,Attukad Waterfalls,Luxury Cars,200
+1584,Mattupetty Dam,Sedan,200
+1585,Mattupetty Dam,Tempo Travellers,200
+1586,Mattupetty Dam,SUVs,200
+1587,Mattupetty Dam,Vans,200
+1588,Mattupetty Dam,Minibuses,200
+1589,Mattupetty Dam,Motorcycles and Scooters,200
+1590,Mattupetty Dam,Luxury Cars,200
+1591,Lakkam Waterfalls,Sedan,200
+1592,Lakkam Waterfalls,Tempo Travellers,200
+1593,Lakkam Waterfalls,SUVs,200
+1594,Lakkam Waterfalls,Vans,200
+1595,Lakkam Waterfalls,Minibuses,200
+1596,Lakkam Waterfalls,Motorcycles and Scooters,200
+1597,Lakkam Waterfalls,Luxury Cars,200
+1598,Chinnar Wildlife Sanctuary,Sedan,200
+1599,Chinnar Wildlife Sanctuary,Tempo Travellers,200
+1600,Chinnar Wildlife Sanctuary,SUVs,200
+1601,Chinnar Wildlife Sanctuary,Vans,200
+1602,Chinnar Wildlife Sanctuary,Minibuses,200
+1603,Chinnar Wildlife Sanctuary,Motorcycles and Scooters,200
+1604,Chinnar Wildlife Sanctuary,Luxury Cars,200
+1605,Top Station,Sedan,200
+1606,Top Station,Tempo Travellers,200
+1607,Top Station,SUVs,200
+1608,Top Station,Vans,200
+1609,Top Station,Minibuses,200
+1610,Top Station,Motorcycles and Scooters,200
+1611,Top Station,Luxury Cars,200
+1612,Photo Point,Sedan,200
+1613,Photo Point,Tempo Travellers,200
+1614,Photo Point,SUVs,200
+1615,Photo Point,Vans,200
+1616,Photo Point,Minibuses,200
+1617,Photo Point,Motorcycles and Scooters,200
+1618,Photo Point,Luxury Cars,200
+1619,Cheeyappara Waterfalls,Sedan,200
+1620,Cheeyappara Waterfalls,Tempo Travellers,200
+1621,Cheeyappara Waterfalls,SUVs,200
+1622,Cheeyappara Waterfalls,Vans,200
+1623,Cheeyappara Waterfalls,Minibuses,200
+1624,Cheeyappara Waterfalls,Motorcycles and Scooters,200
+1625,Cheeyappara Waterfalls,Luxury Cars,200
+1626,The Blossom Hydel Park,Sedan,200
+1627,The Blossom Hydel Park,Tempo Travellers,200
+1628,The Blossom Hydel Park,SUVs,200
+1629,The Blossom Hydel Park,Vans,200
+1630,The Blossom Hydel Park,Minibuses,200
+1631,The Blossom Hydel Park,Motorcycles and Scooters,200
+1632,The Blossom Hydel Park,Luxury Cars,200
+1633,Banasura Sagar Dam,Sedan,200
+1634,Banasura Sagar Dam,Tempo Travellers,200
+1635,Banasura Sagar Dam,SUVs,200
+1636,Banasura Sagar Dam,Vans,200
+1637,Banasura Sagar Dam,Minibuses,200
+1638,Banasura Sagar Dam,Motorcycles and Scooters,200
+1639,Banasura Sagar Dam,Luxury Cars,200
+1640,Edakkal Caves,Sedan,200
+1641,Edakkal Caves,Tempo Travellers,200
+1642,Edakkal Caves,SUVs,200
+1643,Edakkal Caves,Vans,200
+1644,Edakkal Caves,Minibuses,200
+1645,Edakkal Caves,Motorcycles and Scooters,200
+1646,Edakkal Caves,Luxury Cars,200
+1647,Chembra Peak,Sedan,200
+1648,Chembra Peak,Tempo Travellers,200
+1649,Chembra Peak,SUVs,200
+1650,Chembra Peak,Vans,200
+1651,Chembra Peak,Minibuses,200
+1652,Chembra Peak,Motorcycles and Scooters,200
+1653,Chembra Peak,Luxury Cars,200
+1654,Wayanad Wildlife Sanctuary,Sedan,200
+1655,Wayanad Wildlife Sanctuary,Tempo Travellers,200
+1656,Wayanad Wildlife Sanctuary,SUVs,200
+1657,Wayanad Wildlife Sanctuary,Vans,200
+1658,Wayanad Wildlife Sanctuary,Minibuses,200
+1659,Wayanad Wildlife Sanctuary,Motorcycles and Scooters,200
+1660,Wayanad Wildlife Sanctuary,Luxury Cars,200
+1661,Soochipara Falls,Sedan,200
+1662,Soochipara Falls,Tempo Travellers,200
+1663,Soochipara Falls,SUVs,200
+1664,Soochipara Falls,Vans,200
+1665,Soochipara Falls,Minibuses,200
+1666,Soochipara Falls,Motorcycles and Scooters,200
+1667,Soochipara Falls,Luxury Cars,200
+1668,Meenmutty Waterfalls,Sedan,200
+1669,Meenmutty Waterfalls,Tempo Travellers,200
+1670,Meenmutty Waterfalls,SUVs,200
+1671,Meenmutty Waterfalls,Vans,200
+1672,Meenmutty Waterfalls,Minibuses,200
+1673,Meenmutty Waterfalls,Motorcycles and Scooters,200
+1674,Meenmutty Waterfalls,Luxury Cars,200
+1675,Kuruva Island,Sedan,200
+1676,Kuruva Island,Tempo Travellers,200
+1677,Kuruva Island,SUVs,200
+1678,Kuruva Island,Vans,200
+1679,Kuruva Island,Minibuses,200
+1680,Kuruva Island,Motorcycles and Scooters,200
+1681,Kuruva Island,Luxury Cars,200
+1682,Pookode Lake,Sedan,200
+1683,Pookode Lake,Tempo Travellers,200
+1684,Pookode Lake,SUVs,200
+1685,Pookode Lake,Vans,200
+1686,Pookode Lake,Minibuses,200
+1687,Pookode Lake,Motorcycles and Scooters,200
+1688,Pookode Lake,Luxury Cars,200
+1689,Thirunelli Temple,Sedan,200
+1690,Thirunelli Temple,Tempo Travellers,200
+1691,Thirunelli Temple,SUVs,200
+1692,Thirunelli Temple,Vans,200
+1693,Thirunelli Temple,Minibuses,200
+1694,Thirunelli Temple,Motorcycles and Scooters,200
+1695,Thirunelli Temple,Luxury Cars,200
+1696,Wayanad Heritage Museum,Sedan,200
+1697,Wayanad Heritage Museum,Tempo Travellers,200
+1698,Wayanad Heritage Museum,SUVs,200
+1699,Wayanad Heritage Museum,Vans,200
+1700,Wayanad Heritage Museum,Minibuses,200
+1701,Wayanad Heritage Museum,Motorcycles and Scooters,200
+1702,Wayanad Heritage Museum,Luxury Cars,200
+1703,Pykara Falls,Sedan,200
+1704,Pykara Falls,Tempo Travellers,200
+1705,Pykara Falls,SUVs,200
+1706,Pykara Falls,Vans,200
+1707,Pykara Falls,Minibuses,200
+1708,Pykara Falls,Motorcycles and Scooters,200
+1709,Pykara Falls,Luxury Cars,200
+1710,Santa Cruz Bascilica,Sedan,200
+1711,Santa Cruz Bascilica,Tempo Travellers,200
+1712,Santa Cruz Bascilica,SUVs,200
+1713,Santa Cruz Bascilica,Vans,200
+1714,Santa Cruz Bascilica,Minibuses,200
+1715,Santa Cruz Bascilica,Motorcycles and Scooters,200
+1716,Santa Cruz Bascilica,Luxury Cars,200
+1717,Dutch Palace,Sedan,200
+1718,Dutch Palace,Tempo Travellers,200
+1719,Dutch Palace,SUVs,200
+1720,Dutch Palace,Vans,200
+1721,Dutch Palace,Minibuses,200
+1722,Dutch Palace,Motorcycles and Scooters,200
+1723,Dutch Palace,Luxury Cars,200
+1724,Paradesi Synagogue,Sedan,200
+1725,Paradesi Synagogue,Tempo Travellers,200
+1726,Paradesi Synagogue,SUVs,200
+1727,Paradesi Synagogue,Vans,200
+1728,Paradesi Synagogue,Minibuses,200
+1729,Paradesi Synagogue,Motorcycles and Scooters,200
+1730,Paradesi Synagogue,Luxury Cars,200
+1731,Chinish Fishing net,Sedan,200
+1732,Chinish Fishing net,Tempo Travellers,200
+1733,Chinish Fishing net,SUVs,200
+1734,Chinish Fishing net,Vans,200
+1735,Chinish Fishing net,Minibuses,200
+1736,Chinish Fishing net,Motorcycles and Scooters,200
+1737,Chinish Fishing net,Luxury Cars,200
+1738,Church of St. Francis,Sedan,200
+1739,Church of St. Francis,Tempo Travellers,200
+1740,Church of St. Francis,SUVs,200
+1741,Church of St. Francis,Vans,200
+1742,Church of St. Francis,Minibuses,200
+1743,Church of St. Francis,Motorcycles and Scooters,200
+1744,Church of St. Francis,Luxury Cars,200
+1745,LuLu International Shopping Mall,Sedan,200
+1746,LuLu International Shopping Mall,Tempo Travellers,200
+1747,LuLu International Shopping Mall,SUVs,200
+1748,LuLu International Shopping Mall,Vans,200
+1749,LuLu International Shopping Mall,Minibuses,200
+1750,LuLu International Shopping Mall,Motorcycles and Scooters,200
+1751,LuLu International Shopping Mall,Luxury Cars,200
+1752,Alappuzha Light House,Sedan,200
+1753,Alappuzha Light House,Tempo Travellers,200
+1754,Alappuzha Light House,SUVs,200
+1755,Alappuzha Light House,Vans,200
+1756,Alappuzha Light House,Minibuses,200
+1757,Alappuzha Light House,Motorcycles and Scooters,200
+1758,Alappuzha Light House,Luxury Cars,200
+1759,Alappuzha Beach,Sedan,200
+1760,Alappuzha Beach,Tempo Travellers,200
+1761,Alappuzha Beach,SUVs,200
+1762,Alappuzha Beach,Vans,200
+1763,Alappuzha Beach,Minibuses,200
+1764,Alappuzha Beach,Motorcycles and Scooters,200
+1765,Alappuzha Beach,Luxury Cars,200
+1766,Marari beach,Sedan,200
+1767,Marari beach,Tempo Travellers,200
+1768,Marari beach,SUVs,200
+1769,Marari beach,Vans,200
+1770,Marari beach,Minibuses,200
+1771,Marari beach,Motorcycles and Scooters,200
+1772,Marari beach,Luxury Cars,200
+1773,Mullakkal Rajarajeswari Temple,Sedan,200
+1774,Mullakkal Rajarajeswari Temple,Tempo Travellers,200
+1775,Mullakkal Rajarajeswari Temple,SUVs,200
+1776,Mullakkal Rajarajeswari Temple,Vans,200
+1777,Mullakkal Rajarajeswari Temple,Minibuses,200
+1778,Mullakkal Rajarajeswari Temple,Motorcycles and Scooters,200
+1779,Mullakkal Rajarajeswari Temple,Luxury Cars,200
+1780,Revi Karunakaran Memorial Museum,Sedan,200
+1781,Revi Karunakaran Memorial Museum,Tempo Travellers,200
+1782,Revi Karunakaran Memorial Museum,SUVs,200
+1783,Revi Karunakaran Memorial Museum,Vans,200
+1784,Revi Karunakaran Memorial Museum,Minibuses,200
+1785,Revi Karunakaran Memorial Museum,Motorcycles and Scooters,200
+1786,Revi Karunakaran Memorial Museum,Luxury Cars,200
+1787,Krishnapuram Palace,Sedan,200
+1788,Krishnapuram Palace,Tempo Travellers,200
+1789,Krishnapuram Palace,SUVs,200
+1790,Krishnapuram Palace,Vans,200
+1791,Krishnapuram Palace,Minibuses,200
+1792,Krishnapuram Palace,Motorcycles and Scooters,200
+1793,Krishnapuram Palace,Luxury Cars,200
+1794,Alleppey Backwater,Tempo Travellers,200
+1795,Alleppey Backwater,SUVs,200
+1796,Alleppey Backwater,Vans,200
+1797,Alleppey Backwater,Motorcycles and Scooters,200
+1798,Alleppey Backwater,Luxury Cars,200
+1799,Guruvayur Temple,Tempo Travellers,200
+1800,Guruvayur Temple,SUVs,200
+1801,Guruvayur Temple,Vans,200
+1802,Guruvayur Temple,Motorcycles and Scooters,200
+1803,Guruvayur Temple,Luxury Cars,200
+1804,Sabarimala Swamy Ayyappa Temple,Tempo Travellers,200
+1805,Sabarimala Swamy Ayyappa Temple,SUVs,200
+1806,Sabarimala Swamy Ayyappa Temple,Vans,200
+1807,Sabarimala Swamy Ayyappa Temple,Motorcycles and Scooters,200
+1808,Sabarimala Swamy Ayyappa Temple,Luxury Cars,200
+1809,Kundala Lake,Tempo Travellers,200
+1810,Kundala Lake,SUVs,200
+1811,Kundala Lake,Vans,200
+1812,Kundala Lake,Motorcycles and Scooters,200
+1813,Kundala Lake,Luxury Cars,

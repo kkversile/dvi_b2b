@@ -1,0 +1,149 @@
+ini_set('memory_limit', '128G'); // Increase memory limit if necessary
+
+$source_location = $_POST['source_location'];
+$next_visiting_location = $_POST['next_visiting_location'];
+$daily_limit = getGLOBALSETTING('itinerary_distance_limit'); // 200 KM
+
+$start_location = $source_location[0];
+$end_location = end($next_visiting_location);
+
+// Global distance cache to avoid repeated calculations
+$distanceCache = [];
+
+// Function to get distance between two locations
+function getDistanceBetweenLocations($source, $destination) {
+global $distanceCache;
+$cacheKey = $source . '-' . $destination;
+
+if (isset($distanceCache[$cacheKey])) {
+return $distanceCache[$cacheKey];
+}
+
+$query = "SELECT `distance` FROM `dvi_stored_locations`
+WHERE (`source_location` = '$source' AND `destination_location` = '$destination')
+OR (`source_location` = '$destination' AND `destination_location` = '$source')
+AND `deleted` = '0'";
+$result = sqlQUERY_LABEL($query) or die("#1_UNABLE_TO_FETCH_DATA: " . sqlERROR_LABEL());
+
+if ($row = sqlFETCHARRAY_LABEL($result)) {
+$distanceCache[$cacheKey] = $row['distance'];
+return $row['distance'];
+}
+
+// Debugging output if no distance found
+file_put_contents('debug_log.txt', "No distance found for $source -> $destination\n", FILE_APPEND);
+
+return false; // No distance found
+}
+
+// Function to calculate distance between two locations based on latitude and longitude
+function calculateLatLonDistance($lat1, $lon1, $lat2, $lon2) {
+$earthRadius = 6371; // Radius of the Earth in kilometers
+
+$latDelta = deg2rad($lat2 - $lat1);
+$lonDelta = deg2rad($lon2 - $lon1);
+
+$a = sin($latDelta / 2) * sin($latDelta / 2) +
+cos(deg2rad($lat1)) * cos(deg2rad($lat2)) *
+sin($lonDelta / 2) * sin($lonDelta / 2);
+
+$c = 2 * atan2(sqrt($a), sqrt(1 - $a));
+
+$distance = $earthRadius * $c;
+return $distance; // Distance in kilometers
+}
+
+// Backtracking function to generate all possible routes
+function generateAllRoutes($currentRoute, $remainingLocations, $daily_limit, $totalDistance) {
+global $distanceCache;
+$routes = [];
+
+if (empty($remainingLocations)) {
+if (end($currentRoute) === $GLOBALS['end_location']) {
+$routes[] = $currentRoute;
+}
+return $routes;
+}
+
+foreach ($remainingLocations as $key => $location) {
+$lastLocation = end($currentRoute);
+$distance = getDistanceBetweenLocations($lastLocation, $location);
+if ($distance === false) {
+$distance = calculateLatLonDistance(
+$GLOBALS['sourceLatLon'][$lastLocation]['lat'], $GLOBALS['sourceLatLon'][$lastLocation]['lon'],
+$GLOBALS['sourceLatLon'][$location]['lat'], $GLOBALS['sourceLatLon'][$location]['lon']
+);
+}
+
+// Debugging output
+file_put_contents('debug_log.txt', "Checking route: " . implode(' -> ', $currentRoute) . " -> $location, Distance: $distance, Total Distance: $totalDistance\n", FILE_APPEND);
+
+if ($distance <= $daily_limit) {
+    $newRoute=array_merge($currentRoute, [$location]);
+    $newRemainingLocations=$remainingLocations;
+    unset($newRemainingLocations[$key]);
+    $subRoutes=generateAllRoutes($newRoute, array_values($newRemainingLocations), $daily_limit, $totalDistance + $distance);
+
+    foreach ($subRoutes as $route) {
+    $routes[]=$route;
+    }
+    }
+    }
+
+    // Debugging output to check all generated routes
+    file_put_contents('debug_log.txt', "Generated routes: " . print_r($routes, true) . "\n" , FILE_APPEND);
+
+    return $routes;
+    }
+
+    // Example usage
+    $sourceLatLon=[];
+    $query="SELECT source_location, source_location_lattitude, source_location_longitude 
+          FROM dvi_stored_locations 
+          WHERE source_location IN ('" . implode("','", array_merge($source_location, $next_visiting_location)) . "')" ;
+    $result=sqlQUERY_LABEL($query) or die("#2_UNABLE_TO_FETCH_DATA: " . sqlERROR_LABEL());
+
+while ($row = sqlFETCHARRAY_LABEL($result)) {
+    $sourceLatLon[$row['source_location']] = [
+        'lat' => $row['source_location_lattitude'],
+        'lon' => $row['source_location_longitude']
+    ];
+}
+
+// Debugging output to verify lat/lon data
+file_put_contents('debug_log.txt', " LatLon Data: " . print_r($sourceLatLon, true) . " \n", FILE_APPEND);
+
+    $allRoutes=generateAllRoutes([$start_location], $next_visiting_location, $daily_limit, 0);
+
+    $minDistance=PHP_INT_MAX;
+    $optimizedRoute=[];
+
+    foreach ($allRoutes as $route) {
+    $totalDistance=calculateDistance($route);
+
+    if ($route[count($route) - 1]===$end_location && $totalDistance < $minDistance) {
+    $minDistance=$totalDistance;
+    $optimizedRoute=$route;
+    }
+    }
+
+    // Display results
+    if (!empty($optimizedRoute)) {
+    $new_source_location=[];
+    $new_next_visiting_location=[];
+
+    for ($r=0; $r < count($optimizedRoute); $r++) {
+    if ($r !=(count($optimizedRoute) - 1)) {
+    $new_source_location[]=$optimizedRoute[$r];
+    }
+    if ($r !=0) {
+    $new_next_visiting_location[]=$optimizedRoute[$r];
+    }
+    }
+
+    echo "<pre>" . print_r($new_source_location, true) . "</pre>" ;
+    echo "<pre>" . print_r($new_next_visiting_location, true) . "</pre>" ;
+    } else {
+    echo "No optimized route found." ;
+    }
+    exit;

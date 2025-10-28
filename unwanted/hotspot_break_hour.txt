@@ -1,0 +1,242 @@
+// Function to get operating hours for a hotspot
+function getHOTSPOTOPERATINGHOURS($hotspot_ID, $dayOfWeekNumeric)
+{
+	// Query to get the operating hours for the specified hotspot and day
+	$select_hotspot_timing_list_data = sqlQUERY_LABEL("SELECT `hotspot_start_time`, `hotspot_end_time`, `hotspot_open_all_time` FROM `dvi_hotspot_timing` WHERE `hotspot_ID`='$hotspot_ID' AND `hotspot_timing_day`='$dayOfWeekNumeric' AND `status`='1' AND `deleted` = '0'") or die("#1-UNABLE_TO_COLLECT_HOTSPOT_PLACE_LIST:" . sqlERROR_LABEL());
+
+	// Count the number of rows returned by the query
+	$total_hotspot_num_rows_count = sqlNUMOFROW_LABEL($select_hotspot_timing_list_data);
+
+	// Initialize an array to hold the operating hours
+	$operating_hours = array();
+
+	// If there are operating hours defined for the hotspot on the specified day
+	if ($total_hotspot_num_rows_count > 0) :
+		// Fetch operating hours data
+		while ($fetch_hotspot_timing_data = sqlFETCHARRAY_LABEL($select_hotspot_timing_list_data)) :
+			$hotspot_start_time = $fetch_hotspot_timing_data['hotspot_start_time'];
+			$hotspot_end_time = $fetch_hotspot_timing_data['hotspot_end_time'];
+			$hotspot_open_all_time = $fetch_hotspot_timing_data['hotspot_open_all_time'];
+
+			// Store the operating hours in the array
+			$operating_hours[] = array(
+				'start' => $hotspot_start_time,
+				'end' => $hotspot_end_time,
+				'open_all_time' => $hotspot_open_all_time
+			);
+		endwhile;
+	endif;
+
+	// Return the array of operating hours
+	return $operating_hours;
+}
+
+// **FUNCTION TO CHECK HOTSPOT ELIGIBILITY**
+function check_ITINEARY_HOTSPOT_CONFLICT(
+	$hotspot_details,
+	$requested_hotspot_ID,
+	&$hotspot_siteseeing_travel_start_time,
+	&$staring_location_latitude,
+	&$staring_location_longtitude,
+	$route_end_time,
+	$dayOfWeekNumeric
+) {
+	static $eligible_hotspots = [];
+	static $conflicting_hotspots = [];
+
+	// Function to check for time conflicts
+	function hasTimeConflict($newStartTime, $newEndTime, $existingHotspots)
+	{
+		foreach ($existingHotspots as $existing) {
+			if (($newStartTime < $existing['end_time'] && $newEndTime > $existing['start_time'])) {
+				return true; // There is a conflict
+			}
+		}
+		return false; // No conflict
+	}
+
+	// Function to get the next available operating start time after a break
+	function getNextOperatingStartTime($hotspot_ID, $dayOfWeekNumeric, $currentTime)
+	{
+		// Example logic: fetch operating hours for the day
+		$operating_hours = getHOTSPOTOPERATINGHOURS($hotspot_ID, $dayOfWeekNumeric);
+		foreach ($operating_hours as $hours) {
+			if (strtotime($hours['start']) > strtotime($currentTime)) {
+				return $hours['start'];
+			}
+		}
+		return null; // No next available slot
+	}
+
+	// First, process the requested hotspot
+	foreach ($hotspot_details as $hotspot) {
+		if ($hotspot['hotspot_ID'] === $requested_hotspot_ID) {
+			// Process the requested hotspot
+			$hotspot_ID = $hotspot['hotspot_ID'];
+			$hotspot_latitude = $hotspot['hotspot_latitude'];
+			$hotspot_longitude = $hotspot['hotspot_longtitude'];
+			$hotspot_duration = $hotspot['hotspot_duration'];
+			$hotspot_name = $hotspot['hotspot_name'];
+			$waiting_time_duration = 0;
+			$waiting_start_time = null;
+			$waiting_end_time = null;
+
+			// Calculate travel details
+			$result = calculateDistanceAndDuration(
+				$staring_location_latitude,
+				$staring_location_longtitude,
+				$hotspot_latitude,
+				$hotspot_longitude,
+				getTravelLocationType($hotspot['previous_hotspot_location'], $hotspot['hotspot_location'])
+			);
+			$totalTravelTime = $result['duration'];
+
+			// Time extraction
+			preg_match('/(\d+) hour/', $totalTravelTime, $hoursMatch);
+			preg_match('/(\d+) mins/', $totalTravelTime, $minutesMatch);
+
+			$hours = isset($hoursMatch[1]) ? intval($hoursMatch[1]) : 0;
+			$minutes = isset($minutesMatch[1]) ? intval($minutesMatch[1]) : 0;
+			$totalSeconds = ($hours * 3600) + ($minutes * 60);
+
+			// Calculate end time
+			$startTimeInSeconds = strtotime($hotspot_siteseeing_travel_start_time);
+			$newEndTimeInSeconds = $startTimeInSeconds + $totalSeconds;
+			$hotspot_siteseeing_travel_end_time = date('H:i:s', $newEndTimeInSeconds);
+
+			// Check for conflicts and adjust times
+			$get_hotspot_duration_seconds = strtotime("1970-01-01 $hotspot_duration UTC");
+			$get_hotspot_ending_time_seconds = $newEndTimeInSeconds + $get_hotspot_duration_seconds;
+			$get_hotspot_ending_time = date('H:i:s', $get_hotspot_ending_time_seconds);
+
+			// Check operating hours and add waiting logic
+			$operating_hours_available = checkHOTSPOTOPERATINGHOURS($requested_hotspot_ID, $dayOfWeekNumeric, $hotspot_siteseeing_travel_end_time, $get_hotspot_ending_time);
+
+			if (!$operating_hours_available) {
+				// If not available, get the next available operating time
+				$nextAvailableStartTime = getNextOperatingStartTime($requested_hotspot_ID, $dayOfWeekNumeric, $hotspot_siteseeing_travel_start_time);
+
+				// Wait until the next available start time if it exists
+				if ($nextAvailableStartTime && strtotime($nextAvailableStartTime) > strtotime($hotspot_siteseeing_travel_start_time)) {
+					$waiting_start_time = $hotspot_siteseeing_travel_start_time;
+					$waiting_end_time = $nextAvailableStartTime;
+					$waiting_time_duration = strtotime($waiting_end_time) - strtotime($waiting_start_time);
+					$hotspot_siteseeing_travel_start_time = $nextAvailableStartTime;
+				} else {
+					$conflicting_hotspots[] = $requested_hotspot_ID; // Mark as conflicting
+					break; // Exit if no valid slot
+				}
+			}
+
+			// Recalculate end time after waiting
+			$startTimeInSeconds = strtotime($hotspot_siteseeing_travel_start_time);
+			$newEndTimeInSeconds = $startTimeInSeconds + $totalSeconds;
+			$hotspot_siteseeing_travel_end_time = date('H:i:s', $newEndTimeInSeconds);
+			$get_hotspot_ending_time_seconds = $newEndTimeInSeconds + $get_hotspot_duration_seconds;
+			$get_hotspot_ending_time = date('H:i:s', $get_hotspot_ending_time_seconds);
+
+			// Final eligibility check after waiting
+			$exceeds_route_end_time = checkRouteEndTime($get_hotspot_ending_time, $route_end_time);
+
+			echo "!$exceeds_route_end_time && $operating_hours_available && $get_hotspot_ending_time <= $route_end_time && $get_hotspot_ending_time >= $hotspot_siteseeing_travel_start_time";
+
+			if (!$exceeds_route_end_time && $operating_hours_available && $get_hotspot_ending_time <= $route_end_time && $get_hotspot_ending_time >= $hotspot_siteseeing_travel_start_time) {
+				$eligible_hotspots[] = [
+					'id' => $requested_hotspot_ID,
+					'name' => $hotspot_name,
+					'start_time' => $hotspot_siteseeing_travel_start_time,
+					'end_time' => $get_hotspot_ending_time,
+					'waiting_time_duration' => gmdate('H:i:s', $waiting_time_duration),
+					'waiting_start_time' => $waiting_start_time,
+					'waiting_end_time' => $waiting_end_time
+				];
+
+				// Update start time for the next hotspot
+				$hotspot_siteseeing_travel_start_time = $get_hotspot_ending_time;
+				$staring_location_latitude = $hotspot_latitude;
+				$staring_location_longtitude = $hotspot_longitude;
+			} else {
+				$conflicting_hotspots[] = $requested_hotspot_ID; // Mark as conflicting
+			}
+
+			break; // Exit after processing the requested hotspot
+		}
+	}
+
+	// Process other hotspots
+	foreach ($hotspot_details as $hotspot) {
+		if ($hotspot['hotspot_ID'] === $requested_hotspot_ID) {
+			continue; // Skip the already processed requested hotspot
+		}
+
+		// Process each eligible hotspot
+		$hotspot_ID = $hotspot['hotspot_ID'];
+		$hotspot_latitude = $hotspot['hotspot_latitude'];
+		$hotspot_longitude = $hotspot['hotspot_longtitude'];
+		$hotspot_duration = $hotspot['hotspot_duration'];
+		$hotspot_name = $hotspot['hotspot_name'];
+		$waiting_time_duration = 0;
+		$waiting_start_time = null;
+		$waiting_end_time = null;
+
+		// Calculate travel details
+		$result = calculateDistanceAndDuration(
+			$staring_location_latitude,
+			$staring_location_longtitude,
+			$hotspot_latitude,
+			$hotspot_longitude,
+			getTravelLocationType($hotspot['previous_hotspot_location'], $hotspot['hotspot_location'])
+		);
+		$totalTravelTime = $result['duration'];
+
+		// Time extraction
+		preg_match('/(\d+) hour/', $totalTravelTime, $hoursMatch);
+		preg_match('/(\d+) mins/', $totalTravelTime, $minutesMatch);
+
+		$hours = isset($hoursMatch[1]) ? intval($hoursMatch[1]) : 0;
+		$minutes = isset($minutesMatch[1]) ? intval($minutesMatch[1]) : 0;
+		$totalSeconds = ($hours * 3600) + ($minutes * 60);
+
+		// Calculate end time
+		$startTimeInSeconds = strtotime($hotspot_siteseeing_travel_start_time);
+		$newEndTimeInSeconds = $startTimeInSeconds + $totalSeconds;
+		$hotspot_siteseeing_travel_end_time = date('H:i:s', $newEndTimeInSeconds);
+
+		// Check for conflicts
+		$get_hotspot_duration_seconds = strtotime("1970-01-01 $hotspot_duration UTC");
+		$get_hotspot_ending_time_seconds = $newEndTimeInSeconds + $get_hotspot_duration_seconds;
+		$get_hotspot_ending_time = date('H:i:s', $get_hotspot_ending_time_seconds);
+
+		$exceeds_route_end_time = checkRouteEndTime($get_hotspot_ending_time, $route_end_time);
+		$operating_hours_available = checkHOTSPOTOPERATINGHOURS($hotspot_ID, $dayOfWeekNumeric, $hotspot_siteseeing_travel_end_time, $get_hotspot_ending_time);
+
+		if (!$exceeds_route_end_time && $operating_hours_available && $get_hotspot_ending_time <= $route_end_time) {
+			if (!hasTimeConflict($hotspot_siteseeing_travel_start_time, $get_hotspot_ending_time, $eligible_hotspots)) {
+				$eligible_hotspots[] = [
+					'id' => $hotspot_ID,
+					'name' => $hotspot_name,
+					'start_time' => $hotspot_siteseeing_travel_start_time,
+					'end_time' => $get_hotspot_ending_time,
+					'waiting_time_duration' => gmdate('H:i:s', $waiting_time_duration),
+					'waiting_start_time' => $waiting_start_time,
+					'waiting_end_time' => $waiting_end_time
+				];
+
+				// Update start time for the next hotspot
+				$hotspot_siteseeing_travel_start_time = $get_hotspot_ending_time;
+				$staring_location_latitude = $hotspot_latitude;
+				$staring_location_longtitude = $hotspot_longitude;
+			} else {
+				$conflicting_hotspots[] = $hotspot_ID; // Mark as conflicting
+			}
+		} else {
+			$conflicting_hotspots[] = $hotspot_ID; // Mark as conflicting
+		}
+	}
+
+	// Return the final eligible and conflicting hotspots
+	return [
+		'eligible_hotspots' => $eligible_hotspots,
+		'conflicting_hotspots' => $conflicting_hotspots,
+	];
+}

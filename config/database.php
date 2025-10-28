@@ -1,0 +1,17 @@
+<?php
+/*
+* JACKUS - An In-house Framework for TDS Apps
+*
+* Author: Touchmark Descience Private Limited. 
+* https://touchmarkdes.com
+* Version 5.0.1
+* Copyright (c) 2010-2022 Touchmark De`Science
+*
+*/
+
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'dvi_api');
+define('DB_USER', 'root');
+define('DB_PASSWORD', 'my@Richlabz123');
+define('DB_CHARSET', 'utf8mb4');
+define('ENVIRONMENT', 'development');
