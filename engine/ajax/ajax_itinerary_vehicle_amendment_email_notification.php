@@ -14,46 +14,46 @@
 
     if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH'] == 'XMLHttpRequest')) :
 
-        $confirmed_itinerary_plan_hotel_details_ID = $_SESSION['global_confirmed_itinerary_plan_hotel_details_ID'];
-        $itinerary_plan_ID = $_SESSION['global_itinerary_plan_ID'];
-        $agent_ID = get_ITINERARY_PLAN_DETAILS($itinerary_plan_ID, 'itinerary_agent_id');
-        $confirmed_itinerary_quote_ID = get_ITINEARY_CONFIRMED_PLAN_DETAILS($itinerary_plan_ID, 'itinerary_quote_ID');
-        $itinerary_route_id = $_SESSION['global_itinerary_route_id'];
-        $itinerary_route_date = $_SESSION['global_itinerary_route_date'];
-        $hotel_category_id = $_SESSION['global_hotel_category_id'];
-        $hotel_id = $_SESSION['global_hotel_id'];
-        $hotel_name = getHOTEL_DETAIL($hotel_id, $hotel_category_id, 'label');
-        $room_types = $_SESSION['global_room_types'];
-        $room_quantities = $_SESSION['global_room_quantities'];
+            $confirmed_itinerary_plan_hotel_details_ID = $GLOBALS['global_confirmed_itinerary_plan_hotel_details_ID'];
+            $itinerary_plan_ID = $GLOBALS['global_itinerary_plan_ID'];
+            $agent_ID =get_ITINERARY_PLAN_DETAILS($itinerary_plan_ID,'itinerary_agent_id');
+             $confirmed_itinerary_quote_ID=get_ITINEARY_CONFIRMED_PLAN_DETAILS($itinerary_plan_ID,'itinerary_quote_ID');
+            $itinerary_route_id=$GLOBALS['global_itinerary_route_id'];
+            $itinerary_route_date= $GLOBALS['global_itinerary_route_date'];
+            $hotel_category_id=$GLOBALS['global_hotel_category_id'];
+            $hotel_id=$GLOBALS['global_hotel_id'];
+            $hotel_name=getHOTEL_DETAIL($hotel_id,$hotel_category_id,'label');
+            $room_types=$GLOBALS['global_room_types'];
+            $room_quantities=$GLOBALS['global_room_quantities'];
 
-        $room_quantities = $_SESSION['global_itinerary_plan_ID'];
-        $vendor_id = $_SESSION['global_vendor_id'];
-        $vehicle_type = $_SESSION['global_vehicle_type'];
-        $vehicle_quantity = $_SESSION['global_vehicle_quantity'];
+            $room_quantities=$GLOBALS['global_itinerary_plan_ID'];
+            $vendor_id=$GLOBALS['global_vendor_id'];
+            $vehicle_type=$GLOBALS['global_vehicle_type'];
+            $vehicle_quantity=$GLOBALS['global_vehicle_quantity'];
 
-        foreach ($vehicle_types as $index => $vehicle_type):
-            $room_id = explode('_', $vehicle_type)[0];
-            $vehicle_type_id = explode('_', $vehicle_type)[1];
-            $room_qty = $room_quantities[$index];
-            $vehicle_type_name = getROOMTYPE_DETAILS($vehicle_type_id, 'vehicle_type_title');
-            $room_title = getROOM_DETAILS($room_id, 'room_title');
-            $room_details .= $vehicle_type_name . ' - ' . $room_title . ': ' . $room_qty;
-            $room_details .= "\n";
-        endforeach;
+             foreach ($vehicle_types as $index => $vehicle_type):
+                        $room_id = explode('_', $vehicle_type)[0];
+                        $vehicle_type_id = explode('_', $vehicle_type)[1];
+                        $room_qty = $room_quantities[$index];
+                        $vehicle_type_name = getROOMTYPE_DETAILS($vehicle_type_id,'vehicle_type_title');
+                        $room_title = getROOM_DETAILS($room_id,'room_title');
+                        $room_details .= $vehicle_type_name . ' - ' . $room_title . ': ' . $room_qty;
+                        $room_details.="\n";
+                       endforeach;
 
-        $room_details = '';
+$room_details = '';
 
-        foreach ($room_types as $index => $room_type):
-            $room_id = explode('_', $room_type)[0];
-            $room_type_id = explode('_', $room_type)[1];
-            $room_qty = $room_quantities[$index];
-            $room_type_name = getROOMTYPE_DETAILS($room_type_id, 'room_type_title');
-            $room_title = getROOM_DETAILS($room_id, 'room_title');
-            $room_details .= $room_type_name . ' - ' . $room_title . ': ' . $room_qty;
-            $room_details .= "\n";
-        endforeach;
+              foreach ($room_types as $index => $room_type):
+                        $room_id = explode('_', $room_type)[0];
+                        $room_type_id = explode('_', $room_type)[1];
+                        $room_qty = $room_quantities[$index];
+                        $room_type_name = getROOMTYPE_DETAILS($room_type_id,'room_type_title');
+                        $room_title = getROOM_DETAILS($room_id,'room_title');
+                        $room_details .= $room_type_name . ' - ' . $room_title . ': ' . $room_qty;
+                        $room_details.="\n";
+                       endforeach;
 
-        $agent_name = getAGENT_details($agent_ID, '', 'label');
+              $agent_name = getAGENT_details($agent_ID, '', 'label');
         $travel_expert_id = getAGENT_details($agent_ID, '', 'travel_expert_id');
 
         if ($travel_expert_id) :
@@ -69,7 +69,7 @@
         $company_email_id = getGLOBALSETTING('company_email_id');
         $company_contact_no = getGLOBALSETTING('company_contact_no');
         $current_YEAR = date('Y');
-        $description = "An Itinerary for the specific date the hotel has been modified.";
+        $description="An Itinerary for the specific date the hotel has been modified.";
         $site_logo = BASEPATH . 'assets/img/' . getGLOBALSETTING('company_logo');
         $footer_content = " Copyright &copy; $current_YEAR | $company_name";
 
@@ -925,9 +925,9 @@
 
         $subject = "$site_title - Hotel Amendment Confirmation #$confirmed_itinerary_quote_ID";
         $send_from = "$SMTP_EMAIL_SEND_FROM";
-        $to = [$email_to];
-        $cc = [$cc_email_id];
-        $Bcc = [$bcc_emailid];
+        $to = $email_to;
+        $Bcc = $bcc_emailid;
+        $cc = $cc_emailid;
         $sender_name = "$SMTP_EMAIL_SEND_NAME";
         SMTP_EMAIL_CONFIG($to, $cc, $reply_to, $send_from, $Bcc, $sender_name, $subject, $message_template);
 

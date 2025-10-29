@@ -64,8 +64,8 @@ if (isset($_POST['login']) && $_POST['login'] == 'confirm_login') :
             $_SESSION['dvi_reg_user_name'] = $user_email;
             $_SESSION['dvi_reg_agent_id'] = $agent_id;
             $_SESSION['dvi_reg_user_level'] = $roleID;
-            if (($staff_id != 0 && $staff_id != '') && ($roleID == 6)):
-                $_SESSION['dvi_reg_accounts_id'] = $staff_id;
+            if(($staff_id!=0 && $staff_id!='') && ($roleID==6)):
+                  $_SESSION['dvi_reg_accounts_id'] = $staff_id;
             endif;
             $_SESSION['dvi_HTTP_USER_AGENT'] = md5($_SERVER['HTTP_USER_AGENT']);
             $stamp = time();
@@ -79,8 +79,8 @@ if (isset($_POST['login']) && $_POST['login'] == 'confirm_login') :
             setcookie("dvi_reg_guide_id", $_SESSION['dvi_reg_guide_id'], time() + COOKIE_TIME_OUT, "/", "", true, true);
             setcookie("dvi_reg_vendor_id", $_SESSION['dvi_reg_vendor_id'], time() + COOKIE_TIME_OUT, "/", "", true, true);
             setcookie("dvi_reg_staff_id", $_SESSION['dvi_reg_staff_id'], time() + COOKIE_TIME_OUT, "/", "", true, true);
-            if (($staff_id != 0 && $staff_id != '') && ($roleID == 6)):
-                setcookie("dvi_reg_accounts_id", $_SESSION['dvi_reg_accounts_id'], time() + COOKIE_TIME_OUT, "/", "", true, true);
+             if(($staff_id!=0 && $staff_id!='') && ($roleID==6)):
+                  setcookie("dvi_reg_accounts_id", $_SESSION['dvi_reg_accounts_id'], time() + COOKIE_TIME_OUT, "/", "", true, true);
             endif;
             setcookie("dvi_reg_agent_id", $_SESSION['dvi_reg_agent_id'], time() + COOKIE_TIME_OUT, "/", "", true, true);
             setcookie("dvi_reg_user_level", $_SESSION['dvi_reg_user_level'], time() + COOKIE_TIME_OUT, "/", "", true, true);

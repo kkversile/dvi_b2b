@@ -17,7 +17,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
         $itinerary_plan_ID = $_POST['_ID'];
 
-        $select_itinerary_plan_details_query = sqlQUERY_LABEL("SELECT `agent_id`,`staff_id`,`arrival_location`, `departure_location`, `preferred_hotel_category`, `preferred_hotel_facilities`, `itinerary_quote_ID`, `trip_start_date_and_time`, `trip_end_date_and_time`, `arrival_type`, `departure_type`, `expecting_budget`, `itinerary_type`, `entry_ticket_required`, `no_of_routes`, `no_of_days`, `no_of_nights`, `total_adult`, `total_children`, `total_infants`, `nationality`, `itinerary_preference`, `meal_plan_breakfast`, `meal_plan_lunch`, `meal_plan_dinner`, `preferred_room_count`, `total_extra_bed`, `total_child_with_bed`, `total_child_without_bed`, `guide_for_itinerary`, `food_type`, `special_instructions`, `pick_up_date_and_time` FROM `dvi_itinerary_plan_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_ID'") or die("#1-UNABLE_TO_COLLECT_ITINEARY_LIST:" . sqlERROR_LABEL());
+        $select_itinerary_plan_details_query = sqlQUERY_LABEL("SELECT `agent_id`,`staff_id`,`arrival_location`, `departure_location`, `itinerary_quote_ID`, `trip_start_date_and_time`, `trip_end_date_and_time`, `arrival_type`, `departure_type`, `expecting_budget`, `itinerary_type`, `entry_ticket_required`, `no_of_routes`, `no_of_days`, `no_of_nights`, `total_adult`, `total_children`, `total_infants`, `nationality`, `itinerary_preference`, `meal_plan_breakfast`, `meal_plan_lunch`, `meal_plan_dinner`, `preferred_room_count`, `total_extra_bed`, `total_child_with_bed`, `total_child_without_bed`, `guide_for_itinerary`, `food_type`, `special_instructions`, `pick_up_date_and_time` FROM `dvi_itinerary_plan_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_ID'") or die("#1-UNABLE_TO_COLLECT_ITINEARY_LIST:" . sqlERROR_LABEL());
         $total_itinerary_plan_details_count = sqlNUMOFROW_LABEL($select_itinerary_plan_details_query);
         if ($total_itinerary_plan_details_count > 0) :
             while ($fetch_itinerary_plan_data = sqlFETCHARRAY_LABEL($select_itinerary_plan_details_query)) :
@@ -25,8 +25,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 $staff_id = $fetch_itinerary_plan_data['staff_id'];
                 $arrival_location = $fetch_itinerary_plan_data['arrival_location'];
                 $departure_location = $fetch_itinerary_plan_data['departure_location'];
-                $preferred_hotel_category = $fetch_itinerary_plan_data['preferred_hotel_category'];
-                $preferred_hotel_facilities = $fetch_itinerary_plan_data['preferred_hotel_facilities'];
                 $itinerary_quote_ID = $fetch_itinerary_plan_data['itinerary_quote_ID'];
                 $trip_start_date_and_time = $fetch_itinerary_plan_data['trip_start_date_and_time'];
                 $trip_start_date = date('d/m/Y', strtotime($trip_start_date_and_time));
@@ -65,12 +63,10 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 $room_type_container_add_class = "d-none";
                 $food_preferences_add_class = "d-none";
                 $meal_plan_add_class = "d-none";
-                $hotel_preferences_add_class = "d-none";
             else :
                 $room_type_container_add_class = "";
                 $food_preferences_add_class = "";
                 $meal_plan_add_class = "";
-                $hotel_preferences_add_class = "";
             endif;
         else :
             $arrival_type = 1;
@@ -84,7 +80,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
             $add_days_disabled = 'disabled';
             $itinerary_preference = 2;
             $meal_plan_breakfast = 1;
-            $hotel_preferences_add_class = "d-none";
         endif;
 
         if ($logged_user_level == 1) :
@@ -178,7 +173,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                         <label class="form-label" for="agent">Agent<span class="text-danger">*</span></label>
                                         <div class="form-group">
                                             <select name="agent" id="agent" class="form-select form-control location" required>
-                                                <?= getAGENT_details($agent_id, $staff_id, 'agent_with_company') ?>
+                                                <?= getAGENT_details($agent_id, '', 'agent_with_company') ?>
                                             </select>
                                         </div>
                                     </div>
@@ -229,27 +224,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                 </div>
                             </div>
 
-                            <div class="col-md-6 <?= $hotel_preferences_add_class; ?>" id="about_hotel_category">
-                                <div class="form-group">
-                                    <label class="form-label" for="hotel_category">Hotel Category (Maximum 4 Only)<span class="text-danger">*</span></label>
-                                    <div class="form-group">
-                                        <select name="hotel_category[]" id="hotel_category" multiple class="form-select form-control location">
-                                            <?= getHOTEL_CATEGORY_DETAILS($preferred_hotel_category, 'multi_select'); ?>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6 <?= $hotel_preferences_add_class; ?>" id="about_hotel_facilities">
-                                <div class="form-group">
-                                    <label class="form-label" for="hotel_facilities">Hotel Facilities (Optional)</label>
-                                    <div class="form-group">
-                                        <select name="hotel_facilities[]" id="hotel_facilities" multiple class="form-select form-control location">
-                                            <option value=""> Choose Hotel Facilities</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
 
                             <div class="col-md-2">
                                 <label class="form-label" for="trip_start_date_and_time">Trip Start Date<span class="text-danger">*</span></label>
@@ -269,7 +243,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                             </div>
                             <?php
                             if ($itinerary_plan_ID) {
-                                $disabled_itinerary_type = 'disabled';
+                                $disabled_itinerary_type = ''; //disabled
                             } else {
                                 $disabled_itinerary_type = ''; // Ensure the variable is always set
                             }
@@ -521,7 +495,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                     </div>
                                 <?php endif; ?>
                             </div>
-
+                           
                             <div id="vehicle_pick_up_date_and_time" class="col-md-3">
                                 <label class="form-label" for="pick_up_date_and_time">Pick Up Date & Time<span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" placeholder="DD/MM/YYYY HH:MM" id="pick_up_date_and_time" name="pick_up_date_and_time" value="<?= $pick_up_date_and_time; ?>" />
@@ -1126,10 +1100,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 })[0].selectize;
 
                 <?php if (empty($itinerary_plan_ID)) : ?>
-
-                    $('#about_hotel_category').addClass('d-none');
-                    $('#about_hotel_facilities').addClass('d-none');
-
                     // Initialize the UI based on the current value
                     var initialValue = itinerarytypeSelectize.getValue();
                     setupItineraryTypeUI(initialValue);
@@ -1318,13 +1288,13 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                     });
 
                     var selected_itinerary_type = $('#itinerary_type').val();
-                    setupItineraryTypeUI(selected_itinerary_type);
+                    setupItineraryTypeUI(selected_itinerary_type); 
                 }
 
                 // Attach event listener to the end date and time input fields
                 document.getElementById("trip_end_date_and_time").addEventListener("change", handleEndDateChange);
 
-                <?php if (!in_array($logged_user_level, [3, 4, 8])): ?>
+                <?php if (!in_array($logged_user_level, [4, 8])): ?>
                     //get_destination_location_details();
                     function initAgentSelect(defaultVal) {
                         if ($('#agent')[0].selectize) $('#agent')[0].selectize.destroy();
@@ -1522,123 +1492,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                     });
                     validateVehicleCount();
                 });
-
-
-                // Initialize hotel category selectize
-                var hotelCategorySelectize = $('#hotel_category').selectize({
-                    maxItems: 4
-                })[0].selectize;
             });
-
-            $(function() {
-                var raw = <?= json_encode($preferred_hotel_facilities ?? []); ?>;
-
-                // normalize
-                var preSelectedFacilities = (function normalize(x) {
-                    if (Array.isArray(x)) return x.map(String);
-                    if (x == null) return [];
-                    if (typeof x === 'number') return [String(x)];
-                    if (typeof x === 'string') {
-                        if (!x.trim()) return [];
-                        try {
-                            var parsed = JSON.parse(x);
-                            if (Array.isArray(parsed)) return parsed.map(String);
-                        } catch (_) {}
-                        // ✅ split by comma for facilities list
-                        return x.split(',').map(function(s) {
-                            return s.trim();
-                        }).filter(Boolean);
-                    }
-                    if (typeof x === 'object') {
-                        if (Array.isArray(x.data)) return x.data.map(String);
-                        return Object.values(x).map(String);
-                    }
-                    return [];
-                })(raw);
-
-
-                var hotelFacilitiesSelectize = $('#hotel_facilities').selectize({
-                    valueField: 'value',
-                    labelField: 'text',
-                    searchField: 'text',
-                    maxItems: null, // allow multi
-                    create: false,
-                    persist: false,
-                    plugins: ['select_on_focus']
-                })[0].selectize;
-
-                // 👇 now inside
-                function loadFacilitiesFor(categories, setPreselected) {
-                    $.ajax({
-                        type: "POST",
-                        url: "engine/ajax/__ajax_get_hotel_facilities.php",
-                        data: {
-                            hotel_category_ids: categories || []
-                        },
-                        dataType: 'json',
-                        success: function(response) {
-                            // Clear selection & options
-                            hotelFacilitiesSelectize.clear(true);
-                            hotelFacilitiesSelectize.clearOptions();
-
-                            // Normalize server response to {value: "id", text: "label"}
-                            var options = (response || []).map(function(o) {
-                                // adapt these keys if your PHP returns different names (e.g. o.id / o.name)
-                                var val = (o.value != null ? o.value : o.id);
-                                var lbl = (o.text != null ? o.text : o.name);
-                                return {
-                                    value: String(val),
-                                    text: String(lbl || val)
-                                };
-                            });
-
-                            // Add & refresh
-                            hotelFacilitiesSelectize.addOption(options);
-                            hotelFacilitiesSelectize.refreshOptions(false);
-
-                            // Build a fast lookup set
-                            var optionSet = new Set(options.map(function(o) {
-                                return o.value;
-                            }));
-
-                            // Filter preselected -> only those present in options
-                            var valid = (preSelectedFacilities || []).map(String).filter(function(v) {
-                                return optionSet.has(v);
-                            });
-
-                            // Debug (remove once working)
-                            console.log('preSelectedFacilities:', preSelectedFacilities);
-                            console.log('options:', options);
-                            console.log('valid to select:', valid);
-
-                            if (!valid.length) return;
-
-                            // Try setValue first
-                            hotelFacilitiesSelectize.setValue(valid, false);
-
-                            // If setValue didn’t render items (some Selectize builds can be finicky), fallback:
-                            var actuallySelected = hotelFacilitiesSelectize.items || [];
-                            if (actuallySelected.length !== valid.length) {
-                                hotelFacilitiesSelectize.clear(true);
-                                valid.forEach(function(v) {
-                                    // Add item only if option exists
-                                    if (optionSet.has(v)) hotelFacilitiesSelectize.addItem(v, false);
-                                });
-                            }
-                        }
-                    });
-                }
-
-                $('#hotel_category').on('change', function() {
-                    var cats = ($(this).val() || []).map(String);
-                    loadFacilitiesFor(cats, false);
-                });
-
-                // initial load for edit pages
-                var initialCats = ($('#hotel_category').val() || []).map(String);
-                loadFacilitiesFor(initialCats, true);
-            });
-
 
             function handleDayNightCalcChange(selectedDates, dateStr, instance) {
                 const startDateStr = document.getElementById("trip_start_date_and_time").value;
@@ -2337,8 +2191,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                     var add_room_container = document.getElementById('add_room_container');
                     var meal_plan_checkbox = document.getElementById('meal_plan_checkbox');
                     var food_preferences = document.getElementById('food_preferences');
-                    var about_hotel_category = document.getElementById('about_hotel_category');
-                    var about_hotel_facilities = document.getElementById('about_hotel_facilities');
 
                     // If preference is "Vehicle" or "Both Hotel and Vehicle", show vehicle div sections
                     if (selectedPreference === '2' || selectedPreference === '3') {
@@ -2365,13 +2217,10 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                         $('#add_room_container').addClass('d-none');
                         $('#meal_plan_checkbox').addClass('d-none');
                         $('#food_preferences').addClass('d-none');
-                        $('#about_hotel_category').addClass('d-none');
-                        $('#about_hotel_facilities').addClass('d-none');
                         $('#vehicle_type_traveller').removeClass('d-none');
                         $('#vehicle_total_adult').attr('required');
                         $('#vehicle_total_children').attr('required');
                         $('#vehicle_total_infant').attr('required');
-                        $('#hotel_category').removeAttr('required');
                     } else {
                         add_room_container.innerHTML = '';
                         meal_plan_checkbox.innerHTML = '';
@@ -2379,14 +2228,11 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                         $('#add_room_container').removeClass('d-none');
                         $('#meal_plan_checkbox').removeClass('d-none');
                         $('#food_preferences').removeClass('d-none');
-                        $('#about_hotel_category').removeClass('d-none');
-                        $('#about_hotel_facilities').removeClass('d-none');
+
                         $('#vehicle_type_traveller').addClass('d-none');
                         $('#vehicle_total_adult').removeAttr('required');
                         $('#vehicle_total_children').removeAttr('required');
                         $('#vehicle_total_infant').removeAttr('required');
-
-                        $('#hotel_category').attr('required', true);
 
                         // UI template — input placed beside the Add Rooms button
                         const add_room_container_details = `
@@ -3943,27 +3789,17 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
             //     }
             // }
 
+            // 1) Keep this loader only at the outer boundary
             async function submitForm(OPTIMIZE_ROUTE) {
-                // Count the total number of route tabs
                 let totalRouteTabs = $(".tab-pane.fade").length;
 
-                // Debug: Log the total number of route tabs
-                // console.log('Total route tabs:', totalRouteTabs);
-
-                // Create a FormData object from the form
                 const form = $('#form_itinerary_basicinfo')[0];
                 const data = new FormData(form);
-
-                // Append additional data to the FormData object
                 data.append('total_route_tabs', totalRouteTabs);
 
-                // Determine the URL based on the OPTIMIZE_ROUTE flag
                 const _url = OPTIMIZE_ROUTE === '1' ?
                     'engine/ajax/ajax_latest_manage_itineary.php?type=itineary_basic_info_with_optimized_route' :
                     'engine/ajax/ajax_latest_manage_itineary.php?type=itineary_basic_info';
-
-                // Debug: Log the URL being used for the AJAX request
-                // console.log('AJAX URL:', _url);
 
                 toggleLoader(true);
 
@@ -3975,47 +3811,108 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                         processData: false,
                         contentType: false,
                         cache: false,
-                        timeout: 800000, // 800 seconds (13.3 minutes)
+                        timeout: 800000,
                         dataType: 'json'
                     });
 
-                    // Debug: Log the response from the server
-                    // console.log('Response:', response);
-                    if (response.result_success && response.i_result && Array.isArray(response.inserted_itineries)) {
-                        if (Array.isArray(response.inserted_itineries)) {
-                            const windowOpenCounter = {
-                                count: 0
-                            };
-                            response.inserted_itineries.forEach((itinerary_plan_ID, index) => {
-                                const redirect_URL =
-                                    `latestitinerary.php?route=edit&formtype=generate_itinerary&id=${itinerary_plan_ID}&selected_group_type=1`;
+                    // Gate check: be tolerant to different success flags
+                    const itineraries = response?.inserted_itineries;
+                    const ok = response?.success || response?.result_success || response?.i_result;
 
-                                const itineraryResponse = {
-                                    i_result: true,
-                                    success: true,
-                                    redirect_URL,
-                                    itinerary_plan_ID,
-                                    itinerary_prefrence: response.itinerary_prefrence,
-                                    result_success: true
-                                };
+                    if (ok && Array.isArray(itineraries) && itineraries.length > 0) {
+                        TOAST_NOTIFICATION('success', 'Itinerary Basic Details Added', 'Success !!!');
 
-                                handleDefaultResponse(
-                                    itineraryResponse,
-                                    redirect_URL,
-                                    index,
-                                    response.inserted_itineries.length,
-                                    windowOpenCounter
-                                );
+                        // 2) Pre-create vehicle plans for ALL itineraries *before* redirect
+                        const results = await createVehiclePlansForAll(itineraries);
+
+                        // Optional: surface any failures
+                        const failures = results.filter(r => !r.success);
+                        if (failures.length) {
+                            failures.forEach(f => {
+                                TOAST_NOTIFICATION('error', 'Vehicle Plan', `Failed for itinerary ${f.id}: ${f.message || 'Unknown error'}`);
                             });
                         }
+
+                        // 3) Redirect *once* to the first itinerary (single tab)
+                        const firstId = itineraries[0];
+                        const redirect_URL = `latestitinerary.php?route=add&formtype=generate_itinerary&id=${firstId}&selected_group_type=1`;
+                        window.location.href = redirect_URL;
+
                     } else {
-                        handleResponse(response, response.redirect_URL);
+                        // Fall back to your existing handler
+                        handleResponse(response, response?.redirect_URL);
                     }
 
                 } catch (error) {
                     console.error('Error submitting form:', error);
+                    handleErrors(['Network or server error during submission']);
                 } finally {
                     toggleLoader(false);
+                }
+            }
+
+            /**
+             * Sequentially create vehicle plans for every itinerary.
+             * Sequential = safer for your server and guarantees order.
+             */
+            async function createVehiclePlansForAll(itineraryIds) {
+                const out = [];
+                for (const id of itineraryIds) {
+                    try {
+                        const resp = await getdefaultVEHICLEPLANDETAILS(id);
+                        if (resp?.success) {
+                            out.push({
+                                id,
+                                success: true
+                            });
+                        } else {
+                            out.push({
+                                id,
+                                success: false,
+                                message: (resp && resp.errors && resp.errors[0]) || 'Unknown error'
+                            });
+                        }
+                    } catch (e) {
+                        out.push({
+                            id,
+                            success: false,
+                            message: e?.message || 'Exception'
+                        });
+                    }
+                }
+                return out;
+            }
+
+            // 3) Keep this function focused. No loader toggles here (outer handles it).
+            async function getdefaultVEHICLEPLANDETAILS(itinerary_plan_ID) {
+                try {
+                    return await $.ajax({
+                        type: 'post',
+                        url: 'engine/ajax/ajax_latest_itineary_manage_vehicle_details.php?type=add_vehicle_plan',
+                        data: {
+                            _ID: itinerary_plan_ID
+                        },
+                        dataType: 'json',
+                        timeout: 120000
+                    });
+                } catch (error) {
+                    console.error('Error fetching vehicle plan details:', error);
+                    return {
+                        success: false,
+                        errors: [error?.message || 'Request failed']
+                    };
+                }
+            }
+
+            // 4) Your existing helpers are fine; keep them.
+            function handleErrors(errors) {
+                console.error('Errors:', errors);
+                if (Array.isArray(errors) && errors.length > 0) {
+                    errors.forEach(error => {
+                        TOAST_NOTIFICATION('error', 'Error', error);
+                    });
+                } else {
+                    TOAST_NOTIFICATION('error', 'Error', 'An unknown error occurred.');
                 }
             }
 
@@ -4071,7 +3968,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 }
             }
 
-            async function getdefaultVEHICLEPLANDETAILS(redirect_URL, itinerary_plan_ID) {
+            /* async function getdefaultVEHICLEPLANDETAILS(redirect_URL, itinerary_plan_ID) {
                 toggleLoader(true);
                 try {
                     const response = await $.ajax({
@@ -4093,7 +3990,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 } finally {
                     toggleLoader(false);
                 }
-            }
+            } */
 
             function handleDefaultVehiclePlanResponse(response, redirect_URL) {
                 if (response && response.success) {
@@ -4104,7 +4001,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 }
             }
 
-            function handleErrors(errors) {
+            /* function handleErrors(errors) {
                 console.error('Errors:', errors);
                 // Display errors to the user, e.g., using a notification or alert
                 if (Array.isArray(errors) && errors.length > 0) {
@@ -4114,7 +4011,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 } else {
                     TOAST_NOTIFICATION('error', 'Error', 'An unknown error occurred.');
                 }
-            }
+            } */
 
             $(document).ready(function() {
                 $("#form_itinerary_basicinfo").submit(async function(event) {

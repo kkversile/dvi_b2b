@@ -288,7 +288,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                             </div>
                                         <?php endif; ?>
 
-                                        <?php if (($additional_margin > 0) && ($itinerary_no_of_days <= $itinerary_additional_margin_day_limit) && ($logged_user_level == 1)):
+                                        <?php if ($additional_margin > 0 && $itinerary_no_of_days <= $itinerary_additional_margin_day_limit):
                                         ?>
                                             <div class="row mb-2">
                                                 <div class="col-8"><span class="text-heading fw-bold">Total Additional Margin (<?= $itinerary_additional_margin_percentage; ?>%)</span></div>
@@ -924,6 +924,138 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                     }
                 });
             <?php endif; ?>
+
+            /* document.getElementById("download-pdf-btn").addEventListener("click", function() {
+                const container = document.getElementById("pdf-container");
+                const elementToRemove = document.getElementById("remove-this");
+
+                // Create loader element with GIF
+                const loader = document.createElement("div");
+                loader.id = "pdf-loader";
+                loader.innerHTML = `
+                    <div style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
+                        <img src="assets/img/pdf_download.gif" alt="Loading..." style="width: 300px; height: 200px;" />
+                    </div>`;
+                document.body.appendChild(loader); // Show loader
+
+                // Temporarily remove the element you want to exclude from the PDF
+                let parentElement = elementToRemove.parentNode;
+                if (elementToRemove) {
+                    parentElement.removeChild(elementToRemove); // Completely remove the element
+                }
+
+                // Remove background highlight for gradient text before rendering to PDF
+                const textElements = document.querySelectorAll(".text-primary");
+                textElements.forEach(element => {
+                    element.style.background = 'none'; // Remove any background (highlight)
+                });
+
+                // Render the container with html2canvas
+                html2canvas(container, {
+                    scale: 2
+                }).then((canvas) => {
+                    // Restore the element after rendering the PDF
+                    if (elementToRemove) {
+                        parentElement.appendChild(elementToRemove); // Re-append the element
+                    }
+
+                    // After rendering, restore background to the text (if needed for other use cases)
+                    textElements.forEach(element => {
+                        element.style.background = ''; // Reset background to original (if needed)
+                    });
+
+                    const pdf = new jspdf.jsPDF("p", "mm", "a4"); // Default A4 size in portrait
+                    const filename = itineraryQuoteID && itineraryQuoteID.trim() !== "" ?
+                        `${itineraryQuoteID}.pdf` :
+                        "output.pdf";
+                    const pageWidth = pdf.internal.pageSize.getWidth(); // A4 width in mm
+                    const pageHeight = pdf.internal.pageSize.getHeight(); // A4 height in mm
+
+                    const outerMargin = 5; // Outer margin for the page (top, left, right, bottom)
+                    const innerBorderMargin = 5; // Spacing between the outer margin and the inner border
+                    const contentMargin = 5; // Margin inside the inner border
+
+                    const innerBorderLeft = outerMargin + innerBorderMargin;
+                    const innerBorderTop = outerMargin + innerBorderMargin;
+                    const innerBorderRight = pageWidth - outerMargin - innerBorderMargin;
+                    const innerBorderBottom = pageHeight - outerMargin - innerBorderMargin;
+
+                    const contentLeft = innerBorderLeft + contentMargin;
+                    const contentTop = innerBorderTop + contentMargin;
+                    const contentWidth = innerBorderRight - innerBorderLeft - 2 * contentMargin;
+                    const contentHeight = innerBorderBottom - innerBorderTop - 2 * contentMargin;
+
+                    const imgWidth = contentWidth; // Width adjusted for content margins
+                    const imgHeight = (canvas.height * imgWidth) / canvas.width; // Maintain aspect ratio
+                    const availableHeight = contentHeight; // Adjusted for content height
+
+                    const pageHeightPx = (availableHeight * canvas.height) / imgHeight; // Page height in pixels
+
+                    let heightLeftPx = canvas.height; // Total height of the canvas
+                    let positionPx = 0; // Starting position in pixels
+
+                    while (heightLeftPx > 0) {
+                        const currentHeight = Math.min(pageHeightPx, heightLeftPx);
+
+                        const pageCanvas = document.createElement("canvas");
+                        pageCanvas.width = canvas.width;
+                        pageCanvas.height = currentHeight;
+
+                        const pageContext = pageCanvas.getContext("2d");
+                        pageContext.drawImage(
+                            canvas,
+                            0,
+                            positionPx, // Start from the current position
+                            canvas.width,
+                            currentHeight,
+                            0,
+                            0,
+                            pageCanvas.width,
+                            pageCanvas.height
+                        );
+
+                        const imgData = pageCanvas.toDataURL("image/png");
+
+                        // Add the image to the PDF inside the content area
+                        pdf.addImage(
+                            imgData,
+                            "PNG",
+                            contentLeft,
+                            contentTop,
+                            imgWidth,
+                            (currentHeight * imgWidth) / canvas.width
+                        );
+
+                        // Draw the inner border
+                        pdf.setLineWidth(0.2); // Border thickness
+                        pdf.rect(innerBorderLeft, innerBorderTop, innerBorderRight - innerBorderLeft, innerBorderBottom - innerBorderTop);
+
+                        heightLeftPx -= pageHeightPx; // Reduce height left
+                        positionPx += pageHeightPx; // Move to the next part of the canvas
+
+                        if (heightLeftPx > 0) {
+                            pdf.addPage(); // Add a new page for remaining content
+                        }
+                    }
+
+                    // Save the PDF with the given name
+                    pdf.save(filename); // Save with dynamic or fallback filename
+
+                    // Remove the loader after PDF is generated
+                    document.body.removeChild(loader);
+
+                    // Show toast notification
+                    TOAST_NOTIFICATION('success', 'Successfully downloaded PDF', 'Success !!!', '', '', '', '', '', '', '', '', '');
+                }).catch((error) => {
+                    console.error("Error generating PDF:", error);
+
+                    // Remove the loader even if an error occurs
+                    document.body.removeChild(loader);
+
+                    // Show toast notification for error
+                    TOAST_NOTIFICATION('error', 'Failed to download PDF', 'Error !!!', '', '', '', '', '', '', '', '', '');
+                });
+            }); */
         </script>
         <!-- END OF THE OVERALL COST -->
 <?php
@@ -947,7 +1079,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
         endif;
 
         //RESET ALL THE VENDOR SELECTION
-        $update_agent_margin = sqlQUERY_LABEL("UPDATE `dvi_itinerary_plan_details` SET `agent_margin` = '$agent_margin' WHERE `deleted` = '0' AND `status` = '1' AND `itinerary_plan_id` = '$itinerary_plan_id'") or die("#3-UNABLE_TO_UPDATE_DETAILS:" . sqlERROR_LABEL());
+        $update_agent_margin = sqlQUERY_LABEL("UPDATE `dvi_itinerary_plan_details` SET `agent_margin` = '$agent_margin' WHERE `deleted` = '0' AND `status` = '1' AND `itinerary_plan_id` = '$itinerary_plan_ID'") or die("#3-UNABLE_TO_UPDATE_DETAILS:" . sqlERROR_LABEL());
 
         $TOTAL_ITINEARY_GUIDE_CHARGES = getITINEARY_TOTAL_GUIDE_CHARGES_DETAILS('', $itinerary_plan_ID, '', 'TOTAL_ITINEARY_GUIDE_CHARGES');
         $total_net_charge = ((getITINEARY_COST_DETAILS($itinerary_plan_ID, $itinerary_group_TYPE, 'itineary_gross_total_amount')) + ($TOTAL_ITINEARY_GUIDE_CHARGES));

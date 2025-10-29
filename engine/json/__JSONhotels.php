@@ -8,59 +8,78 @@
 * Copyright (c) 2010-2023 Touchmark Descience Pvt Ltd
 *
 */
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+
 include_once('../../jackus.php');
-
-
-ini_set('display_errors', 1);
-ini_set('log_errors', 1); 
 
 if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH'] == 'XMLHttpRequest')) : //CHECK AJAX REQUEST
 
-    $hotel_state = isset($_GET['hotel_state']) ? (int)$_GET['hotel_state'] : 0;
-    $hotel_city = isset($_GET['hotel_city']) ? (int)$_GET['hotel_city'] : 0;
-    $hotel_status = isset($_GET['hotel_status']) ? $_GET['hotel_status'] : '';
-    $hotel_category = isset($_GET['hotel_category']) ? $_GET['hotel_category'] : '';
-    $hotel_country = isset($_GET['hotel_country']) ? (int)$_GET['hotel_country'] : 0;
 
-    $call = "CALL get_hotels_fullinfo($hotel_state, $hotel_city, '$hotel_status', '$hotel_category', $hotel_country)";
+    $hotel_state = $_GET['hotel_state'];
+    $hotel_city = $_GET['hotel_city'];
 
-    // Run stored procedure (same as you run any query!)
-    $res = sqlQUERY_LABEL($call);
+    if ($hotel_state != '' && $hotel_state != '0') :
+        $filterbyhotelstate = " and `hotel_state` = '$hotel_state' ";
+    else :
+        $filterbyhotelstate = "";
+    endif;
 
-    $data = [];
-    $counter = 1; // Start from 1, or 0 if you prefer
-    while ($row = sqlFETCHARRAY_LABEL($res)) {
-        $row['count'] = $counter++;
-        $badgeArr = [];
-        $codeArr = [];
+    if ($hotel_city != '' && $hotel_city != '0') :
+        $filterbyhotelcity = " and `hotel_city` = '$hotel_city' ";
+    else :
+        $filterbyhotelcity = "";
+    endif;
 
-        if (!empty($row['hotel_code'])) {
-            $badgeArr[] = '<span class="badge bg-primary">DVI</span>';
-            $codeArr[] = $row['hotel_code'];
-        }
-        if (!empty($row['tbo_hotel_code'])) {
-            $badgeArr[] = '<span class="badge bg-success">TBO</span>';
-            $codeArr[] = $row['tbo_hotel_code'];
-        }
-        if (!empty($row['hobse_hotel_code'])) {
-            $badgeArr[] = '<span class="badge bg-info">HOBSE</span>';
-            $codeArr[] = $row['hobse_hotel_code'];
-        }
+    echo "{";
+    echo '"data":[';
 
-        $row['hotel_source'] = implode(' ', $badgeArr);
-        $row['hotel_code_display'] = implode(' / ', $codeArr);
+    $select_hotel_list_query = sqlQUERY_LABEL("SELECT `hotel_id`, `hotel_name`, `hotel_code`, `hotel_mobile`, `hotel_email`, `hotel_margin`, `hotel_margin_gst_type`, `hotel_margin_gst_percentage`, `hotel_hotspot_status`, `hotel_country`, `hotel_city`, `hotel_state`, `hotel_address`, `hotel_pincode`,`hotel_category`, `status` FROM `dvi_hotel` WHERE `deleted` = '0' {$filterbyhotelstate} {$filterbyhotelcity} ORDER BY `hotel_id` DESC") or die("#1-UNABLE_TO_COLLECT_HOTEL_LIST:" . sqlERROR_LABEL());
+    while ($fetch_list_data = sqlFETCHARRAY_LABEL($select_hotel_list_query)) :
+        $counter++;
+        $hotel_id = $fetch_list_data['hotel_id'];
+        $hotel_name = $fetch_list_data['hotel_name'];
+        $hotel_code = $fetch_list_data['hotel_code'];
+        $hotel_mobile = $fetch_list_data['hotel_mobile'];
+        $hotel_email = $fetch_list_data['hotel_email'];
+        $hotel_country = $fetch_list_data['hotel_country'];
+        $status = $fetch_list_data['status'];
+        $hotel_mobile = str_replace(',', "<br>", $fetch_list_data['hotel_mobile']);
+        $hotel_mobile_formatted = str_replace(',', "/", $fetch_list_data['hotel_mobile']);
 
-        $row['hotel_status'] = $row['status'];
-        $row['hotel_mobile'] = str_replace(',', "<br>", $row['hotel_mobile']);
-        $row['hotel_mobile_formatted'] = str_replace(',', "/", $row['hotel_mobile']);
-        $data[] = $row;
-    }
+        $hotel_state = $fetch_list_data["hotel_state"];
+        $hotel_state = getSTATELIST('', $hotel_state, 'state_label');
 
-    // Output as valid JSON for DataTables or frontend
-    echo json_encode(['data' => $data], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $hotel_city = $fetch_list_data["hotel_city"];
+        $hotel_city = getCITYLIST($hotel_state, $hotel_city, 'city_label');
+
+        $hotel_category = $fetch_list_data["hotel_category"];
+        $hotel_category = getHOTEL_CATEGORY_DETAILS($hotel_category, 'label');
+        $hotel_margin = $fetch_list_data["hotel_margin"];
+        $hotel_margin_gst_type = $fetch_list_data["hotel_margin_gst_type"];
+        $hotel_margin_gst_percentage = $fetch_list_data["hotel_margin_gst_percentage"];
+        $hotel_hotspot_status = $fetch_list_data["hotel_hotspot_status"];
+
+        $datas .= "{";
+        $datas .= '"count": "' . $counter . '",';
+        $datas .= '"hotel_name": "' . $hotel_name . '",';
+        $datas .= '"hotel_code": "' . $hotel_code . '",';
+        $datas .= '"hotel_state": "' . $hotel_state . '",';
+        $datas .= '"hotel_city": "' . $hotel_city . '",';
+        $datas .= '"hotel_mobile": "' . $hotel_mobile . '",';
+        $datas .= '"hotel_mobile_formatted": "' . $hotel_mobile_formatted . '",';
+        $datas .= '"hotel_status": "' . $status . '",';
+        $datas .= '"hotel_margin": "' . $hotel_margin . '",';
+        $datas .= '"hotel_margin_gst_type": "' . $hotel_margin_gst_type . '",';
+        $datas .= '"hotel_margin_gst_percentage": "' . $hotel_margin_gst_percentage . '",';
+        $datas .= '"hotel_hotspot_status": "' . $hotel_hotspot_status . '",';
+        $datas .= '"hotel_category": "' . $hotel_category . '",';
+        $datas .= '"modify": "' . $hotel_id . '"';
+        $datas .= " },";
+
+    endwhile; //end of while loop
+
+    $data_formatted = substr(trim($datas), 0, -1);
+    echo $data_formatted;
+    echo "]}";
 else :
     echo "Request Ignored !!!";
 endif;

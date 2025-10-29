@@ -3412,6 +3412,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                     endif;
 
                 endfor;
+		
                 if ($status_val):
                     //CONFIRMATION EMAIL 
                     $confirmed_itinerary_quote_ID = get_ITINEARY_CONFIRMED_PLAN_DETAILS($hidden_itinerary_plan_id, 'itinerary_quote_ID');
@@ -4001,6 +4002,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
             unset($_SESSION['global_g_hotel_verified_by']);
             unset($_SESSION['global_g_reservation_no']);
             unset($_SESSION['global_g_hotel_email']);
+
 
             //Email send from hotel to DVI regarding Booking details
             // Set global variables      

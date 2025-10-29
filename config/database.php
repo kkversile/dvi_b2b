@@ -10,8 +10,9 @@
 */
 
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'dvi_api');
+define('DB_NAME', 'dvi_travels');
 define('DB_USER', 'root');
 define('DB_PASSWORD', 'my@Richlabz123');
 define('DB_CHARSET', 'utf8mb4');
 define('ENVIRONMENT', 'development');
+

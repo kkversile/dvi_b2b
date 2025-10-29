@@ -34,7 +34,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
         $_hotel_latitude = trim($_POST['hotel_latitude']);
         $_hotel_longitude = trim($_POST['hotel_longitude']);
         $_hotel_hotspot_status = trim($_POST['hotel_hotspot_status']);
-        $_dvi_hotel = trim($_POST['dvi_hotel']);
 
         $_hotel_margin = trim($_POST['hotel_margin']);
         $_hotel_margin_gst_type = trim($_POST['hotel_margin_gst_type']);
@@ -136,13 +135,9 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
             //success call		
             $response['success'] = true;
 
-            $get_hotel_country_id = getCOUNTRYLIST($_hotel_country, 'country_label');
-            $get_hotel_state_id = getSTATELIST('', $_hotel_state, 'state_label');
-            $get_hotel_city_id = getCITYLIST('', $_hotel_city, 'city_label');
+            $arrFields = array('`hotel_name`', '`hotel_code`', '`hotel_place`', '`hotel_mobile`', '`hotel_email`', '`hotel_country`', '`hotel_state`', '`hotel_city`', '`hotel_address`', '`hotel_pincode`', '`hotel_margin`', '`hotel_margin_gst_type`', '`hotel_margin_gst_percentage`', '`hotel_latitude`', '`hotel_longitude`', '`hotel_category`', '`hotel_power_backup`', '`hotel_hotspot_status`', '`createdby`', '`status`');
 
-            $arrFields = array('`hotel_name`', '`hotel_code`', '`is_dvi_hotels`', '`hotel_place`', '`hotel_mobile`', '`hotel_email`', '`hotel_country`', '`hotel_state`', '`hotel_city`', '`hotel_address`', '`hotel_pincode`', '`hotel_margin`', '`hotel_margin_gst_type`', '`hotel_margin_gst_percentage`', '`hotel_latitude`', '`hotel_longitude`', '`hotel_category`', '`hotel_power_backup`', '`hotel_hotspot_status`', '`createdby`', '`status`');
-
-            $arrValues = array("$_hotel_name", "$_hotel_code", "$_dvi_hotel", "$_hotel_place", "$formatted_hotel_mobile_no", "$formatted_hotel_email_id", "$get_hotel_country_id", "$get_hotel_state_id", "$get_hotel_city_id", "$_hotel_address", "$_hotel_postal_code", "$_hotel_margin", "$_hotel_margin_gst_type", "$_hotel_margin_gst_percentage", "$_hotel_latitude", "$_hotel_longitude", "$_hotel_category", "$_hotel_powerbackup", "$_hotel_hotspot_status", "$logged_user_id", "$_hotel_status");
+            $arrValues = array("$_hotel_name", "$_hotel_code", "$_hotel_place", "$formatted_hotel_mobile_no", "$formatted_hotel_email_id", "$_hotel_country", "$_hotel_state", "$_hotel_city", "$_hotel_address", "$_hotel_postal_code", "$_hotel_margin", "$_hotel_margin_gst_type", "$_hotel_margin_gst_percentage", "$_hotel_latitude", "$_hotel_longitude", "$_hotel_category", "$_hotel_powerbackup", "$_hotel_hotspot_status", "$logged_user_id", "$_hotel_status");
 
             if ($hidden_hotel_ID != '' && $hidden_hotel_ID != 0) :
                 $sqlWhere = " `hotel_id` = '$hidden_hotel_ID' ";

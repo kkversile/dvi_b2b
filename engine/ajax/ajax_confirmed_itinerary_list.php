@@ -15,15 +15,6 @@ include_once('../../jackus.php');
 if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH'] == 'XMLHttpRequest')) : //CHECK AJAX REQUEST
 
   if ($_GET['type'] == 'show_form') :
-    $cnfi_list_filter = isset($_GET['get_cnfi_filter']) ? $_GET['get_cnfi_filter'] : '';
-    $agent_id = isset($_GET['agent_id']) ? $_GET['agent_id'] : '';
-    $guide_id = isset($_GET['guide_id']) ? $_GET['guide_id'] : '';
-    $staff_id = isset($_GET['staff_id']) ? $_GET['staff_id'] : '';
-    if ($staff_id != '' && $staff_id != '0'):
-      $logged_staff_id = $staff_id;
-      $staff_ID = $staff_id;
-    endif;
-    $vendor_id = isset($_GET['vendor_id']) ? $_GET['vendor_id'] : '';
 ?>
     <div class="row">
       <div class="col-md-12">
@@ -69,7 +60,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 <label class="form-label" for="hotel_state">Agent Staff</label>
                 <div class="form-group">
                   <select name="agent_staff_id" id="agent_staff_id" class="form-select form-control" required>
-                    <?= getAGENT_STAFF_DETAILS($staff_ID, $agent_id, 'select') ?>
+                    <?= getAGENT_STAFF_DETAILS($staff_ID, 'select') ?>
                   </select>
                 </div>
               </div>
@@ -176,27 +167,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
       $(document).ready(function() {
 
-        $('#agent_select').change(function() {
-          var agent_select = $('#agent_select').val();
-          var agent_staff_id = $('#agent_staff_id').selectize();
-          var agent_staff_selectize = agent_staff_id[0].selectize;
-          $.ajax({
-            type: 'post',
-            url: 'engine/ajax/__ajax_fetch_agent_staff.php?type=agent_staff_selectize',
-            data: {
-              agent_select: agent_select,
-            },
-            dataType: 'json',
-            success: function(response) {
-              // Append the response to the dropdown.
-              agent_staff_selectize.clear();
-              agent_staff_selectize.clearOptions();
-              agent_staff_selectize.addOption(response);
-            }
-          });
-
-        });
-
         flatpickr("#start_date", {
           dateFormat: "d-m-Y",
         });
@@ -211,42 +181,10 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
           var destination_location = $('#destination_location').val();
           var start_date = $('#start_date').val();
           var end_date = $('#end_date').val();
-
-          <?php if (!empty($cnfi_list_filter) && $cnfi_list_filter != '0'): ?>
-            var cnfi_list_filter = '<?= $cnfi_list_filter ?>';
-          <?php else: ?>
-            var cnfi_list_filter = '0';
-
-          <?php endif; ?>
-
-          <?php if (!empty($agent_id) && $agent_id != '0'): ?>
-            var agent_select = '<?= $agent_id ?>';
-          <?php else: ?>
-            var agent_select = $('#agent_select').val();
-
-          <?php endif; ?>
-          <?php if (!empty($guide_id) && $guide_id != '0'): ?>
-            var guide_select = '<?= $guide_id ?>';
-          <?php else: ?>
-            var guide_select = '0';
-
-          <?php endif; ?>
-
-          <?php if (!empty($staff_id) && $staff_id != '0'): ?>
-            var agent_staff_id = '<?= $staff_id ?>';
-
-          <?php else: ?>
-            var agent_staff_id = $('#agent_staff_id').val();
-          <?php endif; ?>
-
-          <?php if (!empty($vendor_id) && $vendor_id != '0'): ?>
-            var vendor_select = '<?= $vendor_id ?>';
-          <?php else: ?>
-            var vendor_select = '0';
-          <?php endif; ?>
-
+          var agent_select = $('#agent_select').val();
+          var agent_staff_id = $('#agent_staff_id').val();
           itinerary_LIST.ajax.url('engine/json/__JSONconfirmed_itinerary.php?source_location=' + source_location +
-            '&destination_location=' + destination_location + '&start_date=' + start_date + '&end_date=' + end_date + '&agent_id=' + agent_select + '&staff_id=' + agent_staff_id + '&cnfi_list_filter=' + cnfi_list_filter + '&guide_select=' + guide_select + '&vendor_select=' + vendor_select).load();
+            '&destination_location=' + destination_location + '&start_date=' + start_date + '&end_date=' + end_date + '&agent_id=' + agent_select + '&staff_id=' + agent_staff_id).load();
           get_destination_location_details();
         });
 
@@ -255,41 +193,10 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
           var source_location = $('#source_location').val();
           var start_date = $('#start_date').val();
           var end_date = $('#end_date').val();
-          <?php if (!empty($cnfi_list_filter) && $cnfi_list_filter != '0'): ?>
-            var cnfi_list_filter = '<?= $cnfi_list_filter ?>';
-          <?php else: ?>
-            var cnfi_list_filter = '0';
-
-          <?php endif; ?>
-
-          <?php if (!empty($agent_id) && $agent_id != '0'): ?>
-            var agent_select = '<?= $agent_id ?>';
-          <?php else: ?>
-            var agent_select = $('#agent_select').val();
-
-          <?php endif; ?>
-          <?php if (!empty($guide_id) && $guide_id != '0'): ?>
-            var guide_select = '<?= $guide_id ?>';
-          <?php else: ?>
-            var guide_select = '0';
-
-          <?php endif; ?>
-
-          <?php if (!empty($staff_id) && $staff_id != '0'): ?>
-            var agent_staff_id = '<?= $staff_id ?>';
-
-          <?php else: ?>
-            var agent_staff_id = $('#agent_staff_id').val();
-          <?php endif; ?>
-
-          <?php if (!empty($vendor_id) && $vendor_id != '0'): ?>
-            var vendor_select = '<?= $vendor_id ?>';
-          <?php else: ?>
-            var vendor_select = '0';
-          <?php endif; ?>
-
+          var agent_select = $('#agent_select').val();
+          var agent_staff_id = $('#agent_staff_id').val();
           itinerary_LIST.ajax.url('engine/json/__JSONconfirmed_itinerary.php?source_location=' + source_location +
-            '&destination_location=' + destination_location + '&start_date=' + start_date + '&end_date=' + end_date + '&agent_id=' + agent_select + '&staff_id=' + agent_staff_id + '&cnfi_list_filter=' + cnfi_list_filter + '&guide_select=' + guide_select + '&vendor_select=' + vendor_select).load();
+            '&destination_location=' + destination_location + '&start_date=' + start_date + '&end_date=' + end_date + '&agent_id=' + agent_select + '&staff_id=' + agent_staff_id).load();
         });
 
 
@@ -298,41 +205,10 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
           var destination_location = $('#destination_location').val();
           var end_date = $('#end_date').val();
           var source_location = $('#source_location').val();
-          <?php if (!empty($cnfi_list_filter) && $cnfi_list_filter != '0'): ?>
-            var cnfi_list_filter = '<?= $cnfi_list_filter ?>';
-          <?php else: ?>
-            var cnfi_list_filter = '0';
-
-          <?php endif; ?>
-
-          <?php if (!empty($agent_id) && $agent_id != '0'): ?>
-            var agent_select = '<?= $agent_id ?>';
-          <?php else: ?>
-            var agent_select = $('#agent_select').val();
-
-          <?php endif; ?>
-          <?php if (!empty($guide_id) && $guide_id != '0'): ?>
-            var guide_select = '<?= $guide_id ?>';
-          <?php else: ?>
-            var guide_select = '0';
-
-          <?php endif; ?>
-
-          <?php if (!empty($staff_id) && $staff_id != '0'): ?>
-            var agent_staff_id = '<?= $staff_id ?>';
-
-          <?php else: ?>
-            var agent_staff_id = $('#agent_staff_id').val();
-          <?php endif; ?>
-
-          <?php if (!empty($vendor_id) && $vendor_id != '0'): ?>
-            var vendor_select = '<?= $vendor_id ?>';
-          <?php else: ?>
-            var vendor_select = '0';
-          <?php endif; ?>
-
+          var agent_select = $('#agent_select').val();
+          var agent_staff_id = $('#agent_staff_id').val();
           itinerary_LIST.ajax.url('engine/json/__JSONconfirmed_itinerary.php?source_location=' + source_location +
-            '&destination_location=' + destination_location + '&start_date=' + start_date + '&end_date=' + end_date + '&agent_id=' + agent_select + '&staff_id=' + agent_staff_id + '&cnfi_list_filter=' + cnfi_list_filter + '&guide_select=' + guide_select + '&vendor_select=' + vendor_select).load();
+            '&destination_location=' + destination_location + '&start_date=' + start_date + '&end_date=' + end_date + '&agent_id=' + agent_select + '&staff_id=' + agent_staff_id).load();
         });
 
         $('#end_date').change(function() {
@@ -340,128 +216,33 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
           var source_location = $('#source_location').val();
           var destination_location = $('#destination_location').val();
           var start_date = $('#start_date').val();
-
-          <?php if (!empty($cnfi_list_filter) && $cnfi_list_filter != '0'): ?>
-            var cnfi_list_filter = '<?= $cnfi_list_filter ?>';
-          <?php else: ?>
-            var cnfi_list_filter = '0';
-
-          <?php endif; ?>
-          <?php if (!empty($agent_id) && $agent_id != '0'): ?>
-            var agent_select = '<?= $agent_id ?>';
-          <?php else: ?>
-            var agent_select = $('#agent_select').val();
-
-          <?php endif; ?>
-          <?php if (!empty($guide_id) && $guide_id != '0'): ?>
-            var guide_select = '<?= $guide_id ?>';
-          <?php else: ?>
-            var guide_select = '0';
-
-          <?php endif; ?>
-
-          <?php if (!empty($staff_id) && $staff_id != '0'): ?>
-            var agent_staff_id = '<?= $staff_id ?>';
-
-          <?php else: ?>
-            var agent_staff_id = $('#agent_staff_id').val();
-          <?php endif; ?>
-
-          <?php if (!empty($vendor_id) && $vendor_id != '0'): ?>
-            var vendor_select = '<?= $vendor_id ?>';
-          <?php else: ?>
-            var vendor_select = '0';
-          <?php endif; ?>
-
+          var agent_select = $('#agent_select').val();
+          var agent_staff_id = $('#agent_staff_id').val();
           itinerary_LIST.ajax.url('engine/json/__JSONconfirmed_itinerary.php?source_location=' + source_location +
-            '&destination_location=' + destination_location + '&start_date=' + start_date + '&end_date=' + end_date + '&agent_id=' + agent_select + '&staff_id=' + agent_staff_id + '&cnfi_list_filter=' + cnfi_list_filter + '&guide_select=' + guide_select + '&vendor_select=' + vendor_select).load();
+            '&destination_location=' + destination_location + '&start_date=' + start_date + '&end_date=' + end_date + '&agent_id=' + agent_select + '&staff_id=' + agent_staff_id).load();
         });
 
 
         $('#agent_select').change(function() {
+          var agent_select = $(this).val();
           var source_location = $('#source_location').val();
           var destination_location = $('#destination_location').val();
           var start_date = $('#start_date').val();
           var end_date = $('#end_date').val();
-
-          <?php if (!empty($cnfi_list_filter) && $cnfi_list_filter != '0'): ?>
-            var cnfi_list_filter = '<?= $cnfi_list_filter ?>';
-          <?php else: ?>
-            var cnfi_list_filter = '0';
-
-          <?php endif; ?>
-
-          <?php if (!empty($agent_id) && $agent_id != '0'): ?>
-            var agent_select = '<?= $agent_id ?>';
-          <?php else: ?>
-            var agent_select = $('#agent_select').val();
-
-          <?php endif; ?>
-          <?php if (!empty($guide_id) && $guide_id != '0'): ?>
-            var guide_select = '<?= $guide_id ?>';
-          <?php else: ?>
-            var guide_select = '0';
-
-          <?php endif; ?>
-
-          <?php if (!empty($staff_id) && $staff_id != '0'): ?>
-            var agent_staff_id = '<?= $staff_id ?>';
-
-          <?php else: ?>
-            var agent_staff_id = $('#agent_staff_id').val();
-          <?php endif; ?>
-
-          <?php if (!empty($vendor_id) && $vendor_id != '0'): ?>
-            var vendor_select = '<?= $vendor_id ?>';
-          <?php else: ?>
-            var vendor_select = '0';
-          <?php endif; ?>
-
+          var agent_staff_id = $('#agent_staff_id').val();
           itinerary_LIST.ajax.url('engine/json/__JSONconfirmed_itinerary.php?source_location=' + source_location +
-            '&destination_location=' + destination_location + '&start_date=' + start_date + '&end_date=' + end_date + '&agent_id=' + agent_select + '&staff_id=' + agent_staff_id + '&cnfi_list_filter=' + cnfi_list_filter + '&guide_select=' + guide_select + '&vendor_select=' + vendor_select).load();
+            '&destination_location=' + destination_location + '&start_date=' + start_date + '&end_date=' + end_date + '&agent_id=' + agent_select + '&staff_id=' + agent_staff_id).load();
         });
 
         $('#agent_staff_id').change(function() {
+          var agent_staff_id = $(this).val();
           var source_location = $('#source_location').val();
           var destination_location = $('#destination_location').val();
           var start_date = $('#start_date').val();
           var end_date = $('#end_date').val();
-
-          <?php if (!empty($cnfi_list_filter) && $cnfi_list_filter != '0'): ?>
-            var cnfi_list_filter = '<?= $cnfi_list_filter ?>';
-          <?php else: ?>
-            var cnfi_list_filter = '0';
-
-          <?php endif; ?>
-
-          <?php if (!empty($agent_id) && $agent_id != '0'): ?>
-            var agent_select = '<?= $agent_id ?>';
-          <?php else: ?>
-            var agent_select = $('#agent_select').val();
-
-          <?php endif; ?>
-          <?php if (!empty($guide_id) && $guide_id != '0'): ?>
-            var guide_select = '<?= $guide_id ?>';
-          <?php else: ?>
-            var guide_select = '0';
-
-          <?php endif; ?>
-
-          <?php if (!empty($staff_id) && $staff_id != '0'): ?>
-            var agent_staff_id = '<?= $staff_id ?>';
-
-          <?php else: ?>
-            var agent_staff_id = $('#agent_staff_id').val();
-          <?php endif; ?>
-
-          <?php if (!empty($vendor_id) && $vendor_id != '0'): ?>
-            var vendor_select = '<?= $vendor_id ?>';
-          <?php else: ?>
-            var vendor_select = '0';
-          <?php endif; ?>
-
+          var agent_select = $('#agent_select').val();
           itinerary_LIST.ajax.url('engine/json/__JSONconfirmed_itinerary.php?source_location=' + source_location +
-            '&destination_location=' + destination_location + '&start_date=' + start_date + '&end_date=' + end_date + '&agent_id=' + agent_select + '&staff_id=' + agent_staff_id + '&cnfi_list_filter=' + cnfi_list_filter + '&guide_select=' + guide_select + '&vendor_select=' + vendor_select).load();
+            '&destination_location=' + destination_location + '&start_date=' + start_date + '&end_date=' + end_date + '&agent_id=' + agent_select + '&staff_id=' + agent_staff_id).load();
         });
 
         // $('#agent_select').change(function() {
@@ -510,7 +291,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
           "processing": true,
           "serverSide": true,
           ajax: {
-            "url": "engine/json/__JSONconfirmed_itinerary.php?cnfi_list_filter=<?= $cnfi_list_filter; ?>&agent_id=<?= $agent_id; ?>&guide_id=<?= $guide_id; ?>&staff_id=<?= $staff_id; ?>&vendor_id=<?= $vendor_id; ?>",
+            "url": "engine/json/__JSONconfirmed_itinerary.php",
             "type": "GET",
             "data": function(d) {
               d.source_location = $('#source_location').val().trim();

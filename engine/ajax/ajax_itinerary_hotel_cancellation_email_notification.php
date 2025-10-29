@@ -14,14 +14,14 @@
 
     if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH'] == 'XMLHttpRequest')) :
 
-        $itinerary_plan_ID = $_SESSION['global_itinerary_plan_ID'];
+        $itinerary_plan_ID = $GLOBALS['global_itinerary_plan_ID'];
         $agent_ID = get_ITINERARY_PLAN_DETAILS($itinerary_plan_ID, 'itinerary_agent_id');
-        $itinerary_route_id = $_SESSION['global_itinerary_route_id'];
-        $itinerary_route_date = $_SESSION['global_itinerary_route_date'];
-        $hotel_id = $_SESSION['global_hotel_id'];
-        $room_id = $_SESSION['global_room_id'];
-        $room_type_title = $_SESSION['global_room_type_title'];
-        $room_qty = $_SESSION['global_room_qty'];
+        $itinerary_route_id = $GLOBALS['global_itinerary_route_id'];
+        $itinerary_route_date = $GLOBALS['global_itinerary_route_date'];
+        $hotel_id = $GLOBALS['global_hotel_id'];
+        $room_id = $GLOBALS['global_room_id'];
+        $room_type_title = $GLOBALS['global_room_type_title'];
+        $room_qty = $GLOBALS['global_room_qty'];
         $check_in_time = getROOM_DETAILS($room_id, 'check_in_time');
         $check_out_time = getROOM_DETAILS($room_id, 'check_out_time');
         $hotel_check_in = dateformat_datepicker($itinerary_route_date) . ' ' . date('h:i A', strtotime($check_in_time));

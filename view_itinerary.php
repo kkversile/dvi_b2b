@@ -98,20 +98,6 @@ if ($_GET['type'] == 'show_itinerary') :
         $total_net_amount = $total_net_charge + $total_agent_margin + $gst_pecentage;
     endif;
 
-    $itinerary_additional_margin_percentage = getGLOBALSETTING('itinerary_additional_margin_percentage');
-    $itinerary_additional_margin_day_limit = getGLOBALSETTING('itinerary_additional_margin_day_limit');
-    $no_of_days = get_ITINERARY_PLAN_DETAILS($itinerary_plan_ID, 'no_of_days');
-    
-    // Check if additional margin needs to be applied
-    if ($no_of_days <= $itinerary_additional_margin_day_limit) {
-        // Calculate additional margin
-        $additional_margin = ($itinerary_additional_margin_percentage * $total_net_amount) / 100;
-        // Add to net amount
-        $total_net_amount += $additional_margin;
-    }else{
-        $additional_margin = 0;
-    }
-
     $select_hotel_details_query = sqlQUERY_LABEL("SELECT `itinerary_plan_hotel_details_ID`, `group_type`, `itinerary_plan_id`, `hotel_margin_rate` FROM `dvi_itinerary_plan_hotel_details` WHERE `group_type` = '$selected_group_type' AND `itinerary_plan_id` = '$itinerary_plan_ID'") or die("#1-UNABLE_TO_COLLECT_ITINEARY_LIST:" . sqlERROR_LABEL());
     $total_hotel_details_count = sqlNUMOFROW_LABEL($select_hotel_details_query);
     if ($total_hotel_details_count > 0) :

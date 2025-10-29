@@ -120,7 +120,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                     hideGlobalLoader();
                 });
 
-                // ✅ Place this at the top
+                // ? Place this at the top
                 function convertDateToDMY(dateStr) {
                     if (!dateStr) return '';
                     const parts = dateStr.split('-'); // [YYYY, MM, DD]
@@ -151,7 +151,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                     formattedThirtyDaysBefore = flatpickr.formatDate(thirtyDaysBefore, "d/m/Y");
                 }
 
-                // ✅ Continue with your picker initialization
+                // ? Continue with your picker initialization
                 let fromDatePicker = flatpickr("#itinerary_from_date", {
                     dateFormat: "d/m/Y",
                     allowInput: true,
@@ -218,7 +218,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
                 $("#quote_id").on('input', function() {
                     if (!$(this).val().trim()) {
-                        selectedQuoteId = ''; // ✅ CLEAR THE STORED QUOTE ID
+                        selectedQuoteId = ''; // ? CLEAR THE STORED QUOTE ID
                         $('#export-accounts-quoteid-btn').addClass('d-none'); // Hide Export P&L Button
                         updateComponentData(); // Reload normal data
                         updateExportBtn();
@@ -569,7 +569,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                     hideGlobalLoader();
                 });
 
-                // ✅ Place this at the top
+                // ? Place this at the top
                 function convertDateToDMY(dateStr) {
                     if (!dateStr) return '';
                     const parts = dateStr.split('-'); // [YYYY, MM, DD]
@@ -600,7 +600,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                     formattedThirtyDaysBefore = flatpickr.formatDate(thirtyDaysBefore, "d/m/Y");
                 }
 
-                // ✅ Continue with your picker initialization
+                // ? Continue with your picker initialization
                 let fromDatePicker = flatpickr("#itinerary_from_date", {
                     dateFormat: "d/m/Y",
                     allowInput: true,
@@ -667,7 +667,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
                 $("#quote_id").on('input', function() {
                     if (!$(this).val().trim()) {
-                        selectedQuoteId = ''; // ✅ CLEAR THE STORED QUOTE ID
+                        selectedQuoteId = ''; // ? CLEAR THE STORED QUOTE ID
                         $('#export-accounts-quoteid-btn').addClass('d-none'); // Hide Export P&L Button
                         updateComponentData(); // Reload normal data
                         updateExportBtn();
@@ -950,7 +950,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                         hideGlobaldueLoader();
                     });
 
-                    // ✅ Place this at the top
+                    // ? Place this at the top
                     function convertDateToDMY(dateStr) {
                         if (!dateStr) return '';
                         const parts = dateStr.split('-'); // [YYYY, MM, DD]
@@ -981,7 +981,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                         formattedThirtyDaysBefore = flatpickr.formatDate(thirtyDaysBefore, "d/m/Y");
                     }
 
-                    // ✅ Continue with your picker initialization
+                    // ? Continue with your picker initialization
                     let fromDatePicker = flatpickr("#itinerary_from_date", {
                         dateFormat: "d/m/Y",
                         allowInput: true,
@@ -1048,7 +1048,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
                     $("#quote_id").on('input', function() {
                         if (!$(this).val().trim()) {
-                            selectedQuoteId = ''; // ✅ CLEAR THE STORED QUOTE ID
+                            selectedQuoteId = ''; // ? CLEAR THE STORED QUOTE ID
                             $('#export-accounts-quoteid-btn').addClass('d-none'); // Hide Export P&L Button
                             updateComponentData(); // Reload normal data
                             updateExportBtn();

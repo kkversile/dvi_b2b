@@ -99,15 +99,10 @@ HTML;
             // Limit days to the overlap of selected range and this month
             $monthStart = max($start_date, date('Y-m-01', strtotime("$year-$monthNumeric-01")));
             $monthEnd   = min($end_date,   date('Y-m-t', strtotime("$year-$monthNumeric-01")));
-
-            // Collect days of this month in the selected range
-            $days_in_month = [];
-            foreach (getValidDaysForDateRange($start_date, $end_date) as $day) {
-                if (date('m', strtotime($day)) == $monthNumeric && date('Y', strtotime($day)) == $year) {
-                    $days_in_month[] = $day;
-                }
+            $days_in_month = getValidDaysForDateRange($monthStart, $monthEnd);
+            if (empty($days_in_month)) {
+                continue;
             }
-            if (empty($days_in_month)) continue;
 
             // Close previous month table, open a new one
             if ($previousMonthYear !== '') {

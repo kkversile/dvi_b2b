@@ -33,7 +33,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
         $filter_agent = "";
     endif;
  
-    $select_hotel_list_query = sqlQUERY_LABEL("SELECT `itinerary_plan_ID`, `arrival_location`, `departure_location`, `itinerary_quote_ID`, `trip_start_date_and_time`, `trip_end_date_and_time` FROM `dvi_confirmed_itinerary_plan_details` WHERE `deleted` = '0' {$filter_itineary}{$filter_agent} ORDER BY `trip_start_date_and_time` ASC  ") or die("#1-UNABLE_TO_COLLECT_HOTEL_LIST:" . sqlERROR_LABEL());
+    $select_hotel_list_query = sqlQUERY_LABEL("SELECT `itinerary_plan_ID`, `arrival_location`, `departure_location`, `itinerary_quote_ID`, `trip_start_date_and_time`, `trip_end_date_and_time` FROM `dvi_confirmed_itinerary_plan_details` WHERE `deleted` = '0' {$filter_itineary}{$filter_agent} ORDER BY `itinerary_plan_ID` DESC  ") or die("#1-UNABLE_TO_COLLECT_HOTEL_LIST:" . sqlERROR_LABEL());
     while ($fetch_list_data = sqlFETCHARRAY_LABEL($select_hotel_list_query)) :
         $counter++;
         $itinerary_plan_ID = $fetch_list_data['itinerary_plan_ID'];

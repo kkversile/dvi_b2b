@@ -229,74 +229,12 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
   <?php elseif ($_GET['type'] == 'show_cancellation') :
 
   ?>
-    <!-- <div class="card-body dataTable_select text-nowrap">
+    <div class="card-body dataTable_select text-nowrap">
       <div>
         <h5 class="text-primary">Coming Soon....</h5>
       </div>
-    </div> -->
-    <div class="card-body dataTable_select text-nowrap">
-      <div class="text-nowrap table-responsive table-bordered">
-        <table class="table table-hover" id="itineary_LIST">
-          <thead>
-            <tr>
-              <th scope="col">S.No</th>
-              <th scope="col">Quote ID</th>
-              <th scope="col">Source</th>
-              <th scope="col">Destination</th>
-              <th scope="col">Start Date</th>
-              <th scope="col">End Date</th>
-              <th scope="col">Guest</th>
-            </tr>
-          </thead>
-        </table>
-      </div>
     </div>
-    <script>
-      $(document).ready(function() {
-        var dataTable = $('#itineary_LIST').DataTable({
-          dom: 'Blfrtip',
-          "bFilter": true,
-          "pageLength": 5, // Set default number of entries to show
-          ajax: {
-            "url": "engine/json/__JSONitinerarycanceldashboard.php",
-            "type": "GET"
-          },
-          "lengthMenu": [5, 10, 25, 50, 100], // Options for number of entries to show
-          columns: [{
-              data: "count"
-            }, //0
-            {
-              data: "itinerary_plan_ID"
-            }, //1
-            {
-              data: "arrival_location"
-            }, //2
-            {
-              data: "departure_location"
-            }, //3
-            {
-              data: "trip_start_date_and_time"
-            }, //4
-            {
-              data: "trip_end_date_and_time"
-            }, //5
-            {
-              data: "customer_name"
-            } //6
-          ],
-          columnDefs: [{
-            "targets": 1,
-            "data": "itinerary_quote_ID",
-            "render": function(data, type, row, full) {
-              return '<a class="text-primary" href="latestconfirmeditinerary.php?route=add&formtype=generate_itinerary&id=' +
-                data + '" target="_blank" style="margin-right: 10px;">' + row.itinerary_quote_ID +
-                '</a>';
 
-            }
-          }],
-        });
-      });
-    </script>
 <?php
   endif;
 endif;

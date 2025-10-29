@@ -208,7 +208,8 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
                     <div id="remove-this-confirmed">
                         <button type="button" class="btn btn-sm btn-label-success waves-effect ps-3" id="download-confirmed-pdf-btn"><i class="tf-icons ti ti-download ti-xs me-1"></i> Download PDF</button>
-                        <a href="dailymoment_tracker.php" type="button" class="btn btn-sm btn-label-github waves-effect ps-3"><i class="tf-icons ti ti-arrow-left ti-xs me-1"></i> Back to List</a>
+                        <a href="dailymoment.php" type="button" class="btn btn-sm btn-label-github waves-effect ps-3"><i class="tf-icons ti ti-arrow-left ti-xs me-1"></i> Back
+                            to List</a>
                     </div>
 
                 </div>

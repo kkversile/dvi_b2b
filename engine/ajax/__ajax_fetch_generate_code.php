@@ -14,55 +14,25 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
     if ($_GET['type'] == 'show_hotel_code') :
 
-        $hotel_city = isset($_POST['hotel_city']) ? trim($_POST['hotel_city']) : '';
-        $hotel_id   = isset($_POST['hotel_id']) ? (int)$_POST['hotel_id'] : 0;
+        $hotel_city = trim($_POST['hotel_city']);
+        $hotel_id = $_POST['hotel_id'];
 
-        // Validate
-        if ($hotel_city === '') {
-            http_response_code(400);
-            echo 'HOTEL_CITY_REQUIRED';
-            exit;
-        }
+        //$firstThreeLetters = substr($hotel_city, 0, 3);
+        $randomNumber = mt_rand(1, 1000000);
+        if ($hotel_id) :
+            $filter_by_hotel = " and `hotel_id` != '$hotel_id' ";
+        endif;
 
-        // EDIT CASE → return the same code for the same hotel_id
-        if ($hotel_id > 0) {
-            $check_existing = sqlQUERY_LABEL("SELECT `hotel_code` FROM `dvi_hotel` WHERE `deleted` = '0' AND `hotel_id` = {$hotel_id} LIMIT 1") or die("#0-check_existing: " . sqlERROR_LABEL());
-            if (sqlNUMOFROW_LABEL($check_existing) > 0) {
-                $row = sqlFETCHARRAY_LABEL($check_existing);
-                echo strtoupper($row['hotel_code']);
-                exit; // stop here — no new code generation
-            }
-        }
+        $collect_hotel_code_count = sqlQUERY_LABEL("SELECT `hotel_code` FROM `dvi_hotel` WHERE `deleted` = '0' and `hotel_city` = '$hotel_city' {$filter_by_hotel} ORDER BY `hotel_id` DESC LIMIT 0,1") or die("#1-collect_hotel_code_count: " . sqlERROR_LABEL());
 
-        // If we reach here → ADD CASE → Generate code
-        $filter_by_hotel = '';
-        if ($hotel_id > 0) {
-            $filter_by_hotel = " AND `hotel_id` != {$hotel_id} ";
-        }
-
-        // Find last code for this city
-        $rs = sqlQUERY_LABEL("SELECT `hotel_code` FROM `dvi_hotel` WHERE `deleted` = '0' AND `hotel_city` = '" . addslashes($hotel_city) . "' {$filter_by_hotel} ORDER BY `hotel_id` DESC LIMIT 1") or die("#1-collect_hotel_code_count: " . sqlERROR_LABEL());
-
-        if (sqlNUMOFROW_LABEL($rs) > 0) {
-            $row = sqlFETCHARRAY_LABEL($rs);
-            $last_code = $row['hotel_code'];
-
-            // Increment numeric suffix
-            if (preg_match('/(\d+)$/', $last_code, $m)) {
-                $num    = $m[1];
-                $prefix = substr($last_code, 0, -strlen($num));
-                $next   = (int)$num + 1;
-                $width  = strlen($num);
-                $hotel_code = $prefix . str_pad((string)$next, $width, '0', STR_PAD_LEFT);
-            } else {
-                $hotel_code = $last_code . '000001';
-            }
-        } else {
-            // No code exists for city — generate new
-            $prefix = 'DVIHTL';
-            $rand6  = str_pad((string)mt_rand(1, 999999), 6, '0', STR_PAD_LEFT);
-            $hotel_code = $prefix . $rand6;
-        }
+        if (sqlNUMOFROW_LABEL($collect_hotel_code_count) > 0) :
+            while ($collect_data = sqlFETCHARRAY_LABEL($collect_hotel_code_count)) :
+                $hotel_code = $collect_data['hotel_code'];
+            endwhile;
+            $hotel_code++;
+        else :
+            $hotel_code = 'DVIHTL' . $randomNumber;
+        endif;
 
         echo strtoupper($hotel_code);
 
@@ -151,7 +121,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
         endif;
 
         echo strtoupper($hotel_category_code);
-
     elseif ($_GET['type'] == 'show_referral_number') :
 
         $referral_number = $_POST['referral_number'];

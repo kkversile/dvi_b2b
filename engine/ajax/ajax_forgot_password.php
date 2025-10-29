@@ -516,9 +516,9 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
 				$subject = "Reset your password on $site_title";
 				$send_from = "$SMTP_EMAIL_SEND_FROM";
-				$to = [$sanitize_forgot_pwd_email]; // $admin_emailid; 
-				$Bcc = [$bcc_emailid];
-				$cc = [$cc_emailid];
+				$to = $sanitize_forgot_pwd_email; // $admin_emailid; 
+				$Bcc = $bcc_emailid;
+				$cc = $cc_emailid;
 				$sender_name = "$SMTP_EMAIL_SEND_NAME";
 				$reply_to = null;
 				SMTP_EMAIL_CONFIG($to, $cc, $reply_to, $send_from, $Bcc, $sender_name, $subject, $message_template);

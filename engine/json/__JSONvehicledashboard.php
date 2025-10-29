@@ -28,22 +28,8 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
 
     if ($_GET['show'] == 'show_idle') :
-        if ($logged_vendor_id != '' && $logged_vendor_id != '0') {
-            $filter_by_vendor = "AND va.`vendor_id` = '$logged_vendor_id'";
-        } else {
-            $filter_by_vendor = "";
-        }
-        $select_vehicle_list_query = sqlQUERY_LABEL("SELECT 
-        va.`vendor_id`,
-        vd.`vendor_name`,
-        va.`vendor_vehicle_type_id`,
-        va.`vehicle_id`
-    FROM `dvi_confirmed_itinerary_vendor_vehicle_assigned` va
-    INNER JOIN `dvi_vendor_details` vd ON vd.`vendor_id` = va.`vendor_id`
-    WHERE vd.`status` = 1
-      AND vd.`deleted` = 0
-      AND '$current_DATETIME' BETWEEN va.`trip_start_date_and_time` AND va.`trip_end_date_and_time`
-      $filter_by_vendor") or die("#1-UNABLE_TO_COLLECT_HOTEL_LIST:" . sqlERROR_LABEL());
+
+        $select_vehicle_list_query = sqlQUERY_LABEL("SELECT `vendor_id`, `vendor_vehicle_type_id`, `vehicle_id` FROM `dvi_confirmed_itinerary_vendor_vehicle_assigned` WHERE {$filter_by_vendor} '$current_DATETIME' BETWEEN `trip_start_date_and_time` AND `trip_end_date_and_time`") or die("#1-UNABLE_TO_COLLECT_HOTEL_LIST:" . sqlERROR_LABEL());
         if (sqlNUMOFROW_LABEL($select_vehicle_list_query) > 0) :
             while ($fetch_list_data = sqlFETCHARRAY_LABEL($select_vehicle_list_query)) :
                 $vendor_id = $fetch_list_data['vendor_id'];
@@ -68,20 +54,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 endwhile;
             endwhile; //end of while loop
         else:
-            $select_vehicle_query = sqlQUERY_LABEL("
-            SELECT 
-                v.`vendor_id`,
-                vd.`vendor_name`,
-                v.`vendor_branch_id`,
-                v.`registration_number`
-            FROM `dvi_vehicle` v
-            INNER JOIN `dvi_vendor_details` vd ON vd.`vendor_id` = v.`vendor_id`
-            WHERE v.`status` = '1'
-              AND v.`deleted` = '0'
-              AND vd.`status` = '1'
-              AND vd.`deleted` = '0'
-            ORDER BY v.`vehicle_id` DESC
-        ") or die("#1-UNABLE_TO_COLLECT_VEHICLE_LIST: " . sqlERROR_LABEL());
+            $select_vehicle_query = sqlQUERY_LABEL("SELECT `vendor_id`, `vendor_branch_id`, `registration_number` FROM `dvi_vehicle` WHERE `status` = '1' AND `deleted` = '0' ORDER BY `vehicle_id` DESC") or die("#1-UNABLE_TO_COLLECT_HOTEL_LIST:" . sqlERROR_LABEL());
             while ($fetch_data = sqlFETCHARRAY_LABEL($select_vehicle_query)) :
                 $counter++;
                 $vendor_id = $fetch_data['vendor_id'];
@@ -99,7 +72,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
             endwhile;
         endif;
 
-    elseif ($_GET['show'] == 'show_upcoming') : 
+    elseif ($_GET['show'] == 'show_upcoming') :
         if ($logged_agent_id != '' &&  $logged_agent_id != '0'):
             $select_itinerary_list_query = sqlQUERY_LABEL("SELECT `itinerary_plan_ID` FROM `dvi_confirmed_itinerary_plan_details` WHERE `deleted` = '0' AND `agent_id` = $logged_agent_id") or die("#1-UNABLE_TO_COLLECT_HOTEL_LIST:" . sqlERROR_LABEL());
             while ($fetch_data = sqlFETCHARRAY_LABEL($select_itinerary_list_query)) :
@@ -275,28 +248,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
     elseif ($_GET['show'] == 'show_service_vehicle') :
 
-        if ($logged_vendor_id != '' && $logged_vendor_id != '0') {
-            $filter_by_vendor = "AND v.`vendor_id` = '$logged_vendor_id'";
-        } else {
-            $filter_by_vendor = "";
-        }
-        
-        $select_vehicle_list_query = sqlQUERY_LABEL("
-            SELECT 
-                v.`vendor_id`,
-                vd.`vendor_name`,
-                v.`vendor_branch_id`,
-                v.`registration_number`
-            FROM `dvi_vehicle` v
-            INNER JOIN `dvi_vendor_details` vd ON vd.`vendor_id` = v.`vendor_id`
-            WHERE vd.`status` = 1
-              AND vd.`deleted` = 0
-              AND v.`deleted` = 0
-              AND v.`status` = 1
-              AND (v.`vehicle_fc_expiry_date` < '$current_DATE' OR v.`insurance_end_date` < '$current_DATE')
-              $filter_by_vendor
-        ") or die("#1-UNABLE_TO_COLLECT_VEHICLE_LIST: " . sqlERROR_LABEL());
-        
+        $select_vehicle_list_query = sqlQUERY_LABEL("SELECT `vendor_id`, `vendor_branch_id`, `registration_number` FROM `dvi_vehicle` WHERE {$filter_by_vendor} `deleted` = '0' AND  (`vehicle_fc_expiry_date` < '$current_DATE' OR `insurance_end_date` < '$current_DATE')") or die("#1-UNABLE_TO_COLLECT_HOTEL_LIST:" . sqlERROR_LABEL());
         while ($fetch_list_data = sqlFETCHARRAY_LABEL($select_vehicle_list_query)) :
             $counter++;
             $vendor_id = $fetch_list_data['vendor_id'];

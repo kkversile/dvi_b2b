@@ -364,6 +364,9 @@ function get_COUNTRY_FOR_VENDOR($selected_type_id, $requesttype)
 
 }
 
+
+
+
 /********** 10. GET COUNTRY LIST *************/
 function getCOUNTRYLIST($selected_type_id, $requesttype)
 {
@@ -446,16 +449,6 @@ function getCOUNTRYLIST($selected_type_id, $requesttype)
 			endwhile;
 		else :
 			return '--';
-		endif;
-	endif;
-
-	if ($requesttype == 'country_shortname') :
-		$selected_query = sqlQUERY_LABEL("SELECT `shortname` FROM `dvi_countries` WHERE `id` = '$selected_type_id'") or die("#COUNTRYLABEL-LABEL: SELECT_COUNTRY_LABEL: " . sqlERROR_LABEL());
-		if (sqlNUMOFROW_LABEL($selected_query) > 0) :
-			while ($fetch_data = sqlFETCHARRAY_LABEL($selected_query)) :
-				$shortname = $fetch_data['shortname'];
-				return $shortname;
-			endwhile;
 		endif;
 	endif;
 
@@ -601,7 +594,7 @@ function getCITYLIST($selected_state_id, $selected_city_id, $requesttype)
 				$city_name = $fetch_data['name'];
 				return $city_name;
 			endwhile;
-		else:
+		else :
 			return '--';
 		endif;
 	endif;
@@ -2468,7 +2461,6 @@ function getDASHBOARD_COUNT_DETAILS($requesttype, $agent_id = '')
 		return $TOTAL_ITINERARY_COUNT;
 	endif;
 
-
 	if ($requesttype == 'lastweekly_itinerary_count') :
 		$getTOTAL_query = sqlQUERY_LABEL("SELECT COUNT(`confirmed_itinerary_plan_ID`) AS LASTWEEKLY_ITINERARY_COUNT FROM `dvi_confirmed_itinerary_plan_details` WHERE `trip_start_date_and_time` >= DATE_SUB(DATE_SUB(CURDATE(), INTERVAL WEEKDAY(CURDATE()) DAY), INTERVAL 7 DAY) AND `trip_start_date_and_time` <= DATE_SUB(CURDATE(), INTERVAL WEEKDAY(CURDATE()) DAY)") or die("#2-getTOTALCOUNT_LIST: " . sqlERROR_LABEL());
 		while ($fetch_data = sqlFETCHARRAY_LABEL($getTOTAL_query)) :
@@ -2515,7 +2507,7 @@ function getDASHBOARD_COUNT_DETAILS($requesttype, $agent_id = '')
 	endif;
 
 	if ($requesttype == 'total_hotel_booking') :
-		$getTOTAL_query = sqlQUERY_LABEL("SELECT COUNT(`hotel_id`) AS TOTAL_HOTEL_BOOKING FROM `dvi_confirmed_itinerary_plan_hotel_details` WHERE `status` = '1' AND `deleted` = '0'") or die("#2-getTOTALCOUNT_LIST: " . sqlERROR_LABEL());
+		$getTOTAL_query = sqlQUERY_LABEL("SELECT COUNT(DISTINCT `hotel_id`) AS TOTAL_HOTEL_BOOKING FROM `dvi_confirmed_itinerary_plan_hotel_details` WHERE `status` = '1' AND `deleted` = '0'") or die("#2-getTOTALCOUNT_LIST: " . sqlERROR_LABEL());
 		while ($fetch_data = sqlFETCHARRAY_LABEL($getTOTAL_query)) :
 			$TOTAL_HOTEL_BOOKING = $fetch_data['TOTAL_HOTEL_BOOKING'];
 		endwhile;
@@ -3787,7 +3779,6 @@ function getTIMELIMIT($selected_id, $requesttype, $vendor_id, $total_hours = nul
 
 		return $time_limit_id;
 	endif;
-
 	if ($requesttype == 'km_limit') :
 		$selected_query = sqlQUERY_LABEL("SELECT `km_limit` FROM `dvi_time_limit` where `time_limit_id`='$selected_id'") or die("#4-GET-VEHICLETYPE: Getting Vehicletype: " . sqlERROR_LABEL());
 		while ($fetch_data = sqlFETCHARRAY_LABEL($selected_query)) :
@@ -9332,6 +9323,7 @@ function getACCOUNTSfilter_MANAGER_PROFITAMOUNT($filterbyaccountsagent, $filterb
 	endif;
 
 	if ($requesttype == 'PROFIT_GUIDE') :
+
 		$getstatus_query_guide = sqlQUERY_LABEL("
 			SELECT 
 				a.`itinerary_plan_ID`, 
@@ -10918,15 +10910,13 @@ function get_HOTEL_ROOM_FOR_ITINERARY_SINGLE_PLAN($itinerary_plan_ID)
 function get_HOTEL_ROOM_FOR_ITINERARY($itinerary_plan_ID)
 {
 	// Fetch itinerary plan details
-	$itinerary_plan_query = sqlQUERY_LABEL("SELECT `expecting_budget`, `no_of_nights`, `preferred_room_count`, `preferred_hotel_category`, `preferred_hotel_facilities`, `total_extra_bed`, `total_child_with_bed`, `total_child_without_bed`, `total_adult`, `total_children`, `meal_plan_breakfast`, `meal_plan_lunch`, `meal_plan_dinner`, `trip_start_date_and_time` FROM `dvi_itinerary_plan_details` WHERE  `deleted` = '0' AND `itinerary_plan_ID` = '$itinerary_plan_ID'") or die("#1-UNABLE_TO_COLLECT_ITINERARY_PLAN_DETAILS:" . sqlERROR_LABEL());
+	$itinerary_plan_query = sqlQUERY_LABEL("SELECT `expecting_budget`, `no_of_nights`, `preferred_room_count`, `total_extra_bed`, `total_child_with_bed`, `total_child_without_bed`, `total_adult`, `total_children`, `meal_plan_breakfast`, `meal_plan_lunch`, `meal_plan_dinner`, `trip_start_date_and_time` FROM `dvi_itinerary_plan_details` WHERE  `deleted` = '0' AND `itinerary_plan_ID` = '$itinerary_plan_ID'") or die("#1-UNABLE_TO_COLLECT_ITINERARY_PLAN_DETAILS:" . sqlERROR_LABEL());
 
 	$itinerary_plan = sqlFETCHARRAY_LABEL($itinerary_plan_query);
 
 	$expecting_budget = $itinerary_plan['expecting_budget'];
 	$no_of_nights = $itinerary_plan['no_of_nights'];
 	$preferred_room_count = $itinerary_plan['preferred_room_count'];
-	$preferred_hotel_category = $itinerary_plan['preferred_hotel_category'];
-	$preferred_hotel_facilities = $itinerary_plan['preferred_hotel_facilities'];
 	$total_extra_bed = $itinerary_plan['total_extra_bed'];
 	$total_child_with_bed = $itinerary_plan['total_child_with_bed'];
 	$total_child_without_bed = $itinerary_plan['total_child_without_bed'];
@@ -10937,7 +10927,6 @@ function get_HOTEL_ROOM_FOR_ITINERARY($itinerary_plan_ID)
 	$meal_plan_dinner = $itinerary_plan['meal_plan_dinner'];
 	$food_required_count = ($total_adult + $total_children);
 	$start_date = dateformat_database($itinerary_plan['trip_start_date_and_time']);
-	$checkout_date = date('Y-m-d', strtotime("$start_date +$no_of_nights day"));
 
 	if ($preferred_room_count > 1) {
 		$food_required_count = ($food_required_count / $preferred_room_count);
@@ -11065,177 +11054,179 @@ function get_HOTEL_ROOM_FOR_ITINERARY($itinerary_plan_ID)
 	];
 
 	// Function to assign rooms to a group
-	function assignRoomsToGroup(&$group_dates, $date, $hotels, $group_budget, $preferred_room_count, $meal_plan_breakfast, $meal_plan_lunch, $meal_plan_dinner, $food_required_count, $total_extra_bed, $total_child_with_bed, $total_child_without_bed, $hotel_category_map, $hotel_category_fallback_map, $group, $itinerary_plan_id)
-	{
-		$rooms_assigned = 0;
-		$hotel_categories = array_merge([$hotel_category_map[$group]], $hotel_category_fallback_map[$group]);
+	if (!function_exists('assignRoomsToGroup')) {
+		function assignRoomsToGroup(&$group_dates, $date, $hotels, $group_budget, $preferred_room_count, $meal_plan_breakfast, $meal_plan_lunch, $meal_plan_dinner, $food_required_count, $total_extra_bed, $total_child_with_bed, $total_child_without_bed, $hotel_category_map, $hotel_category_fallback_map, $group, $itinerary_plan_id)
+		{
+			$rooms_assigned = 0;
+			$hotel_categories = array_merge([$hotel_category_map[$group]], $hotel_category_fallback_map[$group]);
 
-		$eligible_hotels = []; // For debugging purposes
+			$eligible_hotels = []; // For debugging purposes
 
-		foreach ($hotel_categories as $hotel_category) {
-			$filtered_hotel_rooms = [];
-			foreach ($hotels as $hotel_id => $hotel_rooms) {
-				// Filter hotel rooms by category and price greater than zero
-				$filtered_hotel_rooms = array_merge($filtered_hotel_rooms, array_filter($hotel_rooms, function ($room) use ($hotel_category) {
+			foreach ($hotel_categories as $hotel_category) {
+				$filtered_hotel_rooms = [];
+				foreach ($hotels as $hotel_id => $hotel_rooms) {
+					// Filter hotel rooms by category and price greater than zero
+					$filtered_hotel_rooms = array_merge($filtered_hotel_rooms, array_filter($hotel_rooms, function ($room) use ($hotel_category) {
+						$price = getROOM_PRICEBOOK_DETAILS($room['hotel_id'], $room['room_id'], $room['year'], $room['month'], $room['formatted_day'], 'room_rate_for_the_day');
+						return $room['hotel_category'] === $hotel_category && $price > 0;
+					}));
+				}
+
+				// Debugging: Collect eligible hotels
+				foreach ($filtered_hotel_rooms as $room) {
 					$price = getROOM_PRICEBOOK_DETAILS($room['hotel_id'], $room['room_id'], $room['year'], $room['month'], $room['formatted_day'], 'room_rate_for_the_day');
-					return $room['hotel_category'] === $hotel_category && $price > 0;
-				}));
-			}
-
-			// Debugging: Collect eligible hotels
-			foreach ($filtered_hotel_rooms as $room) {
-				$price = getROOM_PRICEBOOK_DETAILS($room['hotel_id'], $room['room_id'], $room['year'], $room['month'], $room['formatted_day'], 'room_rate_for_the_day');
-				$eligible_hotels[] = [
-					'hotel_id' => $room['hotel_id'],
-					'room_id' => $room['room_id'],
-					'price' => $price,
-					'distance' => $room['distance_in_km'],
-					'category' => $room['hotel_category']
-				];
-			}
-
-			// Sort the hotel rooms by price per night and distance
-			usort($filtered_hotel_rooms, function ($a, $b) {
-				$price_a = getROOM_PRICEBOOK_DETAILS($a['hotel_id'], $a['room_id'], $a['year'], $a['month'], $a['formatted_day'], 'room_rate_for_the_day');
-				$price_b = getROOM_PRICEBOOK_DETAILS($b['hotel_id'], $b['room_id'], $b['year'], $b['month'], $b['formatted_day'], 'room_rate_for_the_day');
-				if ($price_a == $price_b) {
-					return $a['distance_in_km'] - $b['distance_in_km']; // Sort by distance if prices are equal
-				}
-				return $price_a - $price_b; // Sort by price
-			});
-
-			// Assign rooms while keeping track of the total assigned rooms
-			foreach ($filtered_hotel_rooms as $row) {
-				$total_price = getROOM_PRICEBOOK_DETAILS($row['hotel_id'], $row['room_id'], $row['year'], $row['month'], $row['formatted_day'], 'room_rate_for_the_day');
-
-				if ($total_price == 0) {
-					continue;
-				}
-
-				if ($rooms_assigned >= $preferred_room_count) {
-					break 2; // Break out of both foreach loops when preferred room count is met
-				}
-
-				// Calculate the total price for the hotel room
-				if ($total_price <= $group_budget || ($group !== 'group1' && $total_price == 0)) {
-					$itinerary_route_id = $row['itinerary_route_ID'];
-					$itinerary_route_date = $row['itinerary_route_date'];
-					$hotel_id = $row['hotel_id'];
-					$room_id = $row['room_id'];
-					$room_type_id = $row['room_type_id'];
-					$gst_type = $row['gst_type'];
-					$gst_percentage = $row['gst_percentage'];
-
-					# NOT NEED BECAUSE WE HAVE INTRODUCED 365 DAYS PRICEBOOK
-					/* $extra_bed_charge = $row['extra_bed_charge'];
-					$child_with_bed_charge = $row['child_with_bed_charge'];
-					$child_without_bed_charge = $row['child_without_bed_charge'];
-
-					$hotel_breafast_cost = $row['hotel_breafast_cost'];
-					$hotel_lunch_cost = $row['hotel_lunch_cost'];
-					$hotel_dinner_cost = $row['hotel_dinner_cost']; */
-
-					$extra_bed_charge = getROOMBED_PRICEBOOK_DETAILS($row['hotel_id'], $row['room_id'], $row['year'], $row['month'], $row['formatted_day'], 'room_bed_rate_for_the_day', '1');
-
-					$child_with_bed_charge = getROOMBED_PRICEBOOK_DETAILS($row['hotel_id'], $row['room_id'], $row['year'], $row['month'], $row['formatted_day'], 'room_bed_rate_for_the_day', '2');
-
-					$child_without_bed_charge = getROOMBED_PRICEBOOK_DETAILS($row['hotel_id'], $row['room_id'], $row['year'], $row['month'], $row['formatted_day'], 'room_bed_rate_for_the_day', '3');
-
-					$hotel_breafast_cost = getHOTELMEAL_PRICEBOOK_DETAILS($row['hotel_id'], $row['year'], $row['month'], $row['formatted_day'], 'meal_rate_for_the_day', '1');
-
-					$hotel_lunch_cost = getHOTELMEAL_PRICEBOOK_DETAILS($row['hotel_id'], $row['year'], $row['month'], $row['formatted_day'], 'meal_rate_for_the_day', '2');
-
-					$hotel_dinner_cost = getHOTELMEAL_PRICEBOOK_DETAILS($row['hotel_id'], $row['year'], $row['month'], $row['formatted_day'], 'meal_rate_for_the_day', '3');
-
-					$total_available_room = getHOTELANDROOMTYPEWISE_AVAILABLE_COUNT($hotel_id, $room_id);
-
-					if ($rooms_assigned + $total_available_room <= $preferred_room_count) {
-						$room_qty_to_assign = $total_available_room;
-						$rooms_assigned += $total_available_room;
-					} else {
-						$room_qty_to_assign = $preferred_room_count - $rooms_assigned;
-						$rooms_assigned = $preferred_room_count;
-					}
-
-					$total_hotel_breakfast_cost = ($meal_plan_breakfast == 1) ? (($food_required_count * $hotel_breafast_cost) * $room_qty_to_assign) : 0;
-					$total_hotel_lunch_cost = ($meal_plan_lunch == 1) ? (($food_required_count * $hotel_lunch_cost) * $room_qty_to_assign) : 0;
-					$total_hotel_dinner_cost = ($meal_plan_dinner == 1) ? (($food_required_count * $hotel_dinner_cost) * $room_qty_to_assign) : 0;
-
-					$group_dates[$date][] = [
-						'itinerary_plan_id' => $itinerary_plan_id,
-						'itinerary_route_id' => $itinerary_route_id,
-						'itinerary_plan_hotel_room_details_ID' => get_ASSIGNED_HOTEL_FOR_ITINEARY_PLAN_DETAILS($group, $itinerary_plan_id, $itinerary_route_id, $hotel_id, $room_type_id, $room_id, 'get_assigned_hotel_itineary_room_id'),
-						'hotel_id' => $hotel_id,
-						'room_type_id' => $room_type_id,
-						'room_id' => $room_id,
-						'price_per_night' => $total_price,
-						'gst_type' => $gst_type,
-						'gst_percentage' => $gst_percentage,
-						'total_extra_bed' => $total_extra_bed,
-						'total_child_with_bed' => $total_child_with_bed,
-						'total_child_without_bed' => $total_child_without_bed,
-						'extra_bed_charge' => $extra_bed_charge,
-						'child_with_bed_charge' => $child_with_bed_charge,
-						'child_without_bed_charge' => $child_without_bed_charge,
-						'total_hotel_breakfast_cost' => $total_hotel_breakfast_cost,
-						'hotel_breafast_cost' => $hotel_breafast_cost,
-						'hotel_lunch_cost' => $hotel_lunch_cost,
-						'hotel_dinner_cost' => $hotel_dinner_cost,
-						'total_hotel_lunch_cost' => $total_hotel_lunch_cost,
-						'total_hotel_dinner_cost' => $total_hotel_dinner_cost,
-						'itinerary_route_date' => $itinerary_route_date,
-						'hotel_category' => $hotel_category,
-						'meal_plan_breakfast' => $meal_plan_breakfast,
-						'meal_plan_lunch' => $meal_plan_lunch,
-						'meal_plan_dinner' => $meal_plan_dinner,
-						'room_quantity' => $room_qty_to_assign, // Assign room quantity
+					$eligible_hotels[] = [
+						'hotel_id' => $room['hotel_id'],
+						'room_id' => $room['room_id'],
+						'price' => $price,
+						'distance' => $room['distance_in_km'],
+						'category' => $room['hotel_category']
 					];
 				}
-			}
-		}
 
-		/* // Debugging: Output eligible hotels for the current date and group
+				// Sort the hotel rooms by price per night and distance
+				usort($filtered_hotel_rooms, function ($a, $b) {
+					$price_a = getROOM_PRICEBOOK_DETAILS($a['hotel_id'], $a['room_id'], $a['year'], $a['month'], $a['formatted_day'], 'room_rate_for_the_day');
+					$price_b = getROOM_PRICEBOOK_DETAILS($b['hotel_id'], $b['room_id'], $b['year'], $b['month'], $b['formatted_day'], 'room_rate_for_the_day');
+					if ($price_a == $price_b) {
+						return $a['distance_in_km'] - $b['distance_in_km']; // Sort by distance if prices are equal
+					}
+					return $price_a - $price_b; // Sort by price
+				});
+
+				// Assign rooms while keeping track of the total assigned rooms
+				foreach ($filtered_hotel_rooms as $row) {
+					$total_price = getROOM_PRICEBOOK_DETAILS($row['hotel_id'], $row['room_id'], $row['year'], $row['month'], $row['formatted_day'], 'room_rate_for_the_day');
+
+					if ($total_price == 0) {
+						continue;
+					}
+
+					if ($rooms_assigned >= $preferred_room_count) {
+						break 2; // Break out of both foreach loops when preferred room count is met
+					}
+
+					// Calculate the total price for the hotel room
+					if (($total_price <= $group_budget || $total_price > $group_budget) || ($group !== 'group1' && $total_price == 0)) {
+						$itinerary_route_id = $row['itinerary_route_ID'];
+						$itinerary_route_date = $row['itinerary_route_date'];
+						$hotel_id = $row['hotel_id'];
+						$room_id = $row['room_id'];
+						$room_type_id = $row['room_type_id'];
+						$gst_type = $row['gst_type'];
+						$gst_percentage = $row['gst_percentage'];
+
+						# NOT NEED BECAUSE WE HAVE INTRODUCED 365 DAYS PRICEBOOK
+						/* $extra_bed_charge = $row['extra_bed_charge'];
+						$child_with_bed_charge = $row['child_with_bed_charge'];
+						$child_without_bed_charge = $row['child_without_bed_charge'];
+
+						$hotel_breafast_cost = $row['hotel_breafast_cost'];
+						$hotel_lunch_cost = $row['hotel_lunch_cost'];
+						$hotel_dinner_cost = $row['hotel_dinner_cost']; */
+
+						$extra_bed_charge = getROOMBED_PRICEBOOK_DETAILS($row['hotel_id'], $row['room_id'], $row['year'], $row['month'], $row['formatted_day'], 'room_bed_rate_for_the_day', '1');
+
+						$child_with_bed_charge = getROOMBED_PRICEBOOK_DETAILS($row['hotel_id'], $row['room_id'], $row['year'], $row['month'], $row['formatted_day'], 'room_bed_rate_for_the_day', '2');
+
+						$child_without_bed_charge = getROOMBED_PRICEBOOK_DETAILS($row['hotel_id'], $row['room_id'], $row['year'], $row['month'], $row['formatted_day'], 'room_bed_rate_for_the_day', '3');
+
+						$hotel_breafast_cost = getHOTELMEAL_PRICEBOOK_DETAILS($row['hotel_id'], $row['year'], $row['month'], $row['formatted_day'], 'meal_rate_for_the_day', '1');
+
+						$hotel_lunch_cost = getHOTELMEAL_PRICEBOOK_DETAILS($row['hotel_id'], $row['year'], $row['month'], $row['formatted_day'], 'meal_rate_for_the_day', '2');
+
+						$hotel_dinner_cost = getHOTELMEAL_PRICEBOOK_DETAILS($row['hotel_id'], $row['year'], $row['month'], $row['formatted_day'], 'meal_rate_for_the_day', '3');
+
+						$total_available_room = getHOTELANDROOMTYPEWISE_AVAILABLE_COUNT($hotel_id, $room_id);
+
+						if ($rooms_assigned + $total_available_room <= $preferred_room_count) {
+							$room_qty_to_assign = $total_available_room;
+							$rooms_assigned += $total_available_room;
+						} else {
+							$room_qty_to_assign = $preferred_room_count - $rooms_assigned;
+							$rooms_assigned = $preferred_room_count;
+						}
+
+						$total_hotel_breakfast_cost = ($meal_plan_breakfast == 1) ? (($food_required_count * $hotel_breafast_cost) * $room_qty_to_assign) : 0;
+						$total_hotel_lunch_cost = ($meal_plan_lunch == 1) ? (($food_required_count * $hotel_lunch_cost) * $room_qty_to_assign) : 0;
+						$total_hotel_dinner_cost = ($meal_plan_dinner == 1) ? (($food_required_count * $hotel_dinner_cost) * $room_qty_to_assign) : 0;
+
+						$group_dates[$date][] = [
+							'itinerary_plan_id' => $itinerary_plan_id,
+							'itinerary_route_id' => $itinerary_route_id,
+							'itinerary_plan_hotel_room_details_ID' => get_ASSIGNED_HOTEL_FOR_ITINEARY_PLAN_DETAILS($group, $itinerary_plan_id, $itinerary_route_id, $hotel_id, $room_type_id, $room_id, 'get_assigned_hotel_itineary_room_id'),
+							'hotel_id' => $hotel_id,
+							'room_type_id' => $room_type_id,
+							'room_id' => $room_id,
+							'price_per_night' => $total_price,
+							'gst_type' => $gst_type,
+							'gst_percentage' => $gst_percentage,
+							'total_extra_bed' => $total_extra_bed,
+							'total_child_with_bed' => $total_child_with_bed,
+							'total_child_without_bed' => $total_child_without_bed,
+							'extra_bed_charge' => $extra_bed_charge,
+							'child_with_bed_charge' => $child_with_bed_charge,
+							'child_without_bed_charge' => $child_without_bed_charge,
+							'total_hotel_breakfast_cost' => $total_hotel_breakfast_cost,
+							'hotel_breafast_cost' => $hotel_breafast_cost,
+							'hotel_lunch_cost' => $hotel_lunch_cost,
+							'hotel_dinner_cost' => $hotel_dinner_cost,
+							'total_hotel_lunch_cost' => $total_hotel_lunch_cost,
+							'total_hotel_dinner_cost' => $total_hotel_dinner_cost,
+							'itinerary_route_date' => $itinerary_route_date,
+							'hotel_category' => $hotel_category,
+							'meal_plan_breakfast' => $meal_plan_breakfast,
+							'meal_plan_lunch' => $meal_plan_lunch,
+							'meal_plan_dinner' => $meal_plan_dinner,
+							'room_quantity' => $room_qty_to_assign, // Assign room quantity
+						];
+					}
+				}
+			}
+
+			/* // Debugging: Output eligible hotels for the current date and group
 		echo "Eligible hotels for $date (Group $group):\n";
 		foreach ($eligible_hotels as $hotel) {
 			echo "Hotel ID: {$hotel['hotel_id']}, Room ID: {$hotel['room_id']}, Price: {$hotel['price']}, Distance: {$hotel['distance']}, Category: {$hotel['category']}\n";
 		} */
 
-		// Ensure dates are added to each group, even if no rooms are assigned
-		if (!isset($group_dates[$date])) {
-			$group_dates[$date] = [];
-		}
+			// Ensure dates are added to each group, even if no rooms are assigned
+			if (!isset($group_dates[$date])) {
+				$group_dates[$date] = [];
+			}
 
-		// If no rooms were available, add a record with null hotel details
-		if ($rooms_assigned == 0) {
-			$group_dates[$date][] = [
-				'itinerary_plan_id' => $itinerary_plan_id,
-				'itinerary_route_id' => getITINEARYROUTE_DETAILS($itinerary_plan_id, $date, 'itinerary_route_ID', ''),
-				'itinerary_plan_hotel_room_details_ID' => null,
-				'hotel_id' => null,
-				'room_type_id' => null,
-				'room_id' => null,
-				'price_per_night' => null,
-				'gst_type' => null,
-				'gst_percentage' => null,
-				'total_extra_bed' => null,
-				'total_child_with_bed' => null,
-				'total_child_without_bed' => null,
-				'extra_bed_charge' => null,
-				'child_with_bed_charge' => null,
-				'child_without_bed_charge' => null,
-				'total_hotel_breakfast_cost' => null,
-				'hotel_breafast_cost' => null,
-				'hotel_lunch_cost' => null,
-				'hotel_dinner_cost' => null,
-				'total_hotel_lunch_cost' => null,
-				'total_hotel_dinner_cost' => null,
-				'itinerary_route_date' => $date,
-				'hotel_category' => $hotel_category_map[$group],
-				'meal_plan_breakfast' => $meal_plan_breakfast,
-				'meal_plan_lunch' => $meal_plan_lunch,
-				'meal_plan_dinner' => $meal_plan_dinner,
-				'room_quantity' => $preferred_room_count,
-			];
+			// If no rooms were available, add a record with null hotel details
+			if ($rooms_assigned == 0) {
+				$group_dates[$date][] = [
+					'itinerary_plan_id' => $itinerary_plan_id,
+					'itinerary_route_id' => getITINEARYROUTE_DETAILS($itinerary_plan_id, $date, 'itinerary_route_ID', ''),
+					'itinerary_plan_hotel_room_details_ID' => null,
+					'hotel_id' => null,
+					'room_type_id' => null,
+					'room_id' => null,
+					'price_per_night' => null,
+					'gst_type' => null,
+					'gst_percentage' => null,
+					'total_extra_bed' => null,
+					'total_child_with_bed' => null,
+					'total_child_without_bed' => null,
+					'extra_bed_charge' => null,
+					'child_with_bed_charge' => null,
+					'child_without_bed_charge' => null,
+					'total_hotel_breakfast_cost' => null,
+					'hotel_breafast_cost' => null,
+					'hotel_lunch_cost' => null,
+					'hotel_dinner_cost' => null,
+					'total_hotel_lunch_cost' => null,
+					'total_hotel_dinner_cost' => null,
+					'itinerary_route_date' => $date,
+					'hotel_category' => $hotel_category_map[$group],
+					'meal_plan_breakfast' => $meal_plan_breakfast,
+					'meal_plan_lunch' => $meal_plan_lunch,
+					'meal_plan_dinner' => $meal_plan_dinner,
+					'room_quantity' => $preferred_room_count,
+				];
+			}
 		}
 	}
 
@@ -13097,7 +13088,7 @@ function getTRAVEL_EXPERT($travel_expert_id, $requesttype)
 /*****************35. AGENT DETAILS *****************/
 function getAGENT_details($selected_type_id, $travel_expert_id, $requesttype)
 {
-
+	
 	if ($requesttype == 'label') :
 		$selected_query = sqlQUERY_LABEL("SELECT `agent_name`,`agent_lastname` FROM `dvi_agent` WHERE `deleted` = '0' AND `status`='1' AND  `agent_ID`= '$selected_type_id'") or die("#-getAGENTDETAILS: Getting Agent Name: " . sqlERROR_LABEL());
 		if (sqlNUMOFROW_LABEL($selected_query) > 0) :
@@ -13113,7 +13104,7 @@ function getAGENT_details($selected_type_id, $travel_expert_id, $requesttype)
 	endif;
 
 
-	if ($requesttype == 'select') :
+	if ($requesttype == 'select') : 
 		if ($travel_expert_id) :
 			$filter_by_travel_expert_id = "AND  a.`travel_expert_id`= '$travel_expert_id'";
 		else :
@@ -14338,7 +14329,7 @@ function get_CONFIRMED_ITINEARY_CUSTOMER_DETAILS($itinerary_plan_ID, $requesttyp
 function get_CONFIRMED_ITINEARY_HOTEL_ROOM_DETAILS($itinerary_plan_id, $itinerary_route_date, $requesttype)
 {
 	if ($requesttype == 'get_room_type_id') :
-		$getstatus_query = sqlQUERY_LABEL("SELECT `room_type_id` FROM `dvi_confirmed_itinerary_plan_hotel_room_details` where `itinerary_plan_id` = '$itinerary_plan_id' and `itinerary_route_date` = '$itinerary_route_date' and `status` = '1' and `deleted` ='0' and `room_cancellation_status` = '0'") or die("#getROOMTYPE_DETAILS: get_ASSIGNED_HOTEL_FOR_ITINEARY_PLAN_DETAILS: " . sqlERROR_LABEL());
+		$getstatus_query = sqlQUERY_LABEL("SELECT `room_type_id` FROM `dvi_confirmed_itinerary_plan_hotel_room_details` where `itinerary_plan_id` = '$itinerary_plan_id' and `itinerary_route_date` = '$itinerary_route_date' and `status` = '1' and `deleted` ='0'") or die("#getROOMTYPE_DETAILS: get_ASSIGNED_HOTEL_FOR_ITINEARY_PLAN_DETAILS: " . sqlERROR_LABEL());
 		while ($getstatus_fetch = sqlFETCHARRAY_LABEL($getstatus_query)) :
 			$room_type_id = $getstatus_fetch['room_type_id'];
 			return $room_type_id;
@@ -14700,7 +14691,7 @@ function getRoomTypeTitle($room_type_id)
 
 function getRoomDetails($itinerary_plan_id, $itinerary_route_date)
 {
-	$query = sqlQUERY_LABEL("SELECT `itinerary_route_date`, `room_type_id`, `room_qty`, `room_rate`, `extra_bed_count`, `extra_bed_rate`, `child_without_bed_count`, `child_without_bed_charges`, `child_with_bed_count`, `child_with_bed_charges`, `breakfast_required`, `lunch_required`, `dinner_required`, `breakfast_cost_per_person`, `lunch_cost_per_person`, `dinner_cost_per_person`, `total_breafast_cost`, `total_lunch_cost`, `total_dinner_cost` FROM `dvi_confirmed_itinerary_plan_hotel_room_details` WHERE `itinerary_plan_id` = '$itinerary_plan_id' AND `itinerary_route_date` = '$itinerary_route_date' AND `status` = '1' AND `deleted` = '0' AND `room_cancellation_status` = '0' ORDER BY `itinerary_route_date` ASC") or die("#getROOMDETAILS: " . sqlERROR_LABEL());
+	$query = sqlQUERY_LABEL("SELECT `itinerary_route_date`, `room_type_id`, `room_qty`, `room_rate`, `extra_bed_count`, `extra_bed_rate`, `child_without_bed_count`, `child_without_bed_charges`, `child_with_bed_count`, `child_with_bed_charges`, `breakfast_required`, `lunch_required`, `dinner_required`, `breakfast_cost_per_person`, `lunch_cost_per_person`, `dinner_cost_per_person`, `total_breafast_cost`, `total_lunch_cost`, `total_dinner_cost` FROM `dvi_confirmed_itinerary_plan_hotel_room_details` WHERE `itinerary_plan_id` = '$itinerary_plan_id' AND `itinerary_route_date` = '$itinerary_route_date' AND `status` = '1' AND `deleted` = '0' ORDER BY `itinerary_route_date` ASC") or die("#getROOMDETAILS: " . sqlERROR_LABEL());
 
 	$roomDetails = [];
 
@@ -15913,18 +15904,12 @@ function sortHotspots(&$hotspots)
 	});
 }
 /***************** AGENT'S STAFF DETAILS *****************/
-function getAGENT_STAFF_DETAILS($staff_ID, $agent_ID, $requesttype)
+function getAGENT_STAFF_DETAILS($staff_ID, $requesttype)
 {
-	if ($agent_ID != '' && $agent_ID != '0') :
-		$filter_by_agent_id = "AND `agent_id`='$agent_ID'";
-	else:
-		$filter_by_agent_id = "";
-	endif;
 	if ($requesttype == 'select') :
-		$selected_query = sqlQUERY_LABEL("SELECT `staff_id`, `staff_name`, `staff_mobile`, `staff_email`, `roleID` FROM `dvi_staff_details` WHERE `deleted` = '0' AND `status`='1' AND `roleID`= '4' {$filter_by_agent_id}
-		ORDER BY `staff_id` ASC") or die("#PARENT-LABEL: getSTATE_DETAILS: " . sqlERROR_LABEL());
+		$selected_query = sqlQUERY_LABEL("SELECT `staff_id`, `staff_name`, `staff_mobile`, `staff_email`, `roleID` FROM `dvi_staff_details` WHERE `deleted` = '0' AND `status`='1' AND `roleID`= '4' ORDER BY `staff_id` ASC") or die("#PARENT-LABEL: getSTATE_DETAILS: " . sqlERROR_LABEL());
 		?>
-		<option value="">Choose the Agent Staff</option>
+		<option value="">Choose the Travel Expert</option>
 		<?php
 		while ($fetch_data = sqlFETCHARRAY_LABEL($selected_query)) :
 			$staff_id = $fetch_data['staff_id'];
@@ -18208,7 +18193,6 @@ function get_STOREDROUTE_LOCATION_COUNT($stored_route_id)
 
 	return $STOREDROUTE_LOCATION_COUNT;
 }
-
 function getCONFIRMED_ITINERARY_PLAN_DETAILS($itinerary_plan_ID, $itinerary_route_id, $requesttype)
 {
 	if ($requesttype == 'get_confirmed_itinerary_hotel_details_id') :
@@ -18227,7 +18211,6 @@ function getCONFIRMED_ITINERARY_PLAN_DETAILS($itinerary_plan_ID, $itinerary_rout
 		return $confirmed_itinerary_plan_hotel_details_ID;
 	endif;
 }
-
 function generateWhatsAppURL($customer_whatsapp_no, $driver_name, $mobile_no, $vehicle_type, $registration_number)
 {
 	// Construct the message
@@ -18292,7 +18275,6 @@ function getStateNameFromGSTCode($state_code)
 	// Return the state name if the code exists
 	return isset($gstin_states[$state_code]) ? $gstin_states[$state_code] : "--";
 }
-
 function get_ASSIGNED_VEHICLE_FOR_CNFITINEARY_PLAN_DETAILS($itinerary_plan_vendor_eligible_ID, $itinerary_plan_id, $requesttype)
 {
 	if ($requesttype == 'get_total_outstation_trip') :
@@ -18342,6 +18324,7 @@ function get_ASSIGNED_VEHICLE_FOR_CNFITINEARY_PLAN_DETAILS($itinerary_plan_vendo
 	endif;
 }
 
+// 3. Assign previous_hotspot_location for each group
 function assignPreviousLocationToGroup(&$hotspots, $start_location)
 {
 	$prev = $start_location;
@@ -18351,113 +18334,6 @@ function assignPreviousLocationToGroup(&$hotspots, $start_location)
 	}
 	unset($hotspot);
 }
-
-function getACCOUNTS_MANAGER_SUMMARY_DETAILS($itinerary_quote_ID, $from_date, $to_date, $requesttype)
-{
-	if ($itinerary_quote_ID):
-		$filter_by_itinerary_quote_ID = " AND `itinerary_quote_ID` = '$itinerary_quote_ID' ";
-	endif;
-
-	if ($from_date && $to_date):
-		$filter_by_date_range = " AND DATE(`trip_start_date_and_time`) BETWEEN '$from_date' AND '$to_date' AND DATE(`trip_end_date_and_time`) BETWEEN '$from_date' AND '$to_date'";
-	endif;
-
-	if ($requesttype == 'TOTAL_BILLED') :
-		$select_accounts_list_query = sqlQUERY_LABEL("SELECT SUM(`total_billed_amount`) AS TOTAL_BILLED FROM `dvi_accounts_itinerary_details` WHERE `deleted` = '0' and `status` = '1' {$filter_by_itinerary_quote_ID} {$filter_by_date_range}") or die("#1-UNABLE_TO_COLLECT_PARKING_CHARGE_DETAILS_LIST:" . sqlERROR_LABEL());
-		$total_accounts_list_count = sqlNUMOFROW_LABEL($select_accounts_list_query);
-		if ($total_accounts_list_count > 0) :
-			while ($fetch_billed_charge_data = sqlFETCHARRAY_LABEL($select_accounts_list_query)) :
-				$TOTAL_BILLED = $fetch_billed_charge_data['TOTAL_BILLED'];
-			endwhile;
-		else:
-			$TOTAL_BILLED = 0;
-		endif;
-		return $TOTAL_BILLED;
-	endif;
-
-	if ($requesttype == 'TOTAL_RECEIVED') :
-		$select_accounts_list_query = sqlQUERY_LABEL("SELECT SUM(`total_received_amount`) AS TOTAL_RECEIVED FROM `dvi_accounts_itinerary_details` WHERE `deleted` = '0' and `status` = '1' {$filter_by_itinerary_quote_ID} {$filter_by_date_range}") or die("#1-UNABLE_TO_COLLECT_PARKING_CHARGE_DETAILS_LIST:" . sqlERROR_LABEL());
-		$total_accounts_list_count = sqlNUMOFROW_LABEL($select_accounts_list_query);
-		if ($total_accounts_list_count > 0) :
-			while ($fetch_billed_charge_data = sqlFETCHARRAY_LABEL($select_accounts_list_query)) :
-				$TOTAL_RECEIVED = $fetch_billed_charge_data['TOTAL_RECEIVED'];
-			endwhile;
-		else:
-			$TOTAL_RECEIVED = 0;
-		endif;
-		return $TOTAL_RECEIVED;
-	endif;
-
-	if ($requesttype == 'TOTAL_RECEIVABLE') :
-		$select_accounts_list_query = sqlQUERY_LABEL("SELECT SUM(`total_receivable_amount`) AS TOTAL_RECEIVABLE FROM `dvi_accounts_itinerary_details` WHERE `deleted` = '0' and `status` = '1' {$filter_by_itinerary_quote_ID} {$filter_by_date_range}") or die("#1-UNABLE_TO_COLLECT_PARKING_CHARGE_DETAILS_LIST:" . sqlERROR_LABEL());
-		$total_accounts_list_count = sqlNUMOFROW_LABEL($select_accounts_list_query);
-		if ($total_accounts_list_count > 0) :
-			while ($fetch_billed_charge_data = sqlFETCHARRAY_LABEL($select_accounts_list_query)) :
-				$TOTAL_RECEIVABLE = $fetch_billed_charge_data['TOTAL_RECEIVABLE'];
-			endwhile;
-		else:
-			$TOTAL_RECEIVABLE = 0;
-		endif;
-		return $TOTAL_RECEIVABLE;
-	endif;
-
-	if ($requesttype == 'TOTAL_PAYOUT') :
-		$select_accounts_list_query = sqlQUERY_LABEL("SELECT SUM(`total_payout_amount`) AS TOTAL_PAYOUT FROM `dvi_accounts_itinerary_details` WHERE `deleted` = '0' and `status` = '1' {$filter_by_itinerary_quote_ID} {$filter_by_date_range}") or die("#1-UNABLE_TO_COLLECT_PARKING_CHARGE_DETAILS_LIST:" . sqlERROR_LABEL());
-		$total_accounts_list_count = sqlNUMOFROW_LABEL($select_accounts_list_query);
-		if ($total_accounts_list_count > 0) :
-			while ($fetch_billed_charge_data = sqlFETCHARRAY_LABEL($select_accounts_list_query)) :
-				$TOTAL_PAYOUT = $fetch_billed_charge_data['TOTAL_PAYOUT'];
-			endwhile;
-		else:
-			$TOTAL_PAYOUT = 0;
-		endif;
-		return $TOTAL_PAYOUT;
-	endif;
-
-	if ($requesttype == 'TOTAL_PAYABLE') :
-		echo "SELECT SUM(`total_payable_amount`) AS TOTAL_PAYABLE FROM `dvi_accounts_itinerary_details` WHERE `deleted` = '0' and `status` = '1' {$filter_by_itinerary_quote_ID} {$filter_by_date_range}";
-		$select_accounts_list_query = sqlQUERY_LABEL("SELECT SUM(`total_payable_amount`) AS TOTAL_PAYABLE FROM `dvi_accounts_itinerary_details` WHERE `deleted` = '0' and `status` = '1' {$filter_by_itinerary_quote_ID} {$filter_by_date_range}") or die("#1-UNABLE_TO_COLLECT_PARKING_CHARGE_DETAILS_LIST:" . sqlERROR_LABEL());
-		$total_accounts_list_count = sqlNUMOFROW_LABEL($select_accounts_list_query);
-		if ($total_accounts_list_count > 0) :
-			while ($fetch_billed_charge_data = sqlFETCHARRAY_LABEL($select_accounts_list_query)) :
-				$TOTAL_PAYABLE = $fetch_billed_charge_data['TOTAL_PAYABLE'];
-			endwhile;
-		else:
-			$TOTAL_PAYABLE = 0;
-		endif;
-		return $TOTAL_PAYABLE;
-	endif;
-}
-
-function getHOTEL_MARGIN_PRICEBOOK_DETAILS($hotel_id, $type, $year, $month, $day)
-{
-	$getstatus_query = sqlQUERY_LABEL("SELECT `$day` FROM `dvi_hotel_margin_price_book` where `hotel_id`='$hotel_id' and `type` = '$type' and `year` = '$year' and `month` = '$month' and `status` = '1' and `deleted` ='0'") or die("#getROOMTYPE_DETAILS: UNABLE_TO_GET_ROMM_TYPE_DETAILS: " . sqlERROR_LABEL());
-	if (sqlNUMOFROW_LABEL($getstatus_query) > 0):
-		while ($getstatus_fetch = sqlFETCHARRAY_LABEL($getstatus_query)) :
-			$return_result = $getstatus_fetch[$day];
-			return $return_result;
-		endwhile;
-	endif;
-}
-
-function CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, $type, $year, $month, $day)
-{
-	$get_data_from_primary_pricebook = getHOTEL_MARGIN_PRICEBOOK_DETAILS($hotel_id, $type, $year, $month, $day);
-
-	if ($get_data_from_primary_pricebook):
-		return $get_data_from_primary_pricebook;
-	else:
-		if ($type == 1):
-			$request_method = 'hotel_margin';
-		elseif ($type == 2):
-			$request_method = 'hotel_margin_gst_type';
-		elseif ($type == 3):
-			$request_method = 'hotel_margin_gst_percentage';
-		endif;
-		return getGLOBALSETTING($request_method);
-	endif;
-}
-
 // helper
 function formatLocations($locations)
 {

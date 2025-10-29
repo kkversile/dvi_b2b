@@ -8,7 +8,8 @@
 * Copyright (c) 2010-2023 Touchmark Descience Pvt Ltd
 *
 */
-
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
 include_once('../../jackus.php');
 
 if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH'] == 'XMLHttpRequest')) : //CHECK AJAX REQUEST

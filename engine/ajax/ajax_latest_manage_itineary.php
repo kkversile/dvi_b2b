@@ -93,9 +93,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
             $entry_ticket_required = $_POST['entry_ticket_required'];
             $hidden_itinerary_plan_ID = $_POST['hidden_itinerary_plan_ID'];
 
-            $preferred_hotel_category = isset($_POST['hotel_category']) ? implode(',', $_POST['hotel_category']) : '';
-            $preferred_hotel_facilities = isset($_POST['hotel_facilities']) ? implode(',', $_POST['hotel_facilities']) : '';
-
             $trip_start_date_DBFORMAT = dateformat_database($trip_start_date);
             $trip_end_date_DBFORMAT = dateformat_database($trip_end_date);
 
@@ -266,7 +263,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 '`trip_start_date_and_time`', '`trip_end_date_and_time`', '`arrival_type`', '`departure_type`',
                 '`no_of_nights`', '`no_of_days`', '`expecting_budget`', '`itinerary_type`', '`entry_ticket_required`',
                 '`total_adult`', '`total_children`', '`total_infants`', '`no_of_routes`', '`guide_for_itinerary`',
-                '`preferred_room_count`', '`preferred_hotel_category`', '`preferred_hotel_facilities`', '`total_extra_bed`', '`total_child_with_bed`', '`total_child_without_bed`',
+                '`preferred_room_count`', '`total_extra_bed`', '`total_child_with_bed`', '`total_child_without_bed`',
                 '`food_type`', '`nationality`', '`meal_plan_breakfast`', '`meal_plan_lunch`', '`meal_plan_dinner`',
                 '`special_instructions`', '`pick_up_date_and_time`', '`createdby`', '`status`'
             ];
@@ -276,7 +273,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 "$trip_start_date_and_time", "$trip_end_date_and_time", "$arrival_type", "$departure_type",
                 "$no_of_nights", "$no_of_days", "$expecting_budget", "$itinerary_type", "$entry_ticket_required",
                 "$total_adult", "$total_children", "$total_infants", "1", "$guide_for_itinerary",
-                "$room_count", "$preferred_hotel_category", "$preferred_hotel_facilities", "$total_extra_bed", "$total_with_bed_count", "$total_without_bed_count",
+                "$room_count", "$total_extra_bed", "$total_with_bed_count", "$total_without_bed_count",
                 "$food_type", "$nationality", "$meal_plan_breakfast", "$meal_plan_lunch", "$meal_plan_dinner",
                 "$special_instructions", "$pick_up_date_and_time", "$logged_user_id", "1"
             ];
@@ -6274,259 +6271,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 endif;
             endif;
 
-            # NEW HOTEL ALLOCATION CODE WITH API - START
             if (in_array($itinerary_prefrence, array(1, 3))) :
-
-                $rpt = build_picks($itinerary_plan_ID, 10, 25, 0);
-                $summary = persist_picks($itinerary_plan_ID, $rpt);
-
-                if($hotel_id):
-                    $hotel_hotspot_status = getHOTELDETAILS($hotel_id, 'hotel_hotspot_status');
-                else:
-                    $hotel_hotspot_status = 1;
-                endif;
-
-                $itinerary_plan_id = $itinerary_plan_ID;
-                $itinerary_route_id = $itinerary_route_ID;
-
-                if($hotel_hotspot_status == 0):
-                    #REMOVE HOTSPOT FOR THAT PARTICULAR DAY
-                    $delete_hotspots_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` IN ('3','4') ";
-                    if (sqlACTIONS("DELETE", "dvi_itinerary_route_hotspot_details", '', '', $delete_hotspots_sqlwhere)): 
-                    endif;
-
-                    // DELETE THE PREVIOUSLY ADDED ALL THE TRAVELLER HOTSPOTS ENTRY COST
-                    $delete_hotspots_entry_ticket_sqlwhere = " `itinerary_plan_id` = '$itinerary_plan_ID' AND `itinerary_route_id` = '$itinerary_route_ID' ";
-                    if (sqlACTIONS("DELETE", "dvi_itinerary_route_hotspot_entry_cost_details", '', '', $delete_hotspots_entry_ticket_sqlwhere)): 
-                    endif;
-
-                    // DELETE THE PREVIOUSLY ADDED ALL THE ACTIVITY
-                    $delete_the_selected_hotspots_activity = sqlQUERY_LABEL("DELETE FROM `dvi_itinerary_route_activity_details` WHERE `deleted` = '0' and `status` = '1' and `itinerary_plan_ID` = '$itinerary_plan_id' and `itinerary_route_ID` = '$itinerary_route_id'") or die("#1-UNABLE_TO_DELETE_ITINEARY_HOTSPOT_LIST:" . sqlERROR_LABEL());
-
-                    // DELETE THE PREVIOUSLY ADDED ALL THE TRAVELLER HOTSPOTS ACTIVITY ENTRY COST
-                    $delete_hotspots_activity_entry_ticket_sqlwhere = " `itinerary_plan_id` = '$itinerary_plan_ID' AND `itinerary_route_id` = '$itinerary_route_ID' ";
-                    if (sqlACTIONS("DELETE", "dvi_itinerary_route_activity_entry_cost_details", '', '', $delete_hotspots_activity_entry_ticket_sqlwhere)): 
-                    endif;
-
-                    // DELETE THE PREVIOUSLY ADDED ALL THE HOTSPOTS PARKING CHARGES
-                    $delete_hotspots_parking_charge_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' ";
-                    if (sqlACTIONS("DELETE", "dvi_itinerary_route_hotspot_parking_charge", '', '', $delete_hotspots_parking_charge_sqlwhere)): 
-                    endif;
-
-                    $hotspot_order = 2;
-                    $route_start_time = get_ITINEARY_ROUTE_HOTSPOT_DETAILS($itinerary_plan_id, $itinerary_route_id, 'get_starting_location_item_type_endtime');
-                    if(!$route_start_time):
-                        $route_start_time = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'route_start_time');
-                    endif;
-
-                    $route_end_time = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'route_end_time');
-                    $trip_end_date_and_time = get_ITINEARY_PLAN_DETAILS($itinerary_plan_id, 'trip_end_date_and_time');
-                    $get_trip_end_date = date('Y-m-d', strtotime($trip_end_date_and_time));
-                    $departure_location = get_ITINEARY_PLAN_DETAILS($itinerary_plan_id, 'departure_location');
-                    $selected_NEXT_VISITING_PLACE = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'next_visiting_location');
-                    $direct_to_next_visiting_place = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'direct_to_next_visiting_place');
-                    $departure_type = get_ITINEARY_PLAN_DETAILS($itinerary_plan_id, 'departure_type');
-                    $start_location_id = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id,'get_starting_location_id');
-
-                    $staring_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'source_location_lattitude');
-                    $staring_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'source_location_longitude');
-                    $staring_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'SOURCE_LOCATION');
-
-                    $get_last_route_id_from_this_itinerary_plan = sqlQUERY_LABEL("SELECT MAX(`itinerary_route_ID`) AS max_route_id FROM `dvi_itinerary_route_details` WHERE `deleted` = '0' and `status` = '1' AND `itinerary_plan_ID` = '$itinerary_plan_id' ORDER BY `itinerary_route_ID` DESC LIMIT 1") or die("#1-UNABLE_TO_COLLECT_ITINEARY_HOTSPOT_LIST:" . sqlERROR_LABEL());
-                    $fetch_last_route_id_from_this_itineary_plan = sqlFETCHARRAY_LABEL($get_last_route_id_from_this_itinerary_plan);
-                    $last_itinerary_route_ID = $fetch_last_route_id_from_this_itineary_plan['max_route_id'];
-                    
-                    //INSERT THE END OF THE TRIP DEPARTURE START TIME
-                    if (trim($departure_location) == trim($selected_NEXT_VISITING_PLACE) && $last_itinerary_route_ID == $itinerary_route_id) :
-                        //Determine the buffer time based on the departure_type [1 - By Flight | 2 - By Train | 3 - By Road]
-                        switch ($departure_type):
-                                case 1: // By Flight
-                                $itinerary_travel_type_buffer_time = getGLOBALSETTING('itinerary_travel_by_flight_buffer_time');
-                                break;
-                            case 2: // By Train
-                                $itinerary_travel_type_buffer_time = getGLOBALSETTING('itinerary_travel_by_train_buffer_time');
-                                break;
-                            case 3: // By Road
-                                $itinerary_travel_type_buffer_time = getGLOBALSETTING('itinerary_travel_by_road_buffer_time');
-                                break;
-                            default:
-                                $itinerary_travel_type_buffer_time = "00:00:00"; // Default to 0 if departure type is invalid
-                        endswitch;
-                        
-                        $ending_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_lattitude');
-                        $ending_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_longitude');
-                        $ending_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'DESTINATION_LOCATION');
-
-                        // Determine the travel location type
-                        $travel_location_type = getTravelLocationType($staring_location_name, $ending_location_name);
-
-                        // CALCULATE THE DISTANCE AND DURATION TO THE END LOCATION
-                        $result = calculateDistanceAndDuration($staring_location_latitude, $staring_location_longtitude, $ending_location_latitude, $ending_location_longtitude, $travel_location_type);
-
-                        $destination_travelling_distance = number_format($result['distance'], 2, '.', '');
-                        $destination_traveling_time = $result['duration'];
-
-                        // EXTRACT THE HOURS AND MINUTES FROM THE DURATION STRING
-                        preg_match('/(\d+) hour/', $destination_traveling_time, $hoursMatch);
-                        preg_match('/(\d+) mins/', $destination_traveling_time, $minutesMatch);
-
-                        // INITIALIZE HOURS AND MINUTES TO ZERO
-                        $hours = isset($hoursMatch[1]) ? intval($hoursMatch[1]) : 0;
-                        $minutes = isset($minutesMatch[1]) ? intval($minutesMatch[1]) : 0;
-
-                        // CALCULATE EXTRA HOURS IF MINUTES EXCEED 59
-                        $extraHours = floor($minutes / 60);
-                        $hours += $extraHours;
-                        $minutes %= 60; // REMAINING MINUTES AFTER ADDING TO HOURS
-
-                        // OPTIONAL: FORMAT HOURS AND MINUTES WITH LEADING ZEROS (For Display Purposes)
-                        $formattedHours = str_pad($hours, 2, '0', STR_PAD_LEFT);
-                        $formattedMinutes = str_pad($minutes, 2, '0', STR_PAD_LEFT);
-
-                        // OPTIONAL: FORMAT THE TIME AS H:i:s (For Display Purposes)
-                        $destination_total_duration = sprintf('%02d:%02d:00', $formattedHours, $formattedMinutes);
-
-                        // CALCULATE THE DURATION IN SECONDS DIRECTLY (NO NEED FOR FORMATTING AND BACK CONVERSION)
-                        $totalSeconds = ($hours * 3600) + ($minutes * 60);
-
-                        // ADD THE DURATION TO THE START TIME (IN SECONDS)
-                        $startTimeInSeconds = strtotime($route_start_time);
-
-                        // Calculate the total time in seconds (hotspot start time + travel duration)
-                        $totalTimeInSeconds = $startTimeInSeconds + $totalSeconds;
-
-                        // Convert the total time back to H:i:s format
-                        $destination_travel_end_time = date('H:i:s', $totalTimeInSeconds);
-
-                        $select_itineary_hotspot_return_departure_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '7'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
-                        $select_itineary_hotspot_return_departure_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_departure_location_data);
-
-                        $route_hotspot_return_to_departure_location_arrFields = array('`itinerary_plan_ID`', '`itinerary_route_ID`', '`item_type`', '`hotspot_order`', '`hotspot_traveling_time`', '`itinerary_travel_type_buffer_time`', '`hotspot_travelling_distance`', '`hotspot_start_time`', '`hotspot_end_time`', '`createdby`', '`status`');
-
-                        $route_hotspot_return_to_departure_location_arrValues = array("$itinerary_plan_id", "$itinerary_route_id", "7", "$hotspot_order", "$destination_total_duration", "$itinerary_travel_type_buffer_time", "$destination_travelling_distance", "$route_start_time", "$destination_travel_end_time", "$logged_user_id", "1");
-
-                        if ($select_itineary_hotspot_return_departure_location_count > 0) :
-                            $fetch_itineary_hotspot_direct_destination_data = sqlFETCHARRAY_LABEL($select_itineary_hotspot_return_departure_location_data);
-                            $route_hotspot_ID = $fetch_itineary_hotspot_direct_destination_data['route_hotspot_ID'];
-
-                            $route_hotspot_return_to_departure_location_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `route_hotspot_ID` = '$route_hotspot_ID' AND `item_type` = '7' ";
-                            if (sqlACTIONS("UPDATE", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, $route_hotspot_return_to_departure_location_sqlwhere)) :
-                            endif;
-                        else :
-                            if (sqlACTIONS("INSERT", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, '')) :
-                            endif;
-                        endif;
-
-                    else :
-                        
-                        $itinerary_travel_type_buffer_time = "00:00:00";
-
-                        /* if ($direct_to_next_visiting_place != 1) : */
-                        $ending_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_lattitude');
-                        $ending_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_longitude');
-                        $ending_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'DESTINATION_LOCATION');
-
-                        // Determine the travel location type
-                        $travel_location_type = getTravelLocationType($staring_location_name, $ending_location_name);
-
-                        // CALULATE THE DISTANCE AND DURATION TO THE END LOCATION
-                        $result = calculateDistanceAndDuration($staring_location_latitude, $staring_location_longtitude, $ending_location_latitude, $ending_location_longtitude, $travel_location_type);
-                        
-                        $destination_travelling_distance = number_format($result['distance'], 2, '.', '');
-                        $destination_traveling_time = $result['duration'];
-
-                        // EXTRACT THE HOURS AND MINUTES FROM THE DURATION STRING
-                        preg_match('/(\d+) hour/', $destination_traveling_time, $hoursMatch);
-                        preg_match('/(\d+) mins/', $destination_traveling_time, $minutesMatch);
-
-                        // INITIALIZE HOURS AND MINUTES TO ZERO
-                        $hours = 0;
-                        $minutes = 0;
-
-                        $hours = isset($hoursMatch[1]) ? intval($hoursMatch[1]) : 0;
-                        $minutes = isset($minutesMatch[1]) ? intval($minutesMatch[1]) : 0;
-
-                        // CALCULATE EXTRA HOURS IF MINUTES EXCEED 59
-                        $extraHours = floor($minutes / 60);
-                        $hours += $extraHours;
-                        $minutes %= 60; // REMAINING MINUTES AFTER ADDING TO HOURS
-
-                        // FORMAT HOURS AND MINUTES WITH LEADING ZEROS
-                        $formattedHours = str_pad($hours, 2, '0', STR_PAD_LEFT);
-                        $formattedMinutes = str_pad($minutes, 2, '0', STR_PAD_LEFT);
-
-                        // FORMAT THE TIME AS H:i:s
-                        $duration_formatted = sprintf('%02d:%02d:00', $formattedHours, $formattedMinutes);
-
-                        // Convert hotspot_start_time to seconds
-                        $startTimeInSeconds = strtotime($route_start_time);
-
-                        // Convert destination_total_duration to seconds
-                        list($hours, $minutes, $seconds) = sscanf($duration_formatted, "%d:%d:%d");
-                        $durationInSeconds = $hours * 3600 + $minutes * 60 + $seconds;
-
-                        // Add the duration and buffer time to the start time
-                        $totalTimeInSeconds = $startTimeInSeconds + $durationInSeconds;
-
-                        // Convert the total time back to H:i:s format
-                        $destination_travel_end_time = date('H:i:s', $totalTimeInSeconds);
-
-                        $select_itineary_hotspot_return_departure_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '5'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
-                        $select_itineary_hotspot_return_departure_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_departure_location_data);
-
-                        $route_hotspot_return_to_departure_location_arrFields = array('`itinerary_plan_ID`', '`itinerary_route_ID`', '`item_type`', '`hotspot_order`', '`hotspot_traveling_time`', '`itinerary_travel_type_buffer_time`', '`hotspot_travelling_distance`', '`hotspot_start_time`', '`hotspot_end_time`', '`createdby`', '`status`');
-
-                        $route_hotspot_return_to_departure_location_arrValues = array("$itinerary_plan_id", "$itinerary_route_id", "5", "$hotspot_order", "$duration_formatted", "$itinerary_travel_type_buffer_time", "$destination_travelling_distance", "$route_start_time", "$destination_travel_end_time", "$logged_user_id", "1");
-
-                        if ($select_itineary_hotspot_return_departure_location_count > 0) :
-                            $fetch_itineary_hotspot_direct_destination_data = sqlFETCHARRAY_LABEL($select_itineary_hotspot_return_departure_location_data);
-                            $route_hotspot_ID = $fetch_itineary_hotspot_direct_destination_data['route_hotspot_ID'];
-
-                            $route_hotspot_return_to_departure_location_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `route_hotspot_ID` = '$route_hotspot_ID' AND `item_type` = '5' ";
-                            if (sqlACTIONS("UPDATE", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, $route_hotspot_return_to_departure_location_sqlwhere)) :
-                            endif;
-                        else :
-                            if (sqlACTIONS("INSERT", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, '')) :
-                            endif;
-                        endif;
-                        $hotspot_start_time = $destination_travel_end_time;
-                        /* endif; */
-
-                        $select_itineary_hotspot_return_hotel_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '6'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
-                        $select_itineary_hotspot_return_hotel_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_hotel_location_data);
-
-                        $route_hotspot_return_to_hotel_location_arrFields = array('`itinerary_plan_ID`', '`itinerary_route_ID`', '`item_type`', '`hotspot_order`', '`hotspot_start_time`', '`hotspot_end_time`', '`createdby`', '`status`');
-
-                        $route_hotspot_return_to_hotel_location_arrValues = array("$itinerary_plan_id", "$itinerary_route_id", "6", "$hotspot_order", "$hotspot_start_time", "$hotspot_start_time", "$logged_user_id", "1");
-
-                        if ($select_itineary_hotspot_return_hotel_location_count > 0) :
-                            $fetch_itineary_hotspot_return_hotel_data = sqlFETCHARRAY_LABEL($select_itineary_hotspot_return_hotel_location_data);
-                            $route_hotspot_ID = $fetch_itineary_hotspot_return_hotel_data['route_hotspot_ID'];
-
-                            $route_hotspot_return_to_hotel_location_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `route_hotspot_ID` = '$route_hotspot_ID' AND `item_type` = '6' ";
-                            if (sqlACTIONS("UPDATE", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_hotel_location_arrFields, $route_hotspot_return_to_hotel_location_arrValues, $route_hotspot_return_to_hotel_location_sqlwhere)) :
-                            endif;
-                        else :
-                            if (sqlACTIONS("INSERT", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_hotel_location_arrFields, $route_hotspot_return_to_hotel_location_arrValues, '')) :
-                            endif;
-                        endif;
-
-                        if ($hotspot_start_time >= $route_end_time) :
-                            $itinerary_route_details_arrFields = array('`route_end_time`');
-                            $itinerary_route_details_arrValues = array("$hotspot_start_time");
-                            $itinerary_route_details_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' ";
-
-                            //UPDATE ITINEARY ROUTE AND PLAN DETAILS
-                            if (sqlACTIONS("UPDATE", "dvi_itinerary_route_details", $itinerary_route_details_arrFields, $itinerary_route_details_arrValues, $itinerary_route_details_sqlwhere)) :
-                            endif;
-
-                        endif;
-                    endif;
-                endif;
-            endif;
-            
-            # OLD HOTEL ALLOCATION CODE - START
-            /* if (in_array($itinerary_prefrence, array(1, 3))) :
 
                 $delete_room_sqlwhere = " `itinerary_plan_id` = '$itinerary_plan_ID'";
                 
@@ -6614,9 +6359,9 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                         $assignedChildWithOutBeds[$selected_ITINEARY_ROUTE_ID][$selected_GROUP_TYPE] += $childWithOutBedsToAllocate;
 
                                         // Assign extra beds and child beds based on availability
-                                        #$selected_ITINEARY_ROOM_EXTRA_BED_COUNT = $extraBedsToAllocate;
-                                        #$selected_ITINEARY_ROOM_CHILD_WITH_BED_COUNT = $childWithBedsToAllocate;
-                                        #$selected_ITINEARY_ROOM_CHILD_WITHOUT_BED_COUNT = $childWithOutBedsToAllocate;
+                                        /* $selected_ITINEARY_ROOM_EXTRA_BED_COUNT = $extraBedsToAllocate;
+                                        $selected_ITINEARY_ROOM_CHILD_WITH_BED_COUNT = $childWithBedsToAllocate;
+                                        $selected_ITINEARY_ROOM_CHILD_WITHOUT_BED_COUNT = $childWithOutBedsToAllocate; */
 
                                         $selected_ITINEARY_ROOM_EXTRA_BED_COUNT = getTRAVELLER_COUNT_DETAILS_IN_EACH_ROOM($selected_ITINEARY_PLAN, $currentSequence, 'extra_bed_count');
                                         $selected_ITINEARY_ROOM_CHILD_WITH_BED_COUNT = getTRAVELLER_COUNT_DETAILS_IN_EACH_ROOM($selected_ITINEARY_PLAN, $currentSequence, 'child_with_bed_count');
@@ -6632,20 +6377,20 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                         $selected_ITINEARY_ROOM_DINNER_COST = $room['hotel_dinner_cost'];
                                         $selected_ITINEARY_ROOM_PERSON_COUNT = getTRAVELLER_COUNT_DETAILS_IN_EACH_ROOM($selected_ITINEARY_PLAN, $currentSequence, 'total_count');
 
-                                        #$selected_ITINEARY_ROOM_BREAKFAST_CHARGES =  $selected_ITINEARY_ROOM_BREAKFAST_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
-                                        #$selected_ITINEARY_ROOM_LUNCH_CHARGES = $selected_ITINEARY_ROOM_LUNCH_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
-                                        #$selected_ITINEARY_ROOM_DINNER_CHARGES = $selected_ITINEARY_ROOM_DINNER_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
+                                        /* $selected_ITINEARY_ROOM_BREAKFAST_CHARGES =  $selected_ITINEARY_ROOM_BREAKFAST_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
+                                        $selected_ITINEARY_ROOM_LUNCH_CHARGES = $selected_ITINEARY_ROOM_LUNCH_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
+                                        $selected_ITINEARY_ROOM_DINNER_CHARGES = $selected_ITINEARY_ROOM_DINNER_COST *$selected_ITINEARY_ROOM_PERSON_COUNT; */
 
-                                        #$selected_ITINEARY_ROOM_BREAKFAST_CHARGES = $room['total_hotel_breakfast_cost'];
-                                        #$selected_ITINEARY_ROOM_LUNCH_CHARGES = $room['total_hotel_lunch_cost'];
-                                        #$selected_ITINEARY_ROOM_DINNER_CHARGES = $room['total_hotel_dinner_cost'];
+                                        /*$selected_ITINEARY_ROOM_BREAKFAST_CHARGES = $room['total_hotel_breakfast_cost'];
+                                        $selected_ITINEARY_ROOM_LUNCH_CHARGES = $room['total_hotel_lunch_cost'];
+                                        $selected_ITINEARY_ROOM_DINNER_CHARGES = $room['total_hotel_dinner_cost'];*/
 
                                         $selected_ITINEARY_ROOM_ROUTE_DATE = $room['itinerary_route_date'];
                                         $selected_ITINEARY_ROOM_HOTEL_CATEGORY = $room['hotel_category'];
                                         $selected_ITINEARY_ROOM_BREAKFAST_REQUIRED = $room['meal_plan_breakfast'];
                                         $selected_ITINEARY_ROOM_LUNCH_REQUIRED = $room['meal_plan_lunch'];
                                         $selected_ITINEARY_ROOM_DINNER_REQUIRED = $room['meal_plan_dinner'];
-                                        #$selected_ITINEARY_ROOM_QTY = $room['room_quantity'];
+                                        /* $selected_ITINEARY_ROOM_QTY = $room['room_quantity']; */
 
                                         $get_night_details=get_ITINERARY_PLAN_DETAILS($selected_ITINEARY_PLAN,'no_of_nights');  
 
@@ -6820,16 +6565,16 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
                                     $selected_ITINEARY_ROOM_PERSON_COUNT = getTRAVELLER_COUNT_DETAILS_IN_EACH_ROOM($selected_ITINEARY_PLAN, $currentSequence, 'total_count');
                                     
-                                   #$selected_ITINEARY_ROOM_BREAKFAST_CHARGES = $room['total_hotel_breakfast_cost'];
-                                   #$selected_ITINEARY_ROOM_LUNCH_CHARGES = $room['total_hotel_lunch_cost'];
-                                   #$selected_ITINEARY_ROOM_DINNER_CHARGES = $room['total_hotel_dinner_cost'];
+                                   /* $selected_ITINEARY_ROOM_BREAKFAST_CHARGES = $room['total_hotel_breakfast_cost'];
+                                    $selected_ITINEARY_ROOM_LUNCH_CHARGES = $room['total_hotel_lunch_cost'];
+                                    $selected_ITINEARY_ROOM_DINNER_CHARGES = $room['total_hotel_dinner_cost'];*/
 
                                     $selected_ITINEARY_ROOM_ROUTE_DATE = $room['itinerary_route_date'];
                                     $selected_ITINEARY_ROOM_HOTEL_CATEGORY = $room['hotel_category'];
                                     $selected_ITINEARY_ROOM_BREAKFAST_REQUIRED = $room['meal_plan_breakfast'];
                                     $selected_ITINEARY_ROOM_LUNCH_REQUIRED = $room['meal_plan_lunch'];
                                     $selected_ITINEARY_ROOM_DINNER_REQUIRED = $room['meal_plan_dinner'];
-                                    #$selected_ITINEARY_ROOM_QTY = $room['room_quantity'];
+                                    //$selected_ITINEARY_ROOM_QTY = $room['room_quantity'];
 
                                     $get_night_details=get_ITINERARY_PLAN_DETAILS($selected_ITINEARY_PLAN,'no_of_nights');
 
@@ -6988,8 +6733,8 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                     $itinerary_plan_id = $fetch_data['itinerary_plan_id'];
                     $itinerary_route_id = $fetch_data['itinerary_route_id'];
                     $itinerary_route_date = $fetch_data['itinerary_route_date'];
-                    #$gst_type = $fetch_data['gst_type'];
-                    #$gst_percentage = $fetch_data['gst_percentage'];
+                    /* $gst_type = $fetch_data['gst_type'];
+                    $gst_percentage = $fetch_data['gst_percentage']; */
                     $group_type = $fetch_data['group_type'];
 
                     // Create a combined key for date and group type
@@ -7172,18 +6917,13 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                     // Assuming all rooms have the same hotel ID, so we just take the first one
                     $hotel_id = reset($hotel_ids);
 
-                    $year  = (int)date('Y', strtotime($itinerary_route_date));
-                    $month = (int)date('F', strtotime($itinerary_route_date)); // FIX: full name of the month eg. January
-                    $day   = 'day_'.(int)date('j', strtotime($itinerary_route_date));
-
-                    $hotel_margin       = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 1, $year, $month, $day); // %
-                    $hotel_margin_gst_type  = (int)  CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 2, $year, $month, $day); // 1=Inclusive, 2=Exclusive
-                    $hotel_margin_gst_percentage   = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 3, $year, $month, $day); // %
-
                     // Fetch hotel details
-                    $selected_hotel_query = sqlQUERY_LABEL("SELECT `hotel_category` FROM `dvi_hotel` WHERE `hotel_id` = '$hotel_id'") or die("#STATELABEL-LABEL: getHOTEL_DETAIL: " . sqlERROR_LABEL());
+                    $selected_hotel_query = sqlQUERY_LABEL("SELECT `hotel_category`, `hotel_margin`,`hotel_margin_gst_type`, `hotel_margin_gst_percentage` FROM `dvi_hotel` WHERE `hotel_id` = '$hotel_id'") or die("#STATELABEL-LABEL: getHOTEL_DETAIL: " . sqlERROR_LABEL());
                     $fetch_hotel_data = sqlFETCHARRAY_LABEL($selected_hotel_query);
                     $hotel_category = $fetch_hotel_data['hotel_category'];
+                    $hotel_margin = $fetch_hotel_data['hotel_margin'];
+                    $hotel_margin_gst_type = $fetch_hotel_data['hotel_margin_gst_type'];
+                    $hotel_margin_gst_percentage = $fetch_hotel_data['hotel_margin_gst_percentage'];
 
                     $total_new_room_cost = $total_breafast_cost_amount +  $total_lunch_cost_amount + $total_dinner_cost_amount +   $new_room_amount +  $total_extra_bed_cost_amount + $child_with_bed_charges_amount +  $child_without_bed_charges_amount + $TOTAL_AMENITIES_COST;
 
@@ -7234,9 +6974,9 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
                     $total_hotel_tax_amount = $total_breafast_cost_tax_amt + $total_lunch_cost_tax_amt + $total_dinner_cost_tax_amt + $new_room_tax_amt + $total_extra_bed_cost_tax_amt + $child_without_bed_charges_tax_amt + $child_with_bed_charges_tax_amt + $TOTAL_AMENITIES_GST_COST + $new_margin_tax_amt;
 
-                    #// Calculate total hotel cost and total hotel tax amount
-                    #$total_hotel_cost = $new_room_amount + $new_margin_amount;
-                    #$total_hotel_tax_amount = $new_room_tax_amt + $new_margin_tax_amt;
+                    /* // Calculate total hotel cost and total hotel tax amount
+                    $total_hotel_cost = $new_room_amount + $new_margin_amount;
+                    $total_hotel_tax_amount = $new_room_tax_amt + $new_margin_tax_amt; */
 
                     if (!in_array($itinerary_route_id, $zero_rate_itinerary_routes)) :
                         $hotel_required = 1;
@@ -7436,7 +7176,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                             
                             $itinerary_travel_type_buffer_time = "00:00:00";
 
-                            #if ($direct_to_next_visiting_place != 1) :
+                            /* if ($direct_to_next_visiting_place != 1) : */
                             $ending_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_lattitude');
                             $ending_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_longitude');
                             $ending_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'DESTINATION_LOCATION');
@@ -7505,7 +7245,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                 endif;
                             endif;
                             $hotspot_start_time = $destination_travel_end_time;
-                            #endif;
+                            /* endif; */
 
                             $select_itineary_hotspot_return_hotel_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '6'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
                             $select_itineary_hotspot_return_hotel_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_hotel_location_data);
@@ -7539,7 +7279,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                         endif;
                     endif;
                 endforeach;
-            endif; */
+            endif;
         endif;
 
         echo json_encode($response);
@@ -7620,9 +7360,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
             $itinerary_type = $_POST['itinerary_type'];
             $entry_ticket_required = $_POST['entry_ticket_required'];
             $hidden_itinerary_plan_ID = $_POST['hidden_itinerary_plan_ID'];
-
-            $preferred_hotel_category = isset($_POST['hotel_category']) ? implode(',', $_POST['hotel_category']) : '';
-            $preferred_hotel_facilities = isset($_POST['hotel_facilities']) ? implode(',', $_POST['hotel_facilities']) : '';
 
             $trip_start_date_DBFORMAT = dateformat_database($trip_start_date);
             $trip_end_date_DBFORMAT = dateformat_database($trip_end_date);
@@ -7826,16 +7563,16 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
             $location_id = getSTOREDLOCATION_ID_FROM_SOURCE_AND_DESTINATION($arrival_location, $departure_location);
 
-            /* $itinerary_quote_ID = getQUOTATIONREFNO();
+            // $itinerary_quote_ID = getQUOTATIONREFNO();
 
-            if (empty($hidden_itinerary_plan_ID)) :
-                $add_quote_arrField = array('`itinerary_quote_ID`');
-                $add_quote_arrValue = array("$itinerary_quote_ID");
-            endif; */
+            // if (empty($hidden_itinerary_plan_ID)) :
+            //     $add_quote_arrField = array('`itinerary_quote_ID`');
+            //     $add_quote_arrValue = array("$itinerary_quote_ID");
+            // endif;
 
-            $arrFields = array('`itinerary_preference`', '`location_id`', '`arrival_location`', '`departure_location`', '`trip_start_date_and_time`', '`trip_end_date_and_time`', '`arrival_type`', '`departure_type`', '`no_of_nights`', '`no_of_days`', '`expecting_budget`', '`itinerary_type`', '`entry_ticket_required`', '`total_adult`', '`total_children`', '`total_infants`', '`no_of_routes`', '`guide_for_itinerary`', '`preferred_room_count`', '`preferred_hotel_category`', '`preferred_hotel_facilities`',  '`total_extra_bed`', '`total_child_with_bed`', '`total_child_without_bed`', '`food_type`', '`nationality`', '`meal_plan_breakfast`', '`meal_plan_lunch`', '`meal_plan_dinner`', '`special_instructions`', '`pick_up_date_and_time`', '`createdby`', '`status`');
+            $arrFields = array('`itinerary_preference`', '`location_id`', '`arrival_location`', '`departure_location`', '`trip_start_date_and_time`', '`trip_end_date_and_time`', '`arrival_type`', '`departure_type`', '`no_of_nights`', '`no_of_days`', '`expecting_budget`', '`itinerary_type`', '`entry_ticket_required`', '`total_adult`', '`total_children`', '`total_infants`', '`no_of_routes`', '`guide_for_itinerary`', '`preferred_room_count`', '`total_extra_bed`', '`total_child_with_bed`', '`total_child_without_bed`', '`food_type`', '`nationality`', '`meal_plan_breakfast`', '`meal_plan_lunch`', '`meal_plan_dinner`', '`special_instructions`', '`pick_up_date_and_time`', '`createdby`', '`status`');
 
-            $arrValues = array("$itinerary_prefrence", "$location_id", "$arrival_location", "$departure_location", "$trip_start_date_and_time", "$trip_end_date_and_time", "$arrival_type", "$departure_type", "$no_of_nights", "$no_of_days", "$expecting_budget", "$itinerary_type", "$entry_ticket_required", "$total_adult", "$total_children", "$total_infants", "$no_of_routes", "$guide_for_itinerary", "$room_count", "$preferred_hotel_category", "$preferred_hotel_facilities", "$total_extra_bed", "$total_with_bed_count", "$total_without_bed_count", "$food_type", "$nationality", "$meal_plan_breakfast", "$meal_plan_lunch", "$meal_plan_dinner", "$special_instructions", "$pick_up_date_and_time", "$logged_user_id", "1");
+            $arrValues = array("$itinerary_prefrence", "$location_id", "$arrival_location", "$departure_location", "$trip_start_date_and_time", "$trip_end_date_and_time", "$arrival_type", "$departure_type", "$no_of_nights", "$no_of_days", "$expecting_budget", "$itinerary_type", "$entry_ticket_required", "$total_adult", "$total_children", "$total_infants", "$no_of_routes", "$guide_for_itinerary", "$room_count", "$total_extra_bed", "$total_with_bed_count", "$total_without_bed_count", "$food_type", "$nationality", "$meal_plan_breakfast", "$meal_plan_lunch", "$meal_plan_dinner", "$special_instructions", "$pick_up_date_and_time", "$logged_user_id", "1");
                         
             if($logged_user_level == 4):
                 $add_agent_info_arrField = ['`agent_id`','`staff_id`'];
@@ -7849,14 +7586,14 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 $arrValues = array_merge($arrValues, $add_agent_info_arrValue);
             endif;
 
-            /* Add the additional fields and values conditionally
-            if (empty($hidden_itinerary_plan_ID)) :
-                $arrFields = array_merge($arrFields, $add_quote_arrField);
-                $arrValues = array_merge($arrValues, $add_quote_arrValue);
-            else :
-                $arrFields = $arrFields;
-                $arrValues = $arrValues;
-            endif; */
+            // Add the additional fields and values conditionally
+            // if (empty($hidden_itinerary_plan_ID)) :
+            //     $arrFields = array_merge($arrFields, $add_quote_arrField);
+            //     $arrValues = array_merge($arrValues, $add_quote_arrValue);
+            // else :
+            //     $arrFields = $arrFields;
+            //     $arrValues = $arrValues;
+            // endif;
 
             if ($hidden_itinerary_plan_ID != '' && $hidden_itinerary_plan_ID != 0) :
 
@@ -11797,259 +11534,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                         endif;
                     endforeach;
 
-                    # NEW HOTEL ALLOCATION CODE WITH API - START
                     if (in_array($itinerary_prefrence, array(1, 3))) :
-
-                        $rpt = build_picks($itinerary_plan_ID, 10, 25, 0);
-                        $summary = persist_picks($itinerary_plan_ID, $rpt);
-
-                        if($hotel_id):
-                            $hotel_hotspot_status = getHOTELDETAILS($hotel_id, 'hotel_hotspot_status');
-                        else:
-                            $hotel_hotspot_status = 1;
-                        endif;
-
-                        $itinerary_plan_id = $itinerary_plan_ID;
-                        $itinerary_route_id = $itinerary_route_ID;
-
-                        if($hotel_hotspot_status == 0):
-                            #REMOVE HOTSPOT FOR THAT PARTICULAR DAY
-                            $delete_hotspots_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` IN ('3','4') ";
-                            if (sqlACTIONS("DELETE", "dvi_itinerary_route_hotspot_details", '', '', $delete_hotspots_sqlwhere)): 
-                            endif;
-
-                            // DELETE THE PREVIOUSLY ADDED ALL THE TRAVELLER HOTSPOTS ENTRY COST
-                            $delete_hotspots_entry_ticket_sqlwhere = " `itinerary_plan_id` = '$itinerary_plan_ID' AND `itinerary_route_id` = '$itinerary_route_ID' ";
-                            if (sqlACTIONS("DELETE", "dvi_itinerary_route_hotspot_entry_cost_details", '', '', $delete_hotspots_entry_ticket_sqlwhere)): 
-                            endif;
-
-                            // DELETE THE PREVIOUSLY ADDED ALL THE ACTIVITY
-                            $delete_the_selected_hotspots_activity = sqlQUERY_LABEL("DELETE FROM `dvi_itinerary_route_activity_details` WHERE `deleted` = '0' and `status` = '1' and `itinerary_plan_ID` = '$itinerary_plan_id' and `itinerary_route_ID` = '$itinerary_route_id'") or die("#1-UNABLE_TO_DELETE_ITINEARY_HOTSPOT_LIST:" . sqlERROR_LABEL());
-
-                            // DELETE THE PREVIOUSLY ADDED ALL THE TRAVELLER HOTSPOTS ACTIVITY ENTRY COST
-                            $delete_hotspots_activity_entry_ticket_sqlwhere = " `itinerary_plan_id` = '$itinerary_plan_ID' AND `itinerary_route_id` = '$itinerary_route_ID' ";
-                            if (sqlACTIONS("DELETE", "dvi_itinerary_route_activity_entry_cost_details", '', '', $delete_hotspots_activity_entry_ticket_sqlwhere)): 
-                            endif;
-
-                            // DELETE THE PREVIOUSLY ADDED ALL THE HOTSPOTS PARKING CHARGES
-                            $delete_hotspots_parking_charge_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' ";
-                            if (sqlACTIONS("DELETE", "dvi_itinerary_route_hotspot_parking_charge", '', '', $delete_hotspots_parking_charge_sqlwhere)): 
-                            endif;
-
-                            $hotspot_order = 2;
-                            $route_start_time = get_ITINEARY_ROUTE_HOTSPOT_DETAILS($itinerary_plan_id, $itinerary_route_id, 'get_starting_location_item_type_endtime');
-                            if(!$route_start_time):
-                                $route_start_time = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'route_start_time');
-                            endif;
-
-                            $route_end_time = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'route_end_time');
-                            $trip_end_date_and_time = get_ITINEARY_PLAN_DETAILS($itinerary_plan_id, 'trip_end_date_and_time');
-                            $get_trip_end_date = date('Y-m-d', strtotime($trip_end_date_and_time));
-                            $departure_location = get_ITINEARY_PLAN_DETAILS($itinerary_plan_id, 'departure_location');
-                            $selected_NEXT_VISITING_PLACE = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'next_visiting_location');
-                            $direct_to_next_visiting_place = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'direct_to_next_visiting_place');
-                            $departure_type = get_ITINEARY_PLAN_DETAILS($itinerary_plan_id, 'departure_type');
-                            $start_location_id = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id,'get_starting_location_id');
-
-                            $staring_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'source_location_lattitude');
-                            $staring_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'source_location_longitude');
-                            $staring_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'SOURCE_LOCATION');
-
-                            $get_last_route_id_from_this_itinerary_plan = sqlQUERY_LABEL("SELECT MAX(`itinerary_route_ID`) AS max_route_id FROM `dvi_itinerary_route_details` WHERE `deleted` = '0' and `status` = '1' AND `itinerary_plan_ID` = '$itinerary_plan_id' ORDER BY `itinerary_route_ID` DESC LIMIT 1") or die("#1-UNABLE_TO_COLLECT_ITINEARY_HOTSPOT_LIST:" . sqlERROR_LABEL());
-                            $fetch_last_route_id_from_this_itineary_plan = sqlFETCHARRAY_LABEL($get_last_route_id_from_this_itinerary_plan);
-                            $last_itinerary_route_ID = $fetch_last_route_id_from_this_itineary_plan['max_route_id'];
-                            
-                            //INSERT THE END OF THE TRIP DEPARTURE START TIME
-                            if (trim($departure_location) == trim($selected_NEXT_VISITING_PLACE) && $last_itinerary_route_ID == $itinerary_route_id) :
-                                //Determine the buffer time based on the departure_type [1 - By Flight | 2 - By Train | 3 - By Road]
-                                switch ($departure_type):
-                                        case 1: // By Flight
-                                        $itinerary_travel_type_buffer_time = getGLOBALSETTING('itinerary_travel_by_flight_buffer_time');
-                                        break;
-                                    case 2: // By Train
-                                        $itinerary_travel_type_buffer_time = getGLOBALSETTING('itinerary_travel_by_train_buffer_time');
-                                        break;
-                                    case 3: // By Road
-                                        $itinerary_travel_type_buffer_time = getGLOBALSETTING('itinerary_travel_by_road_buffer_time');
-                                        break;
-                                    default:
-                                        $itinerary_travel_type_buffer_time = "00:00:00"; // Default to 0 if departure type is invalid
-                                endswitch;
-                                
-                                $ending_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_lattitude');
-                                $ending_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_longitude');
-                                $ending_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'DESTINATION_LOCATION');
-
-                                // Determine the travel location type
-                                $travel_location_type = getTravelLocationType($staring_location_name, $ending_location_name);
-
-                                // CALCULATE THE DISTANCE AND DURATION TO THE END LOCATION
-                                $result = calculateDistanceAndDuration($staring_location_latitude, $staring_location_longtitude, $ending_location_latitude, $ending_location_longtitude, $travel_location_type);
-
-                                $destination_travelling_distance = number_format($result['distance'], 2, '.', '');
-                                $destination_traveling_time = $result['duration'];
-
-                                // EXTRACT THE HOURS AND MINUTES FROM THE DURATION STRING
-                                preg_match('/(\d+) hour/', $destination_traveling_time, $hoursMatch);
-                                preg_match('/(\d+) mins/', $destination_traveling_time, $minutesMatch);
-
-                                // INITIALIZE HOURS AND MINUTES TO ZERO
-                                $hours = isset($hoursMatch[1]) ? intval($hoursMatch[1]) : 0;
-                                $minutes = isset($minutesMatch[1]) ? intval($minutesMatch[1]) : 0;
-
-                                // CALCULATE EXTRA HOURS IF MINUTES EXCEED 59
-                                $extraHours = floor($minutes / 60);
-                                $hours += $extraHours;
-                                $minutes %= 60; // REMAINING MINUTES AFTER ADDING TO HOURS
-
-                                // OPTIONAL: FORMAT HOURS AND MINUTES WITH LEADING ZEROS (For Display Purposes)
-                                $formattedHours = str_pad($hours, 2, '0', STR_PAD_LEFT);
-                                $formattedMinutes = str_pad($minutes, 2, '0', STR_PAD_LEFT);
-
-                                // OPTIONAL: FORMAT THE TIME AS H:i:s (For Display Purposes)
-                                $destination_total_duration = sprintf('%02d:%02d:00', $formattedHours, $formattedMinutes);
-
-                                // CALCULATE THE DURATION IN SECONDS DIRECTLY (NO NEED FOR FORMATTING AND BACK CONVERSION)
-                                $totalSeconds = ($hours * 3600) + ($minutes * 60);
-
-                                // ADD THE DURATION TO THE START TIME (IN SECONDS)
-                                $startTimeInSeconds = strtotime($route_start_time);
-
-                                // Calculate the total time in seconds (hotspot start time + travel duration)
-                                $totalTimeInSeconds = $startTimeInSeconds + $totalSeconds;
-
-                                // Convert the total time back to H:i:s format
-                                $destination_travel_end_time = date('H:i:s', $totalTimeInSeconds);
-
-                                $select_itineary_hotspot_return_departure_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '7'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
-                                $select_itineary_hotspot_return_departure_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_departure_location_data);
-
-                                $route_hotspot_return_to_departure_location_arrFields = array('`itinerary_plan_ID`', '`itinerary_route_ID`', '`item_type`', '`hotspot_order`', '`hotspot_traveling_time`', '`itinerary_travel_type_buffer_time`', '`hotspot_travelling_distance`', '`hotspot_start_time`', '`hotspot_end_time`', '`createdby`', '`status`');
-
-                                $route_hotspot_return_to_departure_location_arrValues = array("$itinerary_plan_id", "$itinerary_route_id", "7", "$hotspot_order", "$destination_total_duration", "$itinerary_travel_type_buffer_time", "$destination_travelling_distance", "$route_start_time", "$destination_travel_end_time", "$logged_user_id", "1");
-
-                                if ($select_itineary_hotspot_return_departure_location_count > 0) :
-                                    $fetch_itineary_hotspot_direct_destination_data = sqlFETCHARRAY_LABEL($select_itineary_hotspot_return_departure_location_data);
-                                    $route_hotspot_ID = $fetch_itineary_hotspot_direct_destination_data['route_hotspot_ID'];
-
-                                    $route_hotspot_return_to_departure_location_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `route_hotspot_ID` = '$route_hotspot_ID' AND `item_type` = '7' ";
-                                    if (sqlACTIONS("UPDATE", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, $route_hotspot_return_to_departure_location_sqlwhere)) :
-                                    endif;
-                                else :
-                                    if (sqlACTIONS("INSERT", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, '')) :
-                                    endif;
-                                endif;
-
-                            else :
-                                
-                                $itinerary_travel_type_buffer_time = "00:00:00";
-
-                                /* if ($direct_to_next_visiting_place != 1) : */
-                                $ending_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_lattitude');
-                                $ending_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_longitude');
-                                $ending_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'DESTINATION_LOCATION');
-
-                                // Determine the travel location type
-                                $travel_location_type = getTravelLocationType($staring_location_name, $ending_location_name);
-
-                                // CALULATE THE DISTANCE AND DURATION TO THE END LOCATION
-                                $result = calculateDistanceAndDuration($staring_location_latitude, $staring_location_longtitude, $ending_location_latitude, $ending_location_longtitude, $travel_location_type);
-                                
-                                $destination_travelling_distance = number_format($result['distance'], 2, '.', '');
-                                $destination_traveling_time = $result['duration'];
-
-                                // EXTRACT THE HOURS AND MINUTES FROM THE DURATION STRING
-                                preg_match('/(\d+) hour/', $destination_traveling_time, $hoursMatch);
-                                preg_match('/(\d+) mins/', $destination_traveling_time, $minutesMatch);
-
-                                // INITIALIZE HOURS AND MINUTES TO ZERO
-                                $hours = 0;
-                                $minutes = 0;
-
-                                $hours = isset($hoursMatch[1]) ? intval($hoursMatch[1]) : 0;
-                                $minutes = isset($minutesMatch[1]) ? intval($minutesMatch[1]) : 0;
-
-                                // CALCULATE EXTRA HOURS IF MINUTES EXCEED 59
-                                $extraHours = floor($minutes / 60);
-                                $hours += $extraHours;
-                                $minutes %= 60; // REMAINING MINUTES AFTER ADDING TO HOURS
-
-                                // FORMAT HOURS AND MINUTES WITH LEADING ZEROS
-                                $formattedHours = str_pad($hours, 2, '0', STR_PAD_LEFT);
-                                $formattedMinutes = str_pad($minutes, 2, '0', STR_PAD_LEFT);
-
-                                // FORMAT THE TIME AS H:i:s
-                                $duration_formatted = sprintf('%02d:%02d:00', $formattedHours, $formattedMinutes);
-
-                                // Convert hotspot_start_time to seconds
-                                $startTimeInSeconds = strtotime($route_start_time);
-
-                                // Convert destination_total_duration to seconds
-                                list($hours, $minutes, $seconds) = sscanf($duration_formatted, "%d:%d:%d");
-                                $durationInSeconds = $hours * 3600 + $minutes * 60 + $seconds;
-
-                                // Add the duration and buffer time to the start time
-                                $totalTimeInSeconds = $startTimeInSeconds + $durationInSeconds;
-
-                                // Convert the total time back to H:i:s format
-                                $destination_travel_end_time = date('H:i:s', $totalTimeInSeconds);
-
-                                $select_itineary_hotspot_return_departure_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '5'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
-                                $select_itineary_hotspot_return_departure_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_departure_location_data);
-
-                                $route_hotspot_return_to_departure_location_arrFields = array('`itinerary_plan_ID`', '`itinerary_route_ID`', '`item_type`', '`hotspot_order`', '`hotspot_traveling_time`', '`itinerary_travel_type_buffer_time`', '`hotspot_travelling_distance`', '`hotspot_start_time`', '`hotspot_end_time`', '`createdby`', '`status`');
-
-                                $route_hotspot_return_to_departure_location_arrValues = array("$itinerary_plan_id", "$itinerary_route_id", "5", "$hotspot_order", "$duration_formatted", "$itinerary_travel_type_buffer_time", "$destination_travelling_distance", "$route_start_time", "$destination_travel_end_time", "$logged_user_id", "1");
-
-                                if ($select_itineary_hotspot_return_departure_location_count > 0) :
-                                    $fetch_itineary_hotspot_direct_destination_data = sqlFETCHARRAY_LABEL($select_itineary_hotspot_return_departure_location_data);
-                                    $route_hotspot_ID = $fetch_itineary_hotspot_direct_destination_data['route_hotspot_ID'];
-
-                                    $route_hotspot_return_to_departure_location_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `route_hotspot_ID` = '$route_hotspot_ID' AND `item_type` = '5' ";
-                                    if (sqlACTIONS("UPDATE", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, $route_hotspot_return_to_departure_location_sqlwhere)) :
-                                    endif;
-                                else :
-                                    if (sqlACTIONS("INSERT", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, '')) :
-                                    endif;
-                                endif;
-                                $hotspot_start_time = $destination_travel_end_time;
-                                /* endif; */
-
-                                $select_itineary_hotspot_return_hotel_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '6'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
-                                $select_itineary_hotspot_return_hotel_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_hotel_location_data);
-
-                                $route_hotspot_return_to_hotel_location_arrFields = array('`itinerary_plan_ID`', '`itinerary_route_ID`', '`item_type`', '`hotspot_order`', '`hotspot_start_time`', '`hotspot_end_time`', '`createdby`', '`status`');
-
-                                $route_hotspot_return_to_hotel_location_arrValues = array("$itinerary_plan_id", "$itinerary_route_id", "6", "$hotspot_order", "$hotspot_start_time", "$hotspot_start_time", "$logged_user_id", "1");
-
-                                if ($select_itineary_hotspot_return_hotel_location_count > 0) :
-                                    $fetch_itineary_hotspot_return_hotel_data = sqlFETCHARRAY_LABEL($select_itineary_hotspot_return_hotel_location_data);
-                                    $route_hotspot_ID = $fetch_itineary_hotspot_return_hotel_data['route_hotspot_ID'];
-
-                                    $route_hotspot_return_to_hotel_location_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `route_hotspot_ID` = '$route_hotspot_ID' AND `item_type` = '6' ";
-                                    if (sqlACTIONS("UPDATE", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_hotel_location_arrFields, $route_hotspot_return_to_hotel_location_arrValues, $route_hotspot_return_to_hotel_location_sqlwhere)) :
-                                    endif;
-                                else :
-                                    if (sqlACTIONS("INSERT", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_hotel_location_arrFields, $route_hotspot_return_to_hotel_location_arrValues, '')) :
-                                    endif;
-                                endif;
-
-                                if ($hotspot_start_time >= $route_end_time) :
-                                    $itinerary_route_details_arrFields = array('`route_end_time`');
-                                    $itinerary_route_details_arrValues = array("$hotspot_start_time");
-                                    $itinerary_route_details_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' ";
-
-                                    //UPDATE ITINEARY ROUTE AND PLAN DETAILS
-                                    if (sqlACTIONS("UPDATE", "dvi_itinerary_route_details", $itinerary_route_details_arrFields, $itinerary_route_details_arrValues, $itinerary_route_details_sqlwhere)) :
-                                    endif;
-
-                                endif;
-                            endif;
-                        endif;
-                    endif;
-
-                    # OLD HOTEL ALLOCATION CODE - START
-                    /* if (in_array($itinerary_prefrence, array(1, 3))) :
                             
                         $delete_room_sqlwhere = " `itinerary_plan_id` = '$itinerary_plan_ID'";
                         if (sqlACTIONS("DELETE", "dvi_itinerary_plan_hotel_room_details", '', '', $delete_room_sqlwhere)) :
@@ -12058,8 +11543,8 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                         //PREPARE THE HOTEL ALLOCATION FOR ITINEARY PLAN
                         $get_result = get_HOTEL_ROOM_FOR_ITINERARY($itinerary_plan_ID);
 
-                        #print_r($get_result);
-                        #exit;
+                        /* print_r($get_result);
+                        exit; */
 
                         $overall_hotel_total_amount = NULL;
                         $overall_hotel_total_tax = NULL;
@@ -12137,9 +11622,9 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                                 $assignedChildWithOutBeds[$selected_ITINEARY_ROUTE_ID][$selected_GROUP_TYPE] += $childWithOutBedsToAllocate;
 
                                                 // Assign extra beds and child beds based on availability
-                                                #$selected_ITINEARY_ROOM_EXTRA_BED_COUNT = $extraBedsToAllocate;
-                                                #$selected_ITINEARY_ROOM_CHILD_WITH_BED_COUNT = $childWithBedsToAllocate;
-                                                #$selected_ITINEARY_ROOM_CHILD_WITHOUT_BED_COUNT = $childWithOutBedsToAllocate;
+                                                /* $selected_ITINEARY_ROOM_EXTRA_BED_COUNT = $extraBedsToAllocate;
+                                                $selected_ITINEARY_ROOM_CHILD_WITH_BED_COUNT = $childWithBedsToAllocate;
+                                                $selected_ITINEARY_ROOM_CHILD_WITHOUT_BED_COUNT = $childWithOutBedsToAllocate; */
 
                                                 $selected_ITINEARY_ROOM_EXTRA_BED_COUNT = getTRAVELLER_COUNT_DETAILS_IN_EACH_ROOM($selected_ITINEARY_PLAN, $currentSequence, 'extra_bed_count');
                                                 $selected_ITINEARY_ROOM_CHILD_WITH_BED_COUNT = getTRAVELLER_COUNT_DETAILS_IN_EACH_ROOM($selected_ITINEARY_PLAN, $currentSequence, 'child_with_bed_count');
@@ -12155,20 +11640,20 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                                 $selected_ITINEARY_ROOM_DINNER_COST = $room['hotel_dinner_cost'];
                                                 $selected_ITINEARY_ROOM_PERSON_COUNT = getTRAVELLER_COUNT_DETAILS_IN_EACH_ROOM($selected_ITINEARY_PLAN, $currentSequence, 'total_count');
 
-                                                #$selected_ITINEARY_ROOM_BREAKFAST_CHARGES =  $selected_ITINEARY_ROOM_BREAKFAST_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
-                                                #$selected_ITINEARY_ROOM_LUNCH_CHARGES = $selected_ITINEARY_ROOM_LUNCH_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
-                                                #$selected_ITINEARY_ROOM_DINNER_CHARGES = $selected_ITINEARY_ROOM_DINNER_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
+                                                /* $selected_ITINEARY_ROOM_BREAKFAST_CHARGES =  $selected_ITINEARY_ROOM_BREAKFAST_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
+                                                $selected_ITINEARY_ROOM_LUNCH_CHARGES = $selected_ITINEARY_ROOM_LUNCH_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
+                                                $selected_ITINEARY_ROOM_DINNER_CHARGES = $selected_ITINEARY_ROOM_DINNER_COST *$selected_ITINEARY_ROOM_PERSON_COUNT; */
 
-                                                #$selected_ITINEARY_ROOM_BREAKFAST_CHARGES = $room['total_hotel_breakfast_cost'];
-                                                #$selected_ITINEARY_ROOM_LUNCH_CHARGES = $room['total_hotel_lunch_cost'];
-                                                #$selected_ITINEARY_ROOM_DINNER_CHARGES = $room['total_hotel_dinner_cost'];
+                                                /*$selected_ITINEARY_ROOM_BREAKFAST_CHARGES = $room['total_hotel_breakfast_cost'];
+                                                $selected_ITINEARY_ROOM_LUNCH_CHARGES = $room['total_hotel_lunch_cost'];
+                                                $selected_ITINEARY_ROOM_DINNER_CHARGES = $room['total_hotel_dinner_cost'];*/
 
                                                 $selected_ITINEARY_ROOM_ROUTE_DATE = $room['itinerary_route_date'];
                                                 $selected_ITINEARY_ROOM_HOTEL_CATEGORY = $room['hotel_category'];
                                                 $selected_ITINEARY_ROOM_BREAKFAST_REQUIRED = $room['meal_plan_breakfast'];
                                                 $selected_ITINEARY_ROOM_LUNCH_REQUIRED = $room['meal_plan_lunch'];
                                                 $selected_ITINEARY_ROOM_DINNER_REQUIRED = $room['meal_plan_dinner'];
-                                                #$selected_ITINEARY_ROOM_QTY = $room['room_quantity'];
+                                                /* $selected_ITINEARY_ROOM_QTY = $room['room_quantity']; */
 
                                                 $get_night_details = get_ITINERARY_PLAN_DETAILS($selected_ITINEARY_PLAN,'no_of_nights');
 
@@ -12342,9 +11827,10 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
                                             $selected_ITINEARY_ROOM_PERSON_COUNT = getTRAVELLER_COUNT_DETAILS_IN_EACH_ROOM($selected_ITINEARY_PLAN, $currentSequence, 'total_count');
                                             
-                                            #$selected_ITINEARY_ROOM_BREAKFAST_CHARGES = $room['total_hotel_breakfast_cost'];
-                                            #$selected_ITINEARY_ROOM_LUNCH_CHARGES = $room['total_hotel_lunch_cost'];
-                                            #$selected_ITINEARY_ROOM_DINNER_CHARGES = $room['total_hotel_dinner_cost'];
+                                        /* $selected_ITINEARY_ROOM_BREAKFAST_CHARGES = $room['total_hotel_breakfast_cost'];
+                                            $selected_ITINEARY_ROOM_LUNCH_CHARGES = $room['total_hotel_lunch_cost'];
+                                            $selected_ITINEARY_ROOM_DINNER_CHARGES = $room['total_hotel_dinner_cost'];*/
+
 
                                             $selected_ITINEARY_ROOM_ROUTE_DATE = $room['itinerary_route_date'];
                                             $selected_ITINEARY_ROOM_HOTEL_CATEGORY = $room['hotel_category'];
@@ -12510,8 +11996,8 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                             $itinerary_plan_id = $fetch_data['itinerary_plan_id'];
                             $itinerary_route_id = $fetch_data['itinerary_route_id'];
                             $itinerary_route_date = $fetch_data['itinerary_route_date'];
-                            #$gst_type = $fetch_data['gst_type'];
-                            #$gst_percentage = $fetch_data['gst_percentage'];
+                            /* $gst_type = $fetch_data['gst_type'];
+                            $gst_percentage = $fetch_data['gst_percentage']; */
                             $group_type = $fetch_data['group_type'];
 
                             // Create a combined key for date and group type
@@ -12694,18 +12180,13 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                             // Assuming all rooms have the same hotel ID, so we just take the first one
                             $hotel_id = reset($hotel_ids);
 
-                            $year  = (int)date('Y', strtotime($itinerary_route_date));
-                            $month = (int)date('F', strtotime($itinerary_route_date)); // FIX: full name of the month eg. January
-                            $day   = 'day_'.(int)date('j', strtotime($itinerary_route_date));
-
-                            $hotel_margin       = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 1, $year, $month, $day); // %
-                            $hotel_margin_gst_type  = (int)  CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 2, $year, $month, $day); // 1=Inclusive, 2=Exclusive
-                            $hotel_margin_gst_percentage   = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 3, $year, $month, $day); // %
-
                             // Fetch hotel details
-                            $selected_hotel_query = sqlQUERY_LABEL("SELECT `hotel_category` FROM `dvi_hotel` WHERE `hotel_id` = '$hotel_id'") or die("#STATELABEL-LABEL: getHOTEL_DETAIL: " . sqlERROR_LABEL());
+                            $selected_hotel_query = sqlQUERY_LABEL("SELECT `hotel_category`, `hotel_margin`,`hotel_margin_gst_type`, `hotel_margin_gst_percentage` FROM `dvi_hotel` WHERE `hotel_id` = '$hotel_id'") or die("#STATELABEL-LABEL: getHOTEL_DETAIL: " . sqlERROR_LABEL());
                             $fetch_hotel_data = sqlFETCHARRAY_LABEL($selected_hotel_query);
                             $hotel_category = $fetch_hotel_data['hotel_category'];
+                            $hotel_margin = $fetch_hotel_data['hotel_margin'];
+                            $hotel_margin_gst_type = $fetch_hotel_data['hotel_margin_gst_type'];
+                            $hotel_margin_gst_percentage = $fetch_hotel_data['hotel_margin_gst_percentage'];
 
                             $total_new_room_cost = $total_breafast_cost_amount +  $total_lunch_cost_amount + $total_dinner_cost_amount +   $new_room_amount +  $total_extra_bed_cost_amount + $child_with_bed_charges_amount +  $child_without_bed_charges_amount + $TOTAL_AMENITIES_COST;
 
@@ -12756,9 +12237,9 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
                             $total_hotel_tax_amount = $total_breafast_cost_tax_amt + $total_lunch_cost_tax_amt + $total_dinner_cost_tax_amt + $new_room_tax_amt + $total_extra_bed_cost_tax_amt + $child_without_bed_charges_tax_amt + $child_with_bed_charges_tax_amt + $TOTAL_AMENITIES_GST_COST + $new_margin_tax_amt;
 
-                            #//Calculate total hotel cost and total hotel tax amount
-                            #$total_hotel_cost = $new_room_amount + $new_margin_amount;
-                            #$total_hotel_tax_amount = $new_room_tax_amt + $new_margin_tax_amt;
+                            /* // Calculate total hotel cost and total hotel tax amount
+                            $total_hotel_cost = $new_room_amount + $new_margin_amount;
+                            $total_hotel_tax_amount = $new_room_tax_amt + $new_margin_tax_amt; */
 
                             if (!in_array($itinerary_route_id, $zero_rate_itinerary_routes)) :
                                 $hotel_required = 1;
@@ -12959,7 +12440,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                     
                                     $itinerary_travel_type_buffer_time = "00:00:00";
 
-                                    # if ($direct_to_next_visiting_place != 1) :
+                                    /* if ($direct_to_next_visiting_place != 1) : */
                                     $ending_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_lattitude');
                                     $ending_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_longitude');
                                     $ending_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'DESTINATION_LOCATION');
@@ -13028,7 +12509,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                         endif;
                                     endif;
                                     $hotspot_start_time = $destination_travel_end_time;
-                                    #endif;
+                                    /* endif; */
 
                                     $select_itineary_hotspot_return_hotel_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '6'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
                                     $select_itineary_hotspot_return_hotel_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_hotel_location_data);
@@ -13062,248 +12543,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                 endif;
                             endif;
                         endforeach;
-
-                        if($hotel_id):
-                            $hotel_hotspot_status = getHOTELDETAILS($hotel_id, 'hotel_hotspot_status');
-                        else:
-                            $hotel_hotspot_status = 1;
-                        endif;
-
-                        if($hotel_hotspot_status == 0):
-                            #REMOVE HOTSPOT FOR THAT PARTICULAR DAY
-                            $delete_hotspots_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` IN ('3','4') ";
-                            if (sqlACTIONS("DELETE", "dvi_itinerary_route_hotspot_details", '', '', $delete_hotspots_sqlwhere)): 
-                            endif;
-
-                            // DELETE THE PREVIOUSLY ADDED ALL THE TRAVELLER HOTSPOTS ENTRY COST
-                            $delete_hotspots_entry_ticket_sqlwhere = " `itinerary_plan_id` = '$itinerary_plan_ID' AND `itinerary_route_id` = '$itinerary_route_ID' ";
-                            if (sqlACTIONS("DELETE", "dvi_itinerary_route_hotspot_entry_cost_details", '', '', $delete_hotspots_entry_ticket_sqlwhere)): 
-                            endif;
-
-                            // DELETE THE PREVIOUSLY ADDED ALL THE ACTIVITY
-                            $delete_the_selected_hotspots_activity = sqlQUERY_LABEL("DELETE FROM `dvi_itinerary_route_activity_details` WHERE `deleted` = '0' and `status` = '1' and `itinerary_plan_ID` = '$itinerary_plan_id' and `itinerary_route_ID` = '$itinerary_route_id'") or die("#1-UNABLE_TO_DELETE_ITINEARY_HOTSPOT_LIST:" . sqlERROR_LABEL());
-
-                            // DELETE THE PREVIOUSLY ADDED ALL THE TRAVELLER HOTSPOTS ACTIVITY ENTRY COST
-                            $delete_hotspots_activity_entry_ticket_sqlwhere = " `itinerary_plan_id` = '$itinerary_plan_ID' AND `itinerary_route_id` = '$itinerary_route_ID' ";
-                            if (sqlACTIONS("DELETE", "dvi_itinerary_route_activity_entry_cost_details", '', '', $delete_hotspots_activity_entry_ticket_sqlwhere)): 
-                            endif;
-
-                            // DELETE THE PREVIOUSLY ADDED ALL THE HOTSPOTS PARKING CHARGES
-                            $delete_hotspots_parking_charge_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' ";
-                            if (sqlACTIONS("DELETE", "dvi_itinerary_route_hotspot_parking_charge", '', '', $delete_hotspots_parking_charge_sqlwhere)): 
-                            endif;
-
-                            $hotspot_order = 2;
-                            $route_start_time = get_ITINEARY_ROUTE_HOTSPOT_DETAILS($itinerary_plan_id, $itinerary_route_id, 'get_starting_location_item_type_endtime');
-                            if(!$route_start_time):
-                                $route_start_time = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'route_start_time');
-                            endif;
-
-                            $route_end_time = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'route_end_time');
-                            $trip_end_date_and_time = get_ITINEARY_PLAN_DETAILS($itinerary_plan_id, 'trip_end_date_and_time');
-                            $get_trip_end_date = date('Y-m-d', strtotime($trip_end_date_and_time));
-                            $departure_location = get_ITINEARY_PLAN_DETAILS($itinerary_plan_id, 'departure_location');
-                            $selected_NEXT_VISITING_PLACE = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'next_visiting_location');
-                            $direct_to_next_visiting_place = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'direct_to_next_visiting_place');
-                            $departure_type = get_ITINEARY_PLAN_DETAILS($itinerary_plan_id, 'departure_type');
-                            $start_location_id = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id,'get_starting_location_id');
-
-                            $staring_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'source_location_lattitude');
-                            $staring_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'source_location_longitude');
-                            $staring_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'SOURCE_LOCATION');
-
-                            $get_last_route_id_from_this_itinerary_plan = sqlQUERY_LABEL("SELECT MAX(`itinerary_route_ID`) AS max_route_id FROM `dvi_itinerary_route_details` WHERE `deleted` = '0' and `status` = '1' AND `itinerary_plan_ID` = '$itinerary_plan_id' ORDER BY `itinerary_route_ID` DESC LIMIT 1") or die("#1-UNABLE_TO_COLLECT_ITINEARY_HOTSPOT_LIST:" . sqlERROR_LABEL());
-                            $fetch_last_route_id_from_this_itineary_plan = sqlFETCHARRAY_LABEL($get_last_route_id_from_this_itinerary_plan);
-                            $last_itinerary_route_ID = $fetch_last_route_id_from_this_itineary_plan['max_route_id'];
-                            
-                            //INSERT THE END OF THE TRIP DEPARTURE START TIME
-                            if (trim($departure_location) == trim($selected_NEXT_VISITING_PLACE) && $last_itinerary_route_ID == $itinerary_route_id) :
-                                //Determine the buffer time based on the departure_type [1 - By Flight | 2 - By Train | 3 - By Road]
-                                switch ($departure_type):
-                                        case 1: // By Flight
-                                        $itinerary_travel_type_buffer_time = getGLOBALSETTING('itinerary_travel_by_flight_buffer_time');
-                                        break;
-                                    case 2: // By Train
-                                        $itinerary_travel_type_buffer_time = getGLOBALSETTING('itinerary_travel_by_train_buffer_time');
-                                        break;
-                                    case 3: // By Road
-                                        $itinerary_travel_type_buffer_time = getGLOBALSETTING('itinerary_travel_by_road_buffer_time');
-                                        break;
-                                    default:
-                                        $itinerary_travel_type_buffer_time = "00:00:00"; // Default to 0 if departure type is invalid
-                                endswitch;
-                                
-                                $ending_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_lattitude');
-                                $ending_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_longitude');
-                                $ending_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'DESTINATION_LOCATION');
-
-                                // Determine the travel location type
-                                $travel_location_type = getTravelLocationType($staring_location_name, $ending_location_name);
-
-                                // CALCULATE THE DISTANCE AND DURATION TO THE END LOCATION
-                                $result = calculateDistanceAndDuration($staring_location_latitude, $staring_location_longtitude, $ending_location_latitude, $ending_location_longtitude, $travel_location_type);
-
-                                $destination_travelling_distance = number_format($result['distance'], 2, '.', '');
-                                $destination_traveling_time = $result['duration'];
-
-                                // EXTRACT THE HOURS AND MINUTES FROM THE DURATION STRING
-                                preg_match('/(\d+) hour/', $destination_traveling_time, $hoursMatch);
-                                preg_match('/(\d+) mins/', $destination_traveling_time, $minutesMatch);
-
-                                // INITIALIZE HOURS AND MINUTES TO ZERO
-                                $hours = isset($hoursMatch[1]) ? intval($hoursMatch[1]) : 0;
-                                $minutes = isset($minutesMatch[1]) ? intval($minutesMatch[1]) : 0;
-
-                                // CALCULATE EXTRA HOURS IF MINUTES EXCEED 59
-                                $extraHours = floor($minutes / 60);
-                                $hours += $extraHours;
-                                $minutes %= 60; // REMAINING MINUTES AFTER ADDING TO HOURS
-
-                                // OPTIONAL: FORMAT HOURS AND MINUTES WITH LEADING ZEROS (For Display Purposes)
-                                $formattedHours = str_pad($hours, 2, '0', STR_PAD_LEFT);
-                                $formattedMinutes = str_pad($minutes, 2, '0', STR_PAD_LEFT);
-
-                                // OPTIONAL: FORMAT THE TIME AS H:i:s (For Display Purposes)
-                                $destination_total_duration = sprintf('%02d:%02d:00', $formattedHours, $formattedMinutes);
-
-                                // CALCULATE THE DURATION IN SECONDS DIRECTLY (NO NEED FOR FORMATTING AND BACK CONVERSION)
-                                $totalSeconds = ($hours * 3600) + ($minutes * 60);
-
-                                // ADD THE DURATION TO THE START TIME (IN SECONDS)
-                                $startTimeInSeconds = strtotime($route_start_time);
-
-                                // Calculate the total time in seconds (hotspot start time + travel duration)
-                                $totalTimeInSeconds = $startTimeInSeconds + $totalSeconds;
-
-                                // Convert the total time back to H:i:s format
-                                $destination_travel_end_time = date('H:i:s', $totalTimeInSeconds);
-
-                                $select_itineary_hotspot_return_departure_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '7'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
-                                $select_itineary_hotspot_return_departure_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_departure_location_data);
-
-                                $route_hotspot_return_to_departure_location_arrFields = array('`itinerary_plan_ID`', '`itinerary_route_ID`', '`item_type`', '`hotspot_order`', '`hotspot_traveling_time`', '`itinerary_travel_type_buffer_time`', '`hotspot_travelling_distance`', '`hotspot_start_time`', '`hotspot_end_time`', '`createdby`', '`status`');
-
-                                $route_hotspot_return_to_departure_location_arrValues = array("$itinerary_plan_id", "$itinerary_route_id", "7", "$hotspot_order", "$destination_total_duration", "$itinerary_travel_type_buffer_time", "$destination_travelling_distance", "$route_start_time", "$destination_travel_end_time", "$logged_user_id", "1");
-
-                                if ($select_itineary_hotspot_return_departure_location_count > 0) :
-                                    $fetch_itineary_hotspot_direct_destination_data = sqlFETCHARRAY_LABEL($select_itineary_hotspot_return_departure_location_data);
-                                    $route_hotspot_ID = $fetch_itineary_hotspot_direct_destination_data['route_hotspot_ID'];
-
-                                    $route_hotspot_return_to_departure_location_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `route_hotspot_ID` = '$route_hotspot_ID' AND `item_type` = '7' ";
-                                    if (sqlACTIONS("UPDATE", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, $route_hotspot_return_to_departure_location_sqlwhere)) :
-                                    endif;
-                                else :
-                                    if (sqlACTIONS("INSERT", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, '')) :
-                                    endif;
-                                endif;
-
-                            else :
-                                    
-                                $itinerary_travel_type_buffer_time = "00:00:00";
-
-                                #if ($direct_to_next_visiting_place != 1) :
-                                $ending_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_lattitude');
-                                $ending_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_longitude');
-                                $ending_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'DESTINATION_LOCATION');
-
-                                // Determine the travel location type
-                                $travel_location_type = getTravelLocationType($staring_location_name, $ending_location_name);
-
-                                // CALULATE THE DISTANCE AND DURATION TO THE END LOCATION
-                                $result = calculateDistanceAndDuration($staring_location_latitude, $staring_location_longtitude, $ending_location_latitude, $ending_location_longtitude, $travel_location_type);
-                                
-                                $destination_travelling_distance = number_format($result['distance'], 2, '.', '');
-                                $destination_traveling_time = $result['duration'];
-
-                                // EXTRACT THE HOURS AND MINUTES FROM THE DURATION STRING
-                                preg_match('/(\d+) hour/', $destination_traveling_time, $hoursMatch);
-                                preg_match('/(\d+) mins/', $destination_traveling_time, $minutesMatch);
-
-                                // INITIALIZE HOURS AND MINUTES TO ZERO
-                                $hours = 0;
-                                $minutes = 0;
-
-                                $hours = isset($hoursMatch[1]) ? intval($hoursMatch[1]) : 0;
-                                $minutes = isset($minutesMatch[1]) ? intval($minutesMatch[1]) : 0;
-
-                                // CALCULATE EXTRA HOURS IF MINUTES EXCEED 59
-                                $extraHours = floor($minutes / 60);
-                                $hours += $extraHours;
-                                $minutes %= 60; // REMAINING MINUTES AFTER ADDING TO HOURS
-
-                                // FORMAT HOURS AND MINUTES WITH LEADING ZEROS
-                                $formattedHours = str_pad($hours, 2, '0', STR_PAD_LEFT);
-                                $formattedMinutes = str_pad($minutes, 2, '0', STR_PAD_LEFT);
-
-                                // FORMAT THE TIME AS H:i:s
-                                $duration_formatted = sprintf('%02d:%02d:00', $formattedHours, $formattedMinutes);
-
-                                // Convert hotspot_start_time to seconds
-                                $startTimeInSeconds = strtotime($route_start_time);
-
-                                // Convert destination_total_duration to seconds
-                                list($hours, $minutes, $seconds) = sscanf($duration_formatted, "%d:%d:%d");
-                                $durationInSeconds = $hours * 3600 + $minutes * 60 + $seconds;
-
-                                // Add the duration and buffer time to the start time
-                                $totalTimeInSeconds = $startTimeInSeconds + $durationInSeconds;
-
-                                // Convert the total time back to H:i:s format
-                                $destination_travel_end_time = date('H:i:s', $totalTimeInSeconds);
-
-                                $select_itineary_hotspot_return_departure_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '5'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
-                                $select_itineary_hotspot_return_departure_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_departure_location_data);
-
-                                $route_hotspot_return_to_departure_location_arrFields = array('`itinerary_plan_ID`', '`itinerary_route_ID`', '`item_type`', '`hotspot_order`', '`hotspot_traveling_time`', '`itinerary_travel_type_buffer_time`', '`hotspot_travelling_distance`', '`hotspot_start_time`', '`hotspot_end_time`', '`createdby`', '`status`');
-
-                                $route_hotspot_return_to_departure_location_arrValues = array("$itinerary_plan_id", "$itinerary_route_id", "5", "$hotspot_order", "$duration_formatted", "$itinerary_travel_type_buffer_time", "$destination_travelling_distance", "$route_start_time", "$destination_travel_end_time", "$logged_user_id", "1");
-
-                                if ($select_itineary_hotspot_return_departure_location_count > 0) :
-                                    $fetch_itineary_hotspot_direct_destination_data = sqlFETCHARRAY_LABEL($select_itineary_hotspot_return_departure_location_data);
-                                    $route_hotspot_ID = $fetch_itineary_hotspot_direct_destination_data['route_hotspot_ID'];
-
-                                    $route_hotspot_return_to_departure_location_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `route_hotspot_ID` = '$route_hotspot_ID' AND `item_type` = '5' ";
-                                    if (sqlACTIONS("UPDATE", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, $route_hotspot_return_to_departure_location_sqlwhere)) :
-                                    endif;
-                                else :
-                                    if (sqlACTIONS("INSERT", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, '')) :
-                                    endif;
-                                endif;
-                                $hotspot_start_time = $destination_travel_end_time;
-                                #endif;
-
-                                $select_itineary_hotspot_return_hotel_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '6'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
-                                $select_itineary_hotspot_return_hotel_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_hotel_location_data);
-
-                                $route_hotspot_return_to_hotel_location_arrFields = array('`itinerary_plan_ID`', '`itinerary_route_ID`', '`item_type`', '`hotspot_order`', '`hotspot_start_time`', '`hotspot_end_time`', '`createdby`', '`status`');
-
-                                $route_hotspot_return_to_hotel_location_arrValues = array("$itinerary_plan_id", "$itinerary_route_id", "6", "$hotspot_order", "$hotspot_start_time", "$hotspot_start_time", "$logged_user_id", "1");
-
-                                if ($select_itineary_hotspot_return_hotel_location_count > 0) :
-                                    $fetch_itineary_hotspot_return_hotel_data = sqlFETCHARRAY_LABEL($select_itineary_hotspot_return_hotel_location_data);
-                                    $route_hotspot_ID = $fetch_itineary_hotspot_return_hotel_data['route_hotspot_ID'];
-
-                                    $route_hotspot_return_to_hotel_location_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `route_hotspot_ID` = '$route_hotspot_ID' AND `item_type` = '6' ";
-                                    if (sqlACTIONS("UPDATE", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_hotel_location_arrFields, $route_hotspot_return_to_hotel_location_arrValues, $route_hotspot_return_to_hotel_location_sqlwhere)) :
-                                    endif;
-                                else :
-                                    if (sqlACTIONS("INSERT", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_hotel_location_arrFields, $route_hotspot_return_to_hotel_location_arrValues, '')) :
-                                    endif;
-                                endif;
-
-                                if ($hotspot_start_time >= $route_end_time) :
-                                    $itinerary_route_details_arrFields = array('`route_end_time`');
-                                    $itinerary_route_details_arrValues = array("$hotspot_start_time");
-                                    $itinerary_route_details_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' ";
-
-                                    //UPDATE ITINEARY ROUTE AND PLAN DETAILS
-                                    if (sqlACTIONS("UPDATE", "dvi_itinerary_route_details", $itinerary_route_details_arrFields, $itinerary_route_details_arrValues, $itinerary_route_details_sqlwhere)) :
-                                    endif;
-
-                                endif;
-                            endif;
-                        endif;
-                    endif; */
+                    endif;
                 endif;
             else :
                 if($itinerary_type != 1):
@@ -14732,259 +13972,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                             endif;
                         endforeach;
 
-                        # NEW HOTEL ALLOCATION CODE WITH API - START
                         if (in_array($itinerary_prefrence, array(1, 3))) :
-
-                            $rpt = build_picks($itinerary_plan_ID, 10, 25, 0);
-                            $summary = persist_picks($itinerary_plan_ID, $rpt);
-
-                            if($hotel_id):
-                                $hotel_hotspot_status = getHOTELDETAILS($hotel_id, 'hotel_hotspot_status');
-                            else:
-                                $hotel_hotspot_status = 1;
-                            endif;
-
-                            $itinerary_plan_id = $itinerary_plan_ID;
-                            $itinerary_route_id = $itinerary_route_ID;
-
-                            if($hotel_hotspot_status == 0):
-                                #REMOVE HOTSPOT FOR THAT PARTICULAR DAY
-                                $delete_hotspots_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` IN ('3','4') ";
-                                if (sqlACTIONS("DELETE", "dvi_itinerary_route_hotspot_details", '', '', $delete_hotspots_sqlwhere)): 
-                                endif;
-
-                                // DELETE THE PREVIOUSLY ADDED ALL THE TRAVELLER HOTSPOTS ENTRY COST
-                                $delete_hotspots_entry_ticket_sqlwhere = " `itinerary_plan_id` = '$itinerary_plan_ID' AND `itinerary_route_id` = '$itinerary_route_ID' ";
-                                if (sqlACTIONS("DELETE", "dvi_itinerary_route_hotspot_entry_cost_details", '', '', $delete_hotspots_entry_ticket_sqlwhere)): 
-                                endif;
-
-                                // DELETE THE PREVIOUSLY ADDED ALL THE ACTIVITY
-                                $delete_the_selected_hotspots_activity = sqlQUERY_LABEL("DELETE FROM `dvi_itinerary_route_activity_details` WHERE `deleted` = '0' and `status` = '1' and `itinerary_plan_ID` = '$itinerary_plan_id' and `itinerary_route_ID` = '$itinerary_route_id'") or die("#1-UNABLE_TO_DELETE_ITINEARY_HOTSPOT_LIST:" . sqlERROR_LABEL());
-
-                                // DELETE THE PREVIOUSLY ADDED ALL THE TRAVELLER HOTSPOTS ACTIVITY ENTRY COST
-                                $delete_hotspots_activity_entry_ticket_sqlwhere = " `itinerary_plan_id` = '$itinerary_plan_ID' AND `itinerary_route_id` = '$itinerary_route_ID' ";
-                                if (sqlACTIONS("DELETE", "dvi_itinerary_route_activity_entry_cost_details", '', '', $delete_hotspots_activity_entry_ticket_sqlwhere)): 
-                                endif;
-
-                                // DELETE THE PREVIOUSLY ADDED ALL THE HOTSPOTS PARKING CHARGES
-                                $delete_hotspots_parking_charge_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' ";
-                                if (sqlACTIONS("DELETE", "dvi_itinerary_route_hotspot_parking_charge", '', '', $delete_hotspots_parking_charge_sqlwhere)): 
-                                endif;
-
-                                $hotspot_order = 2;
-                                $route_start_time = get_ITINEARY_ROUTE_HOTSPOT_DETAILS($itinerary_plan_id, $itinerary_route_id, 'get_starting_location_item_type_endtime');
-                                if(!$route_start_time):
-                                    $route_start_time = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'route_start_time');
-                                endif;
-
-                                $route_end_time = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'route_end_time');
-                                $trip_end_date_and_time = get_ITINEARY_PLAN_DETAILS($itinerary_plan_id, 'trip_end_date_and_time');
-                                $get_trip_end_date = date('Y-m-d', strtotime($trip_end_date_and_time));
-                                $departure_location = get_ITINEARY_PLAN_DETAILS($itinerary_plan_id, 'departure_location');
-                                $selected_NEXT_VISITING_PLACE = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'next_visiting_location');
-                                $direct_to_next_visiting_place = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'direct_to_next_visiting_place');
-                                $departure_type = get_ITINEARY_PLAN_DETAILS($itinerary_plan_id, 'departure_type');
-                                $start_location_id = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id,'get_starting_location_id');
-
-                                $staring_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'source_location_lattitude');
-                                $staring_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'source_location_longitude');
-                                $staring_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'SOURCE_LOCATION');
-
-                                $get_last_route_id_from_this_itinerary_plan = sqlQUERY_LABEL("SELECT MAX(`itinerary_route_ID`) AS max_route_id FROM `dvi_itinerary_route_details` WHERE `deleted` = '0' and `status` = '1' AND `itinerary_plan_ID` = '$itinerary_plan_id' ORDER BY `itinerary_route_ID` DESC LIMIT 1") or die("#1-UNABLE_TO_COLLECT_ITINEARY_HOTSPOT_LIST:" . sqlERROR_LABEL());
-                                $fetch_last_route_id_from_this_itineary_plan = sqlFETCHARRAY_LABEL($get_last_route_id_from_this_itinerary_plan);
-                                $last_itinerary_route_ID = $fetch_last_route_id_from_this_itineary_plan['max_route_id'];
-                                
-                                //INSERT THE END OF THE TRIP DEPARTURE START TIME
-                                if (trim($departure_location) == trim($selected_NEXT_VISITING_PLACE) && $last_itinerary_route_ID == $itinerary_route_id) :
-                                    //Determine the buffer time based on the departure_type [1 - By Flight | 2 - By Train | 3 - By Road]
-                                    switch ($departure_type):
-                                            case 1: // By Flight
-                                            $itinerary_travel_type_buffer_time = getGLOBALSETTING('itinerary_travel_by_flight_buffer_time');
-                                            break;
-                                        case 2: // By Train
-                                            $itinerary_travel_type_buffer_time = getGLOBALSETTING('itinerary_travel_by_train_buffer_time');
-                                            break;
-                                        case 3: // By Road
-                                            $itinerary_travel_type_buffer_time = getGLOBALSETTING('itinerary_travel_by_road_buffer_time');
-                                            break;
-                                        default:
-                                            $itinerary_travel_type_buffer_time = "00:00:00"; // Default to 0 if departure type is invalid
-                                    endswitch;
-                                    
-                                    $ending_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_lattitude');
-                                    $ending_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_longitude');
-                                    $ending_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'DESTINATION_LOCATION');
-
-                                    // Determine the travel location type
-                                    $travel_location_type = getTravelLocationType($staring_location_name, $ending_location_name);
-
-                                    // CALCULATE THE DISTANCE AND DURATION TO THE END LOCATION
-                                    $result = calculateDistanceAndDuration($staring_location_latitude, $staring_location_longtitude, $ending_location_latitude, $ending_location_longtitude, $travel_location_type);
-
-                                    $destination_travelling_distance = number_format($result['distance'], 2, '.', '');
-                                    $destination_traveling_time = $result['duration'];
-
-                                    // EXTRACT THE HOURS AND MINUTES FROM THE DURATION STRING
-                                    preg_match('/(\d+) hour/', $destination_traveling_time, $hoursMatch);
-                                    preg_match('/(\d+) mins/', $destination_traveling_time, $minutesMatch);
-
-                                    // INITIALIZE HOURS AND MINUTES TO ZERO
-                                    $hours = isset($hoursMatch[1]) ? intval($hoursMatch[1]) : 0;
-                                    $minutes = isset($minutesMatch[1]) ? intval($minutesMatch[1]) : 0;
-
-                                    // CALCULATE EXTRA HOURS IF MINUTES EXCEED 59
-                                    $extraHours = floor($minutes / 60);
-                                    $hours += $extraHours;
-                                    $minutes %= 60; // REMAINING MINUTES AFTER ADDING TO HOURS
-
-                                    // OPTIONAL: FORMAT HOURS AND MINUTES WITH LEADING ZEROS (For Display Purposes)
-                                    $formattedHours = str_pad($hours, 2, '0', STR_PAD_LEFT);
-                                    $formattedMinutes = str_pad($minutes, 2, '0', STR_PAD_LEFT);
-
-                                    // OPTIONAL: FORMAT THE TIME AS H:i:s (For Display Purposes)
-                                    $destination_total_duration = sprintf('%02d:%02d:00', $formattedHours, $formattedMinutes);
-
-                                    // CALCULATE THE DURATION IN SECONDS DIRECTLY (NO NEED FOR FORMATTING AND BACK CONVERSION)
-                                    $totalSeconds = ($hours * 3600) + ($minutes * 60);
-
-                                    // ADD THE DURATION TO THE START TIME (IN SECONDS)
-                                    $startTimeInSeconds = strtotime($route_start_time);
-
-                                    // Calculate the total time in seconds (hotspot start time + travel duration)
-                                    $totalTimeInSeconds = $startTimeInSeconds + $totalSeconds;
-
-                                    // Convert the total time back to H:i:s format
-                                    $destination_travel_end_time = date('H:i:s', $totalTimeInSeconds);
-
-                                    $select_itineary_hotspot_return_departure_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '7'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
-                                    $select_itineary_hotspot_return_departure_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_departure_location_data);
-
-                                    $route_hotspot_return_to_departure_location_arrFields = array('`itinerary_plan_ID`', '`itinerary_route_ID`', '`item_type`', '`hotspot_order`', '`hotspot_traveling_time`', '`itinerary_travel_type_buffer_time`', '`hotspot_travelling_distance`', '`hotspot_start_time`', '`hotspot_end_time`', '`createdby`', '`status`');
-
-                                    $route_hotspot_return_to_departure_location_arrValues = array("$itinerary_plan_id", "$itinerary_route_id", "7", "$hotspot_order", "$destination_total_duration", "$itinerary_travel_type_buffer_time", "$destination_travelling_distance", "$route_start_time", "$destination_travel_end_time", "$logged_user_id", "1");
-
-                                    if ($select_itineary_hotspot_return_departure_location_count > 0) :
-                                        $fetch_itineary_hotspot_direct_destination_data = sqlFETCHARRAY_LABEL($select_itineary_hotspot_return_departure_location_data);
-                                        $route_hotspot_ID = $fetch_itineary_hotspot_direct_destination_data['route_hotspot_ID'];
-
-                                        $route_hotspot_return_to_departure_location_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `route_hotspot_ID` = '$route_hotspot_ID' AND `item_type` = '7' ";
-                                        if (sqlACTIONS("UPDATE", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, $route_hotspot_return_to_departure_location_sqlwhere)) :
-                                        endif;
-                                    else :
-                                        if (sqlACTIONS("INSERT", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, '')) :
-                                        endif;
-                                    endif;
-
-                                else :
-                                    
-                                    $itinerary_travel_type_buffer_time = "00:00:00";
-
-                                    /* if ($direct_to_next_visiting_place != 1) : */
-                                    $ending_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_lattitude');
-                                    $ending_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_longitude');
-                                    $ending_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'DESTINATION_LOCATION');
-
-                                    // Determine the travel location type
-                                    $travel_location_type = getTravelLocationType($staring_location_name, $ending_location_name);
-
-                                    // CALULATE THE DISTANCE AND DURATION TO THE END LOCATION
-                                    $result = calculateDistanceAndDuration($staring_location_latitude, $staring_location_longtitude, $ending_location_latitude, $ending_location_longtitude, $travel_location_type);
-                                    
-                                    $destination_travelling_distance = number_format($result['distance'], 2, '.', '');
-                                    $destination_traveling_time = $result['duration'];
-
-                                    // EXTRACT THE HOURS AND MINUTES FROM THE DURATION STRING
-                                    preg_match('/(\d+) hour/', $destination_traveling_time, $hoursMatch);
-                                    preg_match('/(\d+) mins/', $destination_traveling_time, $minutesMatch);
-
-                                    // INITIALIZE HOURS AND MINUTES TO ZERO
-                                    $hours = 0;
-                                    $minutes = 0;
-
-                                    $hours = isset($hoursMatch[1]) ? intval($hoursMatch[1]) : 0;
-                                    $minutes = isset($minutesMatch[1]) ? intval($minutesMatch[1]) : 0;
-
-                                    // CALCULATE EXTRA HOURS IF MINUTES EXCEED 59
-                                    $extraHours = floor($minutes / 60);
-                                    $hours += $extraHours;
-                                    $minutes %= 60; // REMAINING MINUTES AFTER ADDING TO HOURS
-
-                                    // FORMAT HOURS AND MINUTES WITH LEADING ZEROS
-                                    $formattedHours = str_pad($hours, 2, '0', STR_PAD_LEFT);
-                                    $formattedMinutes = str_pad($minutes, 2, '0', STR_PAD_LEFT);
-
-                                    // FORMAT THE TIME AS H:i:s
-                                    $duration_formatted = sprintf('%02d:%02d:00', $formattedHours, $formattedMinutes);
-
-                                    // Convert hotspot_start_time to seconds
-                                    $startTimeInSeconds = strtotime($route_start_time);
-
-                                    // Convert destination_total_duration to seconds
-                                    list($hours, $minutes, $seconds) = sscanf($duration_formatted, "%d:%d:%d");
-                                    $durationInSeconds = $hours * 3600 + $minutes * 60 + $seconds;
-
-                                    // Add the duration and buffer time to the start time
-                                    $totalTimeInSeconds = $startTimeInSeconds + $durationInSeconds;
-
-                                    // Convert the total time back to H:i:s format
-                                    $destination_travel_end_time = date('H:i:s', $totalTimeInSeconds);
-
-                                    $select_itineary_hotspot_return_departure_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '5'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
-                                    $select_itineary_hotspot_return_departure_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_departure_location_data);
-
-                                    $route_hotspot_return_to_departure_location_arrFields = array('`itinerary_plan_ID`', '`itinerary_route_ID`', '`item_type`', '`hotspot_order`', '`hotspot_traveling_time`', '`itinerary_travel_type_buffer_time`', '`hotspot_travelling_distance`', '`hotspot_start_time`', '`hotspot_end_time`', '`createdby`', '`status`');
-
-                                    $route_hotspot_return_to_departure_location_arrValues = array("$itinerary_plan_id", "$itinerary_route_id", "5", "$hotspot_order", "$duration_formatted", "$itinerary_travel_type_buffer_time", "$destination_travelling_distance", "$route_start_time", "$destination_travel_end_time", "$logged_user_id", "1");
-
-                                    if ($select_itineary_hotspot_return_departure_location_count > 0) :
-                                        $fetch_itineary_hotspot_direct_destination_data = sqlFETCHARRAY_LABEL($select_itineary_hotspot_return_departure_location_data);
-                                        $route_hotspot_ID = $fetch_itineary_hotspot_direct_destination_data['route_hotspot_ID'];
-
-                                        $route_hotspot_return_to_departure_location_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `route_hotspot_ID` = '$route_hotspot_ID' AND `item_type` = '5' ";
-                                        if (sqlACTIONS("UPDATE", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, $route_hotspot_return_to_departure_location_sqlwhere)) :
-                                        endif;
-                                    else :
-                                        if (sqlACTIONS("INSERT", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, '')) :
-                                        endif;
-                                    endif;
-                                    $hotspot_start_time = $destination_travel_end_time;
-                                    /* endif; */
-
-                                    $select_itineary_hotspot_return_hotel_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '6'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
-                                    $select_itineary_hotspot_return_hotel_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_hotel_location_data);
-
-                                    $route_hotspot_return_to_hotel_location_arrFields = array('`itinerary_plan_ID`', '`itinerary_route_ID`', '`item_type`', '`hotspot_order`', '`hotspot_start_time`', '`hotspot_end_time`', '`createdby`', '`status`');
-
-                                    $route_hotspot_return_to_hotel_location_arrValues = array("$itinerary_plan_id", "$itinerary_route_id", "6", "$hotspot_order", "$hotspot_start_time", "$hotspot_start_time", "$logged_user_id", "1");
-
-                                    if ($select_itineary_hotspot_return_hotel_location_count > 0) :
-                                        $fetch_itineary_hotspot_return_hotel_data = sqlFETCHARRAY_LABEL($select_itineary_hotspot_return_hotel_location_data);
-                                        $route_hotspot_ID = $fetch_itineary_hotspot_return_hotel_data['route_hotspot_ID'];
-
-                                        $route_hotspot_return_to_hotel_location_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `route_hotspot_ID` = '$route_hotspot_ID' AND `item_type` = '6' ";
-                                        if (sqlACTIONS("UPDATE", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_hotel_location_arrFields, $route_hotspot_return_to_hotel_location_arrValues, $route_hotspot_return_to_hotel_location_sqlwhere)) :
-                                        endif;
-                                    else :
-                                        if (sqlACTIONS("INSERT", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_hotel_location_arrFields, $route_hotspot_return_to_hotel_location_arrValues, '')) :
-                                        endif;
-                                    endif;
-
-                                    if ($hotspot_start_time >= $route_end_time) :
-                                        $itinerary_route_details_arrFields = array('`route_end_time`');
-                                        $itinerary_route_details_arrValues = array("$hotspot_start_time");
-                                        $itinerary_route_details_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' ";
-
-                                        //UPDATE ITINEARY ROUTE AND PLAN DETAILS
-                                        if (sqlACTIONS("UPDATE", "dvi_itinerary_route_details", $itinerary_route_details_arrFields, $itinerary_route_details_arrValues, $itinerary_route_details_sqlwhere)) :
-                                        endif;
-
-                                    endif;
-                                endif;
-                            endif;
-                        endif;
-
-                        # OLD HOTEL ALLOCATION CODE - START
-                        /* if (in_array($itinerary_prefrence, array(1, 3))) :
                             
                             $delete_room_sqlwhere = " `itinerary_plan_id` = '$itinerary_plan_ID'";
                             if (sqlACTIONS("DELETE", "dvi_itinerary_plan_hotel_room_details", '', '', $delete_room_sqlwhere)) :
@@ -15069,9 +14057,9 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                                     $assignedChildWithOutBeds[$selected_ITINEARY_ROUTE_ID][$selected_GROUP_TYPE] += $childWithOutBedsToAllocate;
 
                                                     // Assign extra beds and child beds based on availability
-                                                    #$selected_ITINEARY_ROOM_EXTRA_BED_COUNT = $extraBedsToAllocate;
-                                                    #$selected_ITINEARY_ROOM_CHILD_WITH_BED_COUNT = $childWithBedsToAllocate;
-                                                    #$selected_ITINEARY_ROOM_CHILD_WITHOUT_BED_COUNT = $childWithOutBedsToAllocate;
+                                                    /* $selected_ITINEARY_ROOM_EXTRA_BED_COUNT = $extraBedsToAllocate;
+                                                    $selected_ITINEARY_ROOM_CHILD_WITH_BED_COUNT = $childWithBedsToAllocate;
+                                                    $selected_ITINEARY_ROOM_CHILD_WITHOUT_BED_COUNT = $childWithOutBedsToAllocate; */
 
                                                     $selected_ITINEARY_ROOM_EXTRA_BED_COUNT = getTRAVELLER_COUNT_DETAILS_IN_EACH_ROOM($selected_ITINEARY_PLAN, $currentSequence, 'extra_bed_count');
                                                     $selected_ITINEARY_ROOM_CHILD_WITH_BED_COUNT = getTRAVELLER_COUNT_DETAILS_IN_EACH_ROOM($selected_ITINEARY_PLAN, $currentSequence, 'child_with_bed_count');
@@ -15087,20 +14075,20 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                                     $selected_ITINEARY_ROOM_DINNER_COST = $room['hotel_dinner_cost'];
                                                     $selected_ITINEARY_ROOM_PERSON_COUNT = getTRAVELLER_COUNT_DETAILS_IN_EACH_ROOM($selected_ITINEARY_PLAN, $currentSequence, 'total_count');
 
-                                                    #$selected_ITINEARY_ROOM_BREAKFAST_CHARGES =  $selected_ITINEARY_ROOM_BREAKFAST_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
-                                                    #$selected_ITINEARY_ROOM_LUNCH_CHARGES = $selected_ITINEARY_ROOM_LUNCH_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
-                                                    #$selected_ITINEARY_ROOM_DINNER_CHARGES = $selected_ITINEARY_ROOM_DINNER_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
+                                                    /* $selected_ITINEARY_ROOM_BREAKFAST_CHARGES =  $selected_ITINEARY_ROOM_BREAKFAST_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
+                                                    $selected_ITINEARY_ROOM_LUNCH_CHARGES = $selected_ITINEARY_ROOM_LUNCH_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
+                                                    $selected_ITINEARY_ROOM_DINNER_CHARGES = $selected_ITINEARY_ROOM_DINNER_COST *$selected_ITINEARY_ROOM_PERSON_COUNT; */
 
-                                                    #$selected_ITINEARY_ROOM_BREAKFAST_CHARGES = $room['total_hotel_breakfast_cost'];
-                                                    #$selected_ITINEARY_ROOM_LUNCH_CHARGES = $room['total_hotel_lunch_cost'];
-                                                    #$selected_ITINEARY_ROOM_DINNER_CHARGES = $room['total_hotel_dinner_cost'];
+                                                    /*$selected_ITINEARY_ROOM_BREAKFAST_CHARGES = $room['total_hotel_breakfast_cost'];
+                                                    $selected_ITINEARY_ROOM_LUNCH_CHARGES = $room['total_hotel_lunch_cost'];
+                                                    $selected_ITINEARY_ROOM_DINNER_CHARGES = $room['total_hotel_dinner_cost'];*/
 
                                                     $selected_ITINEARY_ROOM_ROUTE_DATE = $room['itinerary_route_date'];
                                                     $selected_ITINEARY_ROOM_HOTEL_CATEGORY = $room['hotel_category'];
                                                     $selected_ITINEARY_ROOM_BREAKFAST_REQUIRED = $room['meal_plan_breakfast'];
                                                     $selected_ITINEARY_ROOM_LUNCH_REQUIRED = $room['meal_plan_lunch'];
                                                     $selected_ITINEARY_ROOM_DINNER_REQUIRED = $room['meal_plan_dinner'];
-                                                    #$selected_ITINEARY_ROOM_QTY = $room['room_quantity'];
+                                                    /* $selected_ITINEARY_ROOM_QTY = $room['room_quantity']; */
                                                     
                                                     $get_night_details=get_ITINERARY_PLAN_DETAILS($selected_ITINEARY_PLAN,'no_of_nights');
 
@@ -15274,9 +14262,10 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
                                                 $selected_ITINEARY_ROOM_PERSON_COUNT = getTRAVELLER_COUNT_DETAILS_IN_EACH_ROOM($selected_ITINEARY_PLAN, $currentSequence, 'total_count');
                                                 
-                                                #$selected_ITINEARY_ROOM_BREAKFAST_CHARGES = $room['total_hotel_breakfast_cost'];
-                                                #$selected_ITINEARY_ROOM_LUNCH_CHARGES = $room['total_hotel_lunch_cost'];
-                                                #$selected_ITINEARY_ROOM_DINNER_CHARGES = $room['total_hotel_dinner_cost'];
+                                            /* $selected_ITINEARY_ROOM_BREAKFAST_CHARGES = $room['total_hotel_breakfast_cost'];
+                                                $selected_ITINEARY_ROOM_LUNCH_CHARGES = $room['total_hotel_lunch_cost'];
+                                                $selected_ITINEARY_ROOM_DINNER_CHARGES = $room['total_hotel_dinner_cost'];*/
+
 
                                                 $selected_ITINEARY_ROOM_ROUTE_DATE = $room['itinerary_route_date'];
                                                 $selected_ITINEARY_ROOM_HOTEL_CATEGORY = $room['hotel_category'];
@@ -15287,11 +14276,11 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
                                                 $get_night_details=get_ITINERARY_PLAN_DETAILS($selected_ITINEARY_PLAN,'no_of_nights');
 
-                                                // Set dinner cost to 0 for the maximum route ID
-                                                if (($selected_ITINEARY_ROOM_ROUTE_DATE == $max_date && $get_night_details==0) || ($selected_ITINEARY_ROOM_ROUTE_DATE == $max_date && $get_route_count >1)) {
-                                                    $selected_ITINEARY_ROOM_DINNER_REQUIRED = 0;
-                                                    $selected_ITINEARY_ROOM_DINNER_COST = 0; // Assuming 0 means not required
-                                                }
+                                                    // Set dinner cost to 0 for the maximum route ID
+                                                    if (($selected_ITINEARY_ROOM_ROUTE_DATE == $max_date && $get_night_details==0) || ($selected_ITINEARY_ROOM_ROUTE_DATE == $max_date && $get_route_count >1)) {
+                                                        $selected_ITINEARY_ROOM_DINNER_REQUIRED = 0;
+                                                        $selected_ITINEARY_ROOM_DINNER_COST = 0; // Assuming 0 means not required
+                                                    }
                                                                                         
                                                 $selected_ITINEARY_ROOM_BREAKFAST_CHARGES = ($selected_ITINEARY_ROOM_BREAKFAST_REQUIRED == 1) ? ($selected_ITINEARY_ROOM_BREAKFAST_COST *$selected_ITINEARY_ROOM_PERSON_COUNT) : 0;
                                                 $selected_ITINEARY_ROOM_LUNCH_CHARGES = ($selected_ITINEARY_ROOM_LUNCH_REQUIRED == 1) ? ($selected_ITINEARY_ROOM_LUNCH_COST *$selected_ITINEARY_ROOM_PERSON_COUNT) : 0;
@@ -15442,8 +14431,8 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                 $itinerary_plan_id = $fetch_data['itinerary_plan_id'];
                                 $itinerary_route_id = $fetch_data['itinerary_route_id'];
                                 $itinerary_route_date = $fetch_data['itinerary_route_date'];
-                                #$gst_type = $fetch_data['gst_type'];
-                                #$gst_percentage = $fetch_data['gst_percentage'];
+                                /* $gst_type = $fetch_data['gst_type'];
+                                $gst_percentage = $fetch_data['gst_percentage']; */
                                 $group_type = $fetch_data['group_type'];
 
                                 // Create a combined key for date and group type
@@ -15626,18 +14615,13 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                 // Assuming all rooms have the same hotel ID, so we just take the first one
                                 $hotel_id = reset($hotel_ids);
 
-                                $year  = (int)date('Y', strtotime($itinerary_route_date));
-                                $month = (int)date('F', strtotime($itinerary_route_date)); // FIX: full name of the month eg. January
-                                $day   = 'day_'.(int)date('j', strtotime($itinerary_route_date));
-
-                                $hotel_margin       = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 1, $year, $month, $day); // %
-                                $hotel_margin_gst_type  = (int)  CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 2, $year, $month, $day); // 1=Inclusive, 2=Exclusive
-                                $hotel_margin_gst_percentage   = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 3, $year, $month, $day); // %
-
                                 // Fetch hotel details
-                                $selected_hotel_query = sqlQUERY_LABEL("SELECT `hotel_category` FROM `dvi_hotel` WHERE `hotel_id` = '$hotel_id'") or die("#STATELABEL-LABEL: getHOTEL_DETAIL: " . sqlERROR_LABEL());
+                                $selected_hotel_query = sqlQUERY_LABEL("SELECT `hotel_category`, `hotel_margin`,`hotel_margin_gst_type`, `hotel_margin_gst_percentage` FROM `dvi_hotel` WHERE `hotel_id` = '$hotel_id'") or die("#STATELABEL-LABEL: getHOTEL_DETAIL: " . sqlERROR_LABEL());
                                 $fetch_hotel_data = sqlFETCHARRAY_LABEL($selected_hotel_query);
                                 $hotel_category = $fetch_hotel_data['hotel_category'];
+                                $hotel_margin = $fetch_hotel_data['hotel_margin'];
+                                $hotel_margin_gst_type = $fetch_hotel_data['hotel_margin_gst_type'];
+                                $hotel_margin_gst_percentage = $fetch_hotel_data['hotel_margin_gst_percentage'];
 
                                 $total_new_room_cost = $total_breafast_cost_amount +  $total_lunch_cost_amount + $total_dinner_cost_amount +   $new_room_amount +  $total_extra_bed_cost_amount + $child_with_bed_charges_amount +  $child_without_bed_charges_amount + $TOTAL_AMENITIES_COST;
 
@@ -15688,9 +14672,9 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
                                 $total_hotel_tax_amount = $total_breafast_cost_tax_amt + $total_lunch_cost_tax_amt + $total_dinner_cost_tax_amt + $new_room_tax_amt + $total_extra_bed_cost_tax_amt + $child_without_bed_charges_tax_amt + $child_with_bed_charges_tax_amt + $TOTAL_AMENITIES_GST_COST + $new_margin_tax_amt;
 
-                                #// Calculate total hotel cost and total hotel tax amount
-                                #$total_hotel_cost = $new_room_amount + $new_margin_amount;
-                                #$total_hotel_tax_amount = $new_room_tax_amt + $new_margin_tax_amt;
+                                /* // Calculate total hotel cost and total hotel tax amount
+                                $total_hotel_cost = $new_room_amount + $new_margin_amount;
+                                $total_hotel_tax_amount = $new_room_tax_amt + $new_margin_tax_amt; */
 
                                 if (!in_array($itinerary_route_id, $zero_rate_itinerary_routes)) :
                                     $hotel_required = 1;
@@ -15891,7 +14875,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                         
                                         $itinerary_travel_type_buffer_time = "00:00:00";
 
-                                        #if ($direct_to_next_visiting_place != 1) :
+                                        /* if ($direct_to_next_visiting_place != 1) : */
                                         $ending_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_lattitude');
                                         $ending_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_longitude');
                                         $ending_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'DESTINATION_LOCATION');
@@ -15960,7 +14944,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                             endif;
                                         endif;
                                         $hotspot_start_time = $destination_travel_end_time;
-                                        #endif;
+                                        /* endif; */
 
                                         $select_itineary_hotspot_return_hotel_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '6'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
                                         $select_itineary_hotspot_return_hotel_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_hotel_location_data);
@@ -15994,7 +14978,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                     endif;
                                 endif;
                             endforeach;
-                        endif; */
+                        endif;
                     endif;
                 else:
                     $inserted_itineries = [];
@@ -16015,9 +14999,9 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                         $count_total_days = count($count_source_location);
                         $count_total_nights = $count_total_days-1;
                         
-                        $default_arrFields = array('`itinerary_preference`', '`location_id`', '`arrival_location`', '`departure_location`', '`trip_start_date_and_time`', '`trip_end_date_and_time`', '`arrival_type`', '`departure_type`', '`no_of_nights`', '`no_of_days`', '`expecting_budget`', '`itinerary_type`', '`entry_ticket_required`', '`total_adult`', '`total_children`', '`total_infants`', '`no_of_routes`', '`guide_for_itinerary`', '`preferred_room_count`', '`preferred_hotel_category`', '`preferred_hotel_facilities`', '`total_extra_bed`', '`total_child_with_bed`', '`total_child_without_bed`', '`food_type`', '`nationality`', '`meal_plan_breakfast`', '`meal_plan_lunch`', '`meal_plan_dinner`', '`special_instructions`', '`pick_up_date_and_time`', '`createdby`', '`status`');
+                            $default_arrFields = array('`itinerary_preference`', '`location_id`', '`arrival_location`', '`departure_location`', '`trip_start_date_and_time`', '`trip_end_date_and_time`', '`arrival_type`', '`departure_type`', '`no_of_nights`', '`no_of_days`', '`expecting_budget`', '`itinerary_type`', '`entry_ticket_required`', '`total_adult`', '`total_children`', '`total_infants`', '`no_of_routes`', '`guide_for_itinerary`', '`preferred_room_count`', '`total_extra_bed`', '`total_child_with_bed`', '`total_child_without_bed`', '`food_type`', '`nationality`', '`meal_plan_breakfast`', '`meal_plan_lunch`', '`meal_plan_dinner`', '`special_instructions`', '`pick_up_date_and_time`', '`createdby`', '`status`');
 
-                        $default_arrValues = array("$itinerary_prefrence", "$location_id", "$arrival_location", "$departure_location", "$trip_start_date_and_time", "$trip_end_date_and_time", "$arrival_type", "$departure_type", "$count_total_nights", "$count_total_days", "$expecting_budget", "$itinerary_type", "$entry_ticket_required", "$total_adult", "$total_children", "$total_infants", "$no_of_routes", "$guide_for_itinerary", "$room_count", "$preferred_hotel_category", "$preferred_hotel_facilities", "$total_extra_bed", "$total_with_bed_count", "$total_without_bed_count", "$food_type", "$nationality", "$meal_plan_breakfast", "$meal_plan_lunch", "$meal_plan_dinner", "$special_instructions", "$pick_up_date_and_time", "$logged_user_id", "1");
+                            $default_arrValues = array("$itinerary_prefrence", "$location_id", "$arrival_location", "$departure_location", "$trip_start_date_and_time", "$trip_end_date_and_time", "$arrival_type", "$departure_type", "$count_total_nights", "$count_total_days", "$expecting_budget", "$itinerary_type", "$entry_ticket_required", "$total_adult", "$total_children", "$total_infants", "$no_of_routes", "$guide_for_itinerary", "$room_count", "$total_extra_bed", "$total_with_bed_count", "$total_without_bed_count", "$food_type", "$nationality", "$meal_plan_breakfast", "$meal_plan_lunch", "$meal_plan_dinner", "$special_instructions", "$pick_up_date_and_time", "$logged_user_id", "1");
                         
                         if($logged_user_level == 4):
                             $add_agent_info_arrField = ['`agent_id`','`staff_id`'];
@@ -17478,259 +16462,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                             if (sqlACTIONS("UPDATE", "dvi_itinerary_plan_details", $route_date_and_time_arrFields, $route_date_and_time_arrValues, $route_date_and_time_sqlwhere)) :
                             endif;
 
-                            # NEW HOTEL ALLOCATION CODE WITH API - START
                             if (in_array($itinerary_prefrence, array(1, 3))) :
-
-                                $rpt = build_picks($itinerary_plan_ID, 10, 25, 0);
-                                $summary = persist_picks($itinerary_plan_ID, $rpt);
-
-                                if($hotel_id):
-                                    $hotel_hotspot_status = getHOTELDETAILS($hotel_id, 'hotel_hotspot_status');
-                                else:
-                                    $hotel_hotspot_status = 1;
-                                endif;
-
-                                $itinerary_plan_id = $itinerary_plan_ID;
-                                $itinerary_route_id = $itinerary_route_ID;
-
-                                if($hotel_hotspot_status == 0):
-                                    #REMOVE HOTSPOT FOR THAT PARTICULAR DAY
-                                    $delete_hotspots_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` IN ('3','4') ";
-                                    if (sqlACTIONS("DELETE", "dvi_itinerary_route_hotspot_details", '', '', $delete_hotspots_sqlwhere)): 
-                                    endif;
-
-                                    // DELETE THE PREVIOUSLY ADDED ALL THE TRAVELLER HOTSPOTS ENTRY COST
-                                    $delete_hotspots_entry_ticket_sqlwhere = " `itinerary_plan_id` = '$itinerary_plan_ID' AND `itinerary_route_id` = '$itinerary_route_ID' ";
-                                    if (sqlACTIONS("DELETE", "dvi_itinerary_route_hotspot_entry_cost_details", '', '', $delete_hotspots_entry_ticket_sqlwhere)): 
-                                    endif;
-
-                                    // DELETE THE PREVIOUSLY ADDED ALL THE ACTIVITY
-                                    $delete_the_selected_hotspots_activity = sqlQUERY_LABEL("DELETE FROM `dvi_itinerary_route_activity_details` WHERE `deleted` = '0' and `status` = '1' and `itinerary_plan_ID` = '$itinerary_plan_id' and `itinerary_route_ID` = '$itinerary_route_id'") or die("#1-UNABLE_TO_DELETE_ITINEARY_HOTSPOT_LIST:" . sqlERROR_LABEL());
-
-                                    // DELETE THE PREVIOUSLY ADDED ALL THE TRAVELLER HOTSPOTS ACTIVITY ENTRY COST
-                                    $delete_hotspots_activity_entry_ticket_sqlwhere = " `itinerary_plan_id` = '$itinerary_plan_ID' AND `itinerary_route_id` = '$itinerary_route_ID' ";
-                                    if (sqlACTIONS("DELETE", "dvi_itinerary_route_activity_entry_cost_details", '', '', $delete_hotspots_activity_entry_ticket_sqlwhere)): 
-                                    endif;
-
-                                    // DELETE THE PREVIOUSLY ADDED ALL THE HOTSPOTS PARKING CHARGES
-                                    $delete_hotspots_parking_charge_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' ";
-                                    if (sqlACTIONS("DELETE", "dvi_itinerary_route_hotspot_parking_charge", '', '', $delete_hotspots_parking_charge_sqlwhere)): 
-                                    endif;
-
-                                    $hotspot_order = 2;
-                                    $route_start_time = get_ITINEARY_ROUTE_HOTSPOT_DETAILS($itinerary_plan_id, $itinerary_route_id, 'get_starting_location_item_type_endtime');
-                                    if(!$route_start_time):
-                                        $route_start_time = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'route_start_time');
-                                    endif;
-
-                                    $route_end_time = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'route_end_time');
-                                    $trip_end_date_and_time = get_ITINEARY_PLAN_DETAILS($itinerary_plan_id, 'trip_end_date_and_time');
-                                    $get_trip_end_date = date('Y-m-d', strtotime($trip_end_date_and_time));
-                                    $departure_location = get_ITINEARY_PLAN_DETAILS($itinerary_plan_id, 'departure_location');
-                                    $selected_NEXT_VISITING_PLACE = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'next_visiting_location');
-                                    $direct_to_next_visiting_place = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'direct_to_next_visiting_place');
-                                    $departure_type = get_ITINEARY_PLAN_DETAILS($itinerary_plan_id, 'departure_type');
-                                    $start_location_id = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id,'get_starting_location_id');
-
-                                    $staring_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'source_location_lattitude');
-                                    $staring_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'source_location_longitude');
-                                    $staring_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'SOURCE_LOCATION');
-
-                                    $get_last_route_id_from_this_itinerary_plan = sqlQUERY_LABEL("SELECT MAX(`itinerary_route_ID`) AS max_route_id FROM `dvi_itinerary_route_details` WHERE `deleted` = '0' and `status` = '1' AND `itinerary_plan_ID` = '$itinerary_plan_id' ORDER BY `itinerary_route_ID` DESC LIMIT 1") or die("#1-UNABLE_TO_COLLECT_ITINEARY_HOTSPOT_LIST:" . sqlERROR_LABEL());
-                                    $fetch_last_route_id_from_this_itineary_plan = sqlFETCHARRAY_LABEL($get_last_route_id_from_this_itinerary_plan);
-                                    $last_itinerary_route_ID = $fetch_last_route_id_from_this_itineary_plan['max_route_id'];
-                                    
-                                    //INSERT THE END OF THE TRIP DEPARTURE START TIME
-                                    if (trim($departure_location) == trim($selected_NEXT_VISITING_PLACE) && $last_itinerary_route_ID == $itinerary_route_id) :
-                                        //Determine the buffer time based on the departure_type [1 - By Flight | 2 - By Train | 3 - By Road]
-                                        switch ($departure_type):
-                                                case 1: // By Flight
-                                                $itinerary_travel_type_buffer_time = getGLOBALSETTING('itinerary_travel_by_flight_buffer_time');
-                                                break;
-                                            case 2: // By Train
-                                                $itinerary_travel_type_buffer_time = getGLOBALSETTING('itinerary_travel_by_train_buffer_time');
-                                                break;
-                                            case 3: // By Road
-                                                $itinerary_travel_type_buffer_time = getGLOBALSETTING('itinerary_travel_by_road_buffer_time');
-                                                break;
-                                            default:
-                                                $itinerary_travel_type_buffer_time = "00:00:00"; // Default to 0 if departure type is invalid
-                                        endswitch;
-                                        
-                                        $ending_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_lattitude');
-                                        $ending_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_longitude');
-                                        $ending_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'DESTINATION_LOCATION');
-
-                                        // Determine the travel location type
-                                        $travel_location_type = getTravelLocationType($staring_location_name, $ending_location_name);
-
-                                        // CALCULATE THE DISTANCE AND DURATION TO THE END LOCATION
-                                        $result = calculateDistanceAndDuration($staring_location_latitude, $staring_location_longtitude, $ending_location_latitude, $ending_location_longtitude, $travel_location_type);
-
-                                        $destination_travelling_distance = number_format($result['distance'], 2, '.', '');
-                                        $destination_traveling_time = $result['duration'];
-
-                                        // EXTRACT THE HOURS AND MINUTES FROM THE DURATION STRING
-                                        preg_match('/(\d+) hour/', $destination_traveling_time, $hoursMatch);
-                                        preg_match('/(\d+) mins/', $destination_traveling_time, $minutesMatch);
-
-                                        // INITIALIZE HOURS AND MINUTES TO ZERO
-                                        $hours = isset($hoursMatch[1]) ? intval($hoursMatch[1]) : 0;
-                                        $minutes = isset($minutesMatch[1]) ? intval($minutesMatch[1]) : 0;
-
-                                        // CALCULATE EXTRA HOURS IF MINUTES EXCEED 59
-                                        $extraHours = floor($minutes / 60);
-                                        $hours += $extraHours;
-                                        $minutes %= 60; // REMAINING MINUTES AFTER ADDING TO HOURS
-
-                                        // OPTIONAL: FORMAT HOURS AND MINUTES WITH LEADING ZEROS (For Display Purposes)
-                                        $formattedHours = str_pad($hours, 2, '0', STR_PAD_LEFT);
-                                        $formattedMinutes = str_pad($minutes, 2, '0', STR_PAD_LEFT);
-
-                                        // OPTIONAL: FORMAT THE TIME AS H:i:s (For Display Purposes)
-                                        $destination_total_duration = sprintf('%02d:%02d:00', $formattedHours, $formattedMinutes);
-
-                                        // CALCULATE THE DURATION IN SECONDS DIRECTLY (NO NEED FOR FORMATTING AND BACK CONVERSION)
-                                        $totalSeconds = ($hours * 3600) + ($minutes * 60);
-
-                                        // ADD THE DURATION TO THE START TIME (IN SECONDS)
-                                        $startTimeInSeconds = strtotime($route_start_time);
-
-                                        // Calculate the total time in seconds (hotspot start time + travel duration)
-                                        $totalTimeInSeconds = $startTimeInSeconds + $totalSeconds;
-
-                                        // Convert the total time back to H:i:s format
-                                        $destination_travel_end_time = date('H:i:s', $totalTimeInSeconds);
-
-                                        $select_itineary_hotspot_return_departure_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '7'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
-                                        $select_itineary_hotspot_return_departure_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_departure_location_data);
-
-                                        $route_hotspot_return_to_departure_location_arrFields = array('`itinerary_plan_ID`', '`itinerary_route_ID`', '`item_type`', '`hotspot_order`', '`hotspot_traveling_time`', '`itinerary_travel_type_buffer_time`', '`hotspot_travelling_distance`', '`hotspot_start_time`', '`hotspot_end_time`', '`createdby`', '`status`');
-
-                                        $route_hotspot_return_to_departure_location_arrValues = array("$itinerary_plan_id", "$itinerary_route_id", "7", "$hotspot_order", "$destination_total_duration", "$itinerary_travel_type_buffer_time", "$destination_travelling_distance", "$route_start_time", "$destination_travel_end_time", "$logged_user_id", "1");
-
-                                        if ($select_itineary_hotspot_return_departure_location_count > 0) :
-                                            $fetch_itineary_hotspot_direct_destination_data = sqlFETCHARRAY_LABEL($select_itineary_hotspot_return_departure_location_data);
-                                            $route_hotspot_ID = $fetch_itineary_hotspot_direct_destination_data['route_hotspot_ID'];
-
-                                            $route_hotspot_return_to_departure_location_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `route_hotspot_ID` = '$route_hotspot_ID' AND `item_type` = '7' ";
-                                            if (sqlACTIONS("UPDATE", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, $route_hotspot_return_to_departure_location_sqlwhere)) :
-                                            endif;
-                                        else :
-                                            if (sqlACTIONS("INSERT", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, '')) :
-                                            endif;
-                                        endif;
-
-                                    else :
-                                        
-                                        $itinerary_travel_type_buffer_time = "00:00:00";
-
-                                        /* if ($direct_to_next_visiting_place != 1) : */
-                                        $ending_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_lattitude');
-                                        $ending_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_longitude');
-                                        $ending_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'DESTINATION_LOCATION');
-
-                                        // Determine the travel location type
-                                        $travel_location_type = getTravelLocationType($staring_location_name, $ending_location_name);
-
-                                        // CALULATE THE DISTANCE AND DURATION TO THE END LOCATION
-                                        $result = calculateDistanceAndDuration($staring_location_latitude, $staring_location_longtitude, $ending_location_latitude, $ending_location_longtitude, $travel_location_type);
-                                        
-                                        $destination_travelling_distance = number_format($result['distance'], 2, '.', '');
-                                        $destination_traveling_time = $result['duration'];
-
-                                        // EXTRACT THE HOURS AND MINUTES FROM THE DURATION STRING
-                                        preg_match('/(\d+) hour/', $destination_traveling_time, $hoursMatch);
-                                        preg_match('/(\d+) mins/', $destination_traveling_time, $minutesMatch);
-
-                                        // INITIALIZE HOURS AND MINUTES TO ZERO
-                                        $hours = 0;
-                                        $minutes = 0;
-
-                                        $hours = isset($hoursMatch[1]) ? intval($hoursMatch[1]) : 0;
-                                        $minutes = isset($minutesMatch[1]) ? intval($minutesMatch[1]) : 0;
-
-                                        // CALCULATE EXTRA HOURS IF MINUTES EXCEED 59
-                                        $extraHours = floor($minutes / 60);
-                                        $hours += $extraHours;
-                                        $minutes %= 60; // REMAINING MINUTES AFTER ADDING TO HOURS
-
-                                        // FORMAT HOURS AND MINUTES WITH LEADING ZEROS
-                                        $formattedHours = str_pad($hours, 2, '0', STR_PAD_LEFT);
-                                        $formattedMinutes = str_pad($minutes, 2, '0', STR_PAD_LEFT);
-
-                                        // FORMAT THE TIME AS H:i:s
-                                        $duration_formatted = sprintf('%02d:%02d:00', $formattedHours, $formattedMinutes);
-
-                                        // Convert hotspot_start_time to seconds
-                                        $startTimeInSeconds = strtotime($route_start_time);
-
-                                        // Convert destination_total_duration to seconds
-                                        list($hours, $minutes, $seconds) = sscanf($duration_formatted, "%d:%d:%d");
-                                        $durationInSeconds = $hours * 3600 + $minutes * 60 + $seconds;
-
-                                        // Add the duration and buffer time to the start time
-                                        $totalTimeInSeconds = $startTimeInSeconds + $durationInSeconds;
-
-                                        // Convert the total time back to H:i:s format
-                                        $destination_travel_end_time = date('H:i:s', $totalTimeInSeconds);
-
-                                        $select_itineary_hotspot_return_departure_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '5'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
-                                        $select_itineary_hotspot_return_departure_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_departure_location_data);
-
-                                        $route_hotspot_return_to_departure_location_arrFields = array('`itinerary_plan_ID`', '`itinerary_route_ID`', '`item_type`', '`hotspot_order`', '`hotspot_traveling_time`', '`itinerary_travel_type_buffer_time`', '`hotspot_travelling_distance`', '`hotspot_start_time`', '`hotspot_end_time`', '`createdby`', '`status`');
-
-                                        $route_hotspot_return_to_departure_location_arrValues = array("$itinerary_plan_id", "$itinerary_route_id", "5", "$hotspot_order", "$duration_formatted", "$itinerary_travel_type_buffer_time", "$destination_travelling_distance", "$route_start_time", "$destination_travel_end_time", "$logged_user_id", "1");
-
-                                        if ($select_itineary_hotspot_return_departure_location_count > 0) :
-                                            $fetch_itineary_hotspot_direct_destination_data = sqlFETCHARRAY_LABEL($select_itineary_hotspot_return_departure_location_data);
-                                            $route_hotspot_ID = $fetch_itineary_hotspot_direct_destination_data['route_hotspot_ID'];
-
-                                            $route_hotspot_return_to_departure_location_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `route_hotspot_ID` = '$route_hotspot_ID' AND `item_type` = '5' ";
-                                            if (sqlACTIONS("UPDATE", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, $route_hotspot_return_to_departure_location_sqlwhere)) :
-                                            endif;
-                                        else :
-                                            if (sqlACTIONS("INSERT", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_departure_location_arrFields, $route_hotspot_return_to_departure_location_arrValues, '')) :
-                                            endif;
-                                        endif;
-                                        $hotspot_start_time = $destination_travel_end_time;
-                                        /* endif; */
-
-                                        $select_itineary_hotspot_return_hotel_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '6'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
-                                        $select_itineary_hotspot_return_hotel_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_hotel_location_data);
-
-                                        $route_hotspot_return_to_hotel_location_arrFields = array('`itinerary_plan_ID`', '`itinerary_route_ID`', '`item_type`', '`hotspot_order`', '`hotspot_start_time`', '`hotspot_end_time`', '`createdby`', '`status`');
-
-                                        $route_hotspot_return_to_hotel_location_arrValues = array("$itinerary_plan_id", "$itinerary_route_id", "6", "$hotspot_order", "$hotspot_start_time", "$hotspot_start_time", "$logged_user_id", "1");
-
-                                        if ($select_itineary_hotspot_return_hotel_location_count > 0) :
-                                            $fetch_itineary_hotspot_return_hotel_data = sqlFETCHARRAY_LABEL($select_itineary_hotspot_return_hotel_location_data);
-                                            $route_hotspot_ID = $fetch_itineary_hotspot_return_hotel_data['route_hotspot_ID'];
-
-                                            $route_hotspot_return_to_hotel_location_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `route_hotspot_ID` = '$route_hotspot_ID' AND `item_type` = '6' ";
-                                            if (sqlACTIONS("UPDATE", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_hotel_location_arrFields, $route_hotspot_return_to_hotel_location_arrValues, $route_hotspot_return_to_hotel_location_sqlwhere)) :
-                                            endif;
-                                        else :
-                                            if (sqlACTIONS("INSERT", "dvi_itinerary_route_hotspot_details", $route_hotspot_return_to_hotel_location_arrFields, $route_hotspot_return_to_hotel_location_arrValues, '')) :
-                                            endif;
-                                        endif;
-
-                                        if ($hotspot_start_time >= $route_end_time) :
-                                            $itinerary_route_details_arrFields = array('`route_end_time`');
-                                            $itinerary_route_details_arrValues = array("$hotspot_start_time");
-                                            $itinerary_route_details_sqlwhere = " `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' ";
-
-                                            //UPDATE ITINEARY ROUTE AND PLAN DETAILS
-                                            if (sqlACTIONS("UPDATE", "dvi_itinerary_route_details", $itinerary_route_details_arrFields, $itinerary_route_details_arrValues, $itinerary_route_details_sqlwhere)) :
-                                            endif;
-
-                                        endif;
-                                    endif;
-                                endif;
-                            endif;
-                            
-                            # OLD HOTEL ALLOCATION CODE - START
-                            /* if (in_array($itinerary_prefrence, array(1, 3))) :
                                 
                                 $delete_room_sqlwhere = " `itinerary_plan_id` = '$itinerary_plan_ID'";
 
@@ -17817,9 +16549,9 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                                         $assignedChildWithOutBeds[$selected_ITINEARY_ROUTE_ID][$selected_GROUP_TYPE] += $childWithOutBedsToAllocate;
 
                                                         // Assign extra beds and child beds based on availability
-                                                        #$selected_ITINEARY_ROOM_EXTRA_BED_COUNT = $extraBedsToAllocate;
-                                                        #$selected_ITINEARY_ROOM_CHILD_WITH_BED_COUNT = $childWithBedsToAllocate;
-                                                        #$selected_ITINEARY_ROOM_CHILD_WITHOUT_BED_COUNT = $childWithOutBedsToAllocate;
+                                                        /* $selected_ITINEARY_ROOM_EXTRA_BED_COUNT = $extraBedsToAllocate;
+                                                        $selected_ITINEARY_ROOM_CHILD_WITH_BED_COUNT = $childWithBedsToAllocate;
+                                                        $selected_ITINEARY_ROOM_CHILD_WITHOUT_BED_COUNT = $childWithOutBedsToAllocate; */
 
                                                         $selected_ITINEARY_ROOM_EXTRA_BED_COUNT = getTRAVELLER_COUNT_DETAILS_IN_EACH_ROOM($selected_ITINEARY_PLAN, $currentSequence, 'extra_bed_count');
                                                         $selected_ITINEARY_ROOM_CHILD_WITH_BED_COUNT = getTRAVELLER_COUNT_DETAILS_IN_EACH_ROOM($selected_ITINEARY_PLAN, $currentSequence, 'child_with_bed_count');
@@ -17835,20 +16567,20 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                                         $selected_ITINEARY_ROOM_DINNER_COST = $room['hotel_dinner_cost'];
                                                         $selected_ITINEARY_ROOM_PERSON_COUNT = getTRAVELLER_COUNT_DETAILS_IN_EACH_ROOM($selected_ITINEARY_PLAN, $currentSequence, 'total_count');
 
-                                                        #$selected_ITINEARY_ROOM_BREAKFAST_CHARGES =  $selected_ITINEARY_ROOM_BREAKFAST_COST #$selected_ITINEARY_ROOM_PERSON_COUNT;
-                                                        #$selected_ITINEARY_ROOM_LUNCH_CHARGES = $selected_ITINEARY_ROOM_LUNCH_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
-                                                        #$selected_ITINEARY_ROOM_DINNER_CHARGES = $selected_ITINEARY_ROOM_DINNER_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
+                                                        /* $selected_ITINEARY_ROOM_BREAKFAST_CHARGES =  $selected_ITINEARY_ROOM_BREAKFAST_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
+                                                        $selected_ITINEARY_ROOM_LUNCH_CHARGES = $selected_ITINEARY_ROOM_LUNCH_COST *$selected_ITINEARY_ROOM_PERSON_COUNT;
+                                                        $selected_ITINEARY_ROOM_DINNER_CHARGES = $selected_ITINEARY_ROOM_DINNER_COST *$selected_ITINEARY_ROOM_PERSON_COUNT; */
 
-                                                        #$selected_ITINEARY_ROOM_BREAKFAST_CHARGES = $room['total_hotel_breakfast_cost'];
-                                                        #$selected_ITINEARY_ROOM_LUNCH_CHARGES = $room['total_hotel_lunch_cost'];
-                                                        #$selected_ITINEARY_ROOM_DINNER_CHARGES = $room['total_hotel_dinner_cost'];
+                                                        /*$selected_ITINEARY_ROOM_BREAKFAST_CHARGES = $room['total_hotel_breakfast_cost'];
+                                                        $selected_ITINEARY_ROOM_LUNCH_CHARGES = $room['total_hotel_lunch_cost'];
+                                                        $selected_ITINEARY_ROOM_DINNER_CHARGES = $room['total_hotel_dinner_cost'];*/
 
                                                         $selected_ITINEARY_ROOM_ROUTE_DATE = $room['itinerary_route_date'];
                                                         $selected_ITINEARY_ROOM_HOTEL_CATEGORY = $room['hotel_category'];
                                                         $selected_ITINEARY_ROOM_BREAKFAST_REQUIRED = $room['meal_plan_breakfast'];
                                                         $selected_ITINEARY_ROOM_LUNCH_REQUIRED = $room['meal_plan_lunch'];
                                                         $selected_ITINEARY_ROOM_DINNER_REQUIRED = $room['meal_plan_dinner'];
-                                                        #$selected_ITINEARY_ROOM_QTY = $room['room_quantity'];
+                                                        /* $selected_ITINEARY_ROOM_QTY = $room['room_quantity']; */
 
                                                     $get_night_details=get_ITINERARY_PLAN_DETAILS($selected_ITINEARY_PLAN,'no_of_nights');
 
@@ -18022,9 +16754,10 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
                                                     $selected_ITINEARY_ROOM_PERSON_COUNT = getTRAVELLER_COUNT_DETAILS_IN_EACH_ROOM($selected_ITINEARY_PLAN, $currentSequence, 'total_count');
                                                     
-                                                    #$selected_ITINEARY_ROOM_BREAKFAST_CHARGES = $room['total_hotel_breakfast_cost'];
-                                                    #$selected_ITINEARY_ROOM_LUNCH_CHARGES = $room['total_hotel_lunch_cost'];
-                                                    #$selected_ITINEARY_ROOM_DINNER_CHARGES = $room['total_hotel_dinner_cost'];
+                                                /* $selected_ITINEARY_ROOM_BREAKFAST_CHARGES = $room['total_hotel_breakfast_cost'];
+                                                    $selected_ITINEARY_ROOM_LUNCH_CHARGES = $room['total_hotel_lunch_cost'];
+                                                    $selected_ITINEARY_ROOM_DINNER_CHARGES = $room['total_hotel_dinner_cost'];*/
+
 
                                                     $selected_ITINEARY_ROOM_ROUTE_DATE = $room['itinerary_route_date'];
                                                     $selected_ITINEARY_ROOM_HOTEL_CATEGORY = $room['hotel_category'];
@@ -18190,8 +16923,8 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                     $itinerary_plan_id = $fetch_data['itinerary_plan_id'];
                                     $itinerary_route_id = $fetch_data['itinerary_route_id'];
                                     $itinerary_route_date = $fetch_data['itinerary_route_date'];
-                                    #$gst_type = $fetch_data['gst_type'];
-                                    #$gst_percentage = $fetch_data['gst_percentage'];
+                                    /* $gst_type = $fetch_data['gst_type'];
+                                    $gst_percentage = $fetch_data['gst_percentage']; */
                                     $group_type = $fetch_data['group_type'];
 
                                     // Create a combined key for date and group type
@@ -18374,18 +17107,13 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                     // Assuming all rooms have the same hotel ID, so we just take the first one
                                     $hotel_id = reset($hotel_ids);
 
-                                    $year  = (int)date('Y', strtotime($itinerary_route_date));
-                                    $month = (int)date('F', strtotime($itinerary_route_date)); // FIX: full name of the month eg. January
-                                    $day   = 'day_'.(int)date('j', strtotime($itinerary_route_date));
-
-                                    $hotel_margin       = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 1, $year, $month, $day); // %
-                                    $hotel_margin_gst_type  = (int)  CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 2, $year, $month, $day); // 1=Inclusive, 2=Exclusive
-                                    $hotel_margin_gst_percentage   = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 3, $year, $month, $day); // %
-
                                     // Fetch hotel details
-                                    $selected_hotel_query = sqlQUERY_LABEL("SELECT `hotel_category` FROM `dvi_hotel` WHERE `hotel_id` = '$hotel_id'") or die("#STATELABEL-LABEL: getHOTEL_DETAIL: " . sqlERROR_LABEL());
+                                    $selected_hotel_query = sqlQUERY_LABEL("SELECT `hotel_category`, `hotel_margin`,`hotel_margin_gst_type`, `hotel_margin_gst_percentage` FROM `dvi_hotel` WHERE `hotel_id` = '$hotel_id'") or die("#STATELABEL-LABEL: getHOTEL_DETAIL: " . sqlERROR_LABEL());
                                     $fetch_hotel_data = sqlFETCHARRAY_LABEL($selected_hotel_query);
                                     $hotel_category = $fetch_hotel_data['hotel_category'];
+                                    $hotel_margin = $fetch_hotel_data['hotel_margin'];
+                                    $hotel_margin_gst_type = $fetch_hotel_data['hotel_margin_gst_type'];
+                                    $hotel_margin_gst_percentage = $fetch_hotel_data['hotel_margin_gst_percentage'];
 
                                     $total_new_room_cost = $total_breafast_cost_amount +  $total_lunch_cost_amount + $total_dinner_cost_amount +   $new_room_amount +  $total_extra_bed_cost_amount + $child_with_bed_charges_amount +  $child_without_bed_charges_amount + $TOTAL_AMENITIES_COST;
 
@@ -18436,9 +17164,9 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
                                     $total_hotel_tax_amount = $total_breafast_cost_tax_amt + $total_lunch_cost_tax_amt + $total_dinner_cost_tax_amt + $new_room_tax_amt + $total_extra_bed_cost_tax_amt + $child_without_bed_charges_tax_amt + $child_with_bed_charges_tax_amt + $TOTAL_AMENITIES_GST_COST + $new_margin_tax_amt;
 
-                                    #// Calculate total hotel cost and total hotel tax amount
-                                    #$total_hotel_cost = $new_room_amount + $new_margin_amount;
-                                    #$total_hotel_tax_amount = $new_room_tax_amt + $new_margin_tax_amt;
+                                    /* // Calculate total hotel cost and total hotel tax amount
+                                    $total_hotel_cost = $new_room_amount + $new_margin_amount;
+                                    $total_hotel_tax_amount = $new_room_tax_amt + $new_margin_tax_amt; */
 
                                     if (!in_array($itinerary_route_id, $zero_rate_itinerary_routes)) :
                                         $hotel_required = 1;
@@ -18639,7 +17367,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                             
                                             $itinerary_travel_type_buffer_time = "00:00:00";
 
-                                            #if ($direct_to_next_visiting_place != 1) :
+                                            /* if ($direct_to_next_visiting_place != 1) : */
                                             $ending_location_latitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_lattitude');
                                             $ending_location_longtitude = getSTOREDLOCATIONDETAILS($start_location_id, 'destination_location_longitude');
                                             $ending_location_name = getSTOREDLOCATIONDETAILS($start_location_id, 'DESTINATION_LOCATION');
@@ -18708,7 +17436,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                                 endif;
                                             endif;
                                             $hotspot_start_time = $destination_travel_end_time;
-                                            #endif;
+                                            /* endif; */
 
                                             $select_itineary_hotspot_return_hotel_location_data = sqlQUERY_LABEL("SELECT `route_hotspot_ID` FROM `dvi_itinerary_route_hotspot_details` WHERE `deleted` = '0' and `itinerary_plan_ID` = '$itinerary_plan_id' AND `itinerary_route_ID` = '$itinerary_route_id' AND `item_type` = '6'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
                                             $select_itineary_hotspot_return_hotel_location_count = sqlNUMOFROW_LABEL($select_itineary_hotspot_return_hotel_location_data);
@@ -18742,10 +17470,9 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                         endif;
                                     endif;
                                 endforeach;
-                            endif; */
-
+                            endif;
                         endif;
-                        $inserted_itineries[] = $itinerary_plan_ID;
+                        $inserted_itineries[]=$itinerary_plan_ID;
                     endfor;
 
                     if (is_array($inserted_itineries) && !empty($inserted_itineries)):
@@ -27794,19 +26521,15 @@ if ($total_break_duration > 0) {
         $group_type = $_GET['group_type'];
         $hotel_id = $_GET['hotel_id'];
         $hotel_required = $_GET['hotel_required'];
-        $choosen_room_type = $_GET['choosen_room_type']; 
+        $choosen_room_type = $_GET['choosen_room_type'];
         $all_meal_plan = $_GET['all_meal_plan'];
         $breakfast_meal_plan = $_GET['breakfast_meal_plan'];
         $lunch_meal_plan = $_GET['lunch_meal_plan'];
         $dinner_meal_plan = $_GET['dinner_meal_plan'];
-        $preferred_room_count =$_GET['preferred_room_count'];
 
         $itinerary_route_date = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'itinerary_route_date');
         $itinerary_route_date_formatted = date('F d, Y [l]', strtotime($itinerary_route_date));
         $itinerary_route_date_for_alert = date('l, F d, Y', strtotime($itinerary_route_date));
-        if($choosen_room_type):
-            $room_title = getHOTEL_ROOM_DETAILS($hotel_id, $choosen_room_type, 'room_title') .' * '. $preferred_room_count;
-        endif;
 
         $select_itineary_plan_hotel_data = sqlQUERY_LABEL("SELECT `hotel_id` FROM `dvi_itinerary_plan_hotel_room_details` WHERE `deleted` = '0' and `itinerary_plan_id` = '$itinerary_plan_id' AND `itinerary_route_id` = '$itinerary_route_id' AND `itinerary_route_date` = '$itinerary_route_date' AND `itinerary_plan_hotel_room_details_ID` = '$itinerary_plan_hotel_room_details_ID'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
         $fetch_itineary_plan_hotel_data = sqlFETCHARRAY_LABEL($select_itineary_plan_hotel_data);
@@ -27817,7 +26540,7 @@ if ($total_break_duration > 0) {
         
         if ($hotel_required == 1) :
             $title_message = "Confirm Hotel Modification for $itinerary_route_date_formatted?";
-            $description = "Are you sure you want to modify the <br /> hotel from <b>$previous_hotel_name</b> to <b>$new_hotel_name - $room_title </b> for <br /><b>$itinerary_route_date_formatted</b>";
+            $description = "Are you sure you want to modify the <br /> hotel from <b>$previous_hotel_name</b> to <b>$new_hotel_name</b> for <br /><b>$itinerary_route_date_formatted</b>";
         else :
             $title_message = ""; //Confirm Hotel Modification for $itinerary_route_date_formatted?
             $description = "Are you sure you want to remove the hotel reservation for <b>$itinerary_route_date_formatted at $previous_hotel_name</b>?";
@@ -27960,270 +26683,6 @@ if ($total_break_duration > 0) {
             }
         </script>
     <?php
-    elseif($_GET['type'] == 'show_modify_api_hotel_form'):
-        
-        $errors = [];
-        $response = [];
-
-        $itinerary_plan_hotel_details_ID = $_GET['itinerary_plan_hotel_details_ID'];
-        $itinerary_plan_hotel_room_details_ID = $_GET['itinerary_plan_hotel_room_details_ID'];
-        $itinerary_plan_id = $_GET['itinerary_plan_id'];
-        $itinerary_route_id = $_GET['itinerary_route_id'];
-        $tbo_hotel_code = $_GET['tbo_hotel_code'];
-        $tbo_city_code = $_GET['tbo_city_code'];
-        $hobse_hotel_code = $_GET['hobse_hotel_code'];
-        $group_type = $_GET['group_type'];
-        $hotel_id = $_GET['hotel_id'];
-        $hotel_required = $_GET['hotel_required'];
-        $choosen_room_type = $_GET['choosen_room_type']; 
-        $all_meal_plan = $_GET['all_meal_plan'];
-        $breakfast_meal_plan = $_GET['breakfast_meal_plan'];
-        $lunch_meal_plan = $_GET['lunch_meal_plan'];
-        $dinner_meal_plan = $_GET['dinner_meal_plan'];
-        $preferred_room_count =$_GET['preferred_room_count'];
-        $badges_param = $_GET['badges_param'];
-        $nationality = get_ITINEARY_PLAN_DETAILS($itinerary_plan_id,'nationality');
-        $country_shortname = getCOUNTRYLIST($nationality,'country_shortname');
-        $badges_param_array = explode(",",$badges_param);
-
-        $itinerary_route_date = getITINEARYROUTE_DETAILS($itinerary_plan_id, $itinerary_route_id, 'itinerary_route_date');
-        $itinerary_route_date_formatted = date('F d, Y [l]', strtotime($itinerary_route_date));
-        $itinerary_route_date_for_alert = date('l, F d, Y', strtotime($itinerary_route_date));
-        if($choosen_room_type):
-            $room_title = getHOTEL_ROOM_DETAILS($hotel_id, $choosen_room_type, 'room_title') .' * '. $preferred_room_count;
-        endif;
-
-        $select_itineary_plan_hotel_data = sqlQUERY_LABEL("SELECT `hotel_id` FROM `dvi_itinerary_plan_hotel_room_details` WHERE `deleted` = '0' and `itinerary_plan_id` = '$itinerary_plan_id' AND `itinerary_route_id` = '$itinerary_route_id' AND `itinerary_route_date` = '$itinerary_route_date' AND `itinerary_plan_hotel_room_details_ID` = '$itinerary_plan_hotel_room_details_ID'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
-        $fetch_itineary_plan_hotel_data = sqlFETCHARRAY_LABEL($select_itineary_plan_hotel_data);
-        $previous_hotel_ID = $fetch_itineary_plan_hotel_data['hotel_id'];
-        $previous_hotel_name = getHOTELDETAILS($previous_hotel_ID, 'HOTEL_NAME');
-        $new_hotel_name = getHOTELDETAILS($hotel_id, 'HOTEL_NAME');
-        $hotel_hotspot_status = getHOTELDETAILS($hotel_id, 'hotel_hotspot_status');
-
-        if ($hotel_required == 1) :
-            $title_message = "Confirm Hotel Modification for $itinerary_route_date_formatted?";
-            $description = "Are you sure you want to modify the <br /> hotel from <b>$previous_hotel_name</b> to <b>$new_hotel_name - $room_title </b> for <br /><b>$itinerary_route_date_formatted</b>";
-        else :
-            $title_message = ""; //Confirm Hotel Modification for $itinerary_route_date_formatted?
-            $description = "Are you sure you want to remove the hotel reservation for <b>$itinerary_route_date_formatted at $previous_hotel_name</b>?";
-        endif;
-
-        if($hotel_hotspot_status == 0):
-            $hotel_hotspot_restriction_alert = "<div class='alert alert-danger d-flex mt-3' role='alert'>
-            <div><i class='ti ti-alert-triangle text-danger me-3'></i></div>
-            <span>Before proceeding with changes to this hotel, please ensure all hotspots are cleared for <b>$itinerary_route_date_for_alert</b>. Once the change is made, all existing hotspots will be permanently deleted. Please review carefully before confirming.</span>
-            </div>
-            <h6 class='mb-2 text-center'>".$title_message."</h6>";
-        else:
-            $hotel_hotspot_restriction_alert = "<div class='text-center'><span class='alert-icon rounded me-3'>
-                <i class='ti ti-alert-triangle fs-1 text-warning'></i>
-            </span></div><h6 class='mt-3 mb-2 text-center'>".$title_message."</h6>";
-        endif;
-    ?>
-        <div class="row">
-            <div class="nav-align-top">
-                <ul class="nav nav-tabs" role="tablist">
-                    <?php for($i=0; $i < count($badges_param_array); $i++): 
-                        $active_class = ($i==0)?'active':'';
-                        $aria_selected = ($i==0)?'true':'false';
-                        $tab_index = ($i==0)?'0':'-1';
-                        $badge = $badges_param_array[$i];
-                        $badge_upper = strtoupper($badge);
-                        ?>
-                    <li class="nav-item" role="presentation">
-                        <button type="button" class="nav-link waves-effect <?= $active_class; ?>" role="tab" data-bs-toggle="tab" data-bs-target="#navs-top-<?= strtolower($badge);?>" aria-controls="navs-top-<?= strtolower($badge);?>" aria-selected="<?= $aria_selected; ?>" tabindex="<?= $tab_index; ?>"><?= $badge_upper;?></button>
-                    </li>
-                    <?php endfor; ?>
-                </ul>
-                <div class="tab-content">
-                    <?php for($i = 0; $i < count($badges_param_array); $i++):
-                        $active_class = ($i==0)?'show active':'';
-                        $badge = $badges_param_array[$i];
-                    ?>
-                    <div class="tab-pane fade <?= $active_class; ?>" id="navs-top-<?= strtolower($badge);?>" role="tabpanel">
-                    <?php
-                    // Common: dates + plan + rooms once per tab
-                    $checkIn  = date('Y-m-d', strtotime($itinerary_route_date));
-                    $checkOut = date('Y-m-d', strtotime($itinerary_route_date.' +1 day'));
-
-                    // Load plan + nation (needed for vendor helpers)
-                    [$plan/*, $dates, $checkout, $nation*/] = load_plan_and_dates((int)$itinerary_plan_id);
-
-                    // Build vendor room payloads ONCE
-                    $roomsBuilt = buildRoomsForVendors($itinerary_plan_id, [
-                        'tbo_default_child_age' => 7,
-                        'tbo_count_infants_as_children' => true
-                    ]);
-                    $paxRooms   = $roomsBuilt['tbo']   ?? [];
-                    $hobseRooms = $roomsBuilt['hobse'] ?? [];
-
-                    // Helper: safe echo
-                    $e = fn($x) => htmlspecialchars((string)$x, ENT_QUOTES, 'UTF-8');
-
-                    // Render a small table header
-                    $renderHeader = function() {
-                        echo '<div class="table-responsive mt-2"><table class="table table-sm align-middle mb-0">';
-                        echo '<thead class="table-light"><tr>';
-                        echo '<th>Room / Plan</th><th>Booking Code</th><th>Meal</th><th>Refundable</th>';
-                        echo '<th class="text-end">Price</th><th>Currency</th>';
-                        echo '</tr></thead><tbody>';
-                    };
-                    $renderFooter = function() {
-                        echo '</tbody></table></div>';
-                    };
-
-                    // Which vendor tab?
-                    $vendorKey = strtolower($badge);
-
-                    if ($vendorKey === 'tbo') {
-                        if (!empty($tbo_hotel_code) && !empty($itinerary_route_date)) {
-                        // Build & call
-                        $payload = tbo_build_search_payload(
-                            $checkIn,
-                            $checkOut,
-                            [$tbo_hotel_code],
-                            $paxRooms,
-                            $country_shortname ?: 'IN',
-                            [],        // Filters (array)
-                            23.0,
-                            true
-                        );
-                        $resp = tbo_call_search($payload);
-
-                        // Normalize (based on your earlier tbo_pick/normalize)
-                        $rows = [];
-                        $root = $resp['data'] ?? $resp;
-                        if (!empty($root['HotelResult']) && is_array($root['HotelResult'])) {
-                            foreach ($root['HotelResult'] as $h) {
-                            $ccy = (string)($h['Currency'] ?? 'INR');
-                            if (empty($h['Rooms']) || !is_array($h['Rooms'])) continue;
-
-                            foreach ($h['Rooms'] as $room) {
-                                // derive price
-                                $price = $room['TotalFare'] ?? null;
-                                if ($price === null && !empty($room['DayRates'])) {
-                                $sum = 0.0;
-                                foreach ($room['DayRates'] as $drs) {
-                                    if (is_array($drs)) {
-                                    foreach ($drs as $dr) if (isset($dr['BasePrice'])) $sum += (float)$dr['BasePrice'];
-                                    }
-                                }
-                                if ($sum > 0) $price = $sum;
-                                }
-                                if ($price === null) continue;
-
-                                $rows[] = [
-                                'room_name'   => (string)($room['Name'][0] ?? ''),
-                                'booking'     => (string)($room['BookingCode'] ?? ''),
-                                'meal'        => $room['MealType'] ?? null,
-                                'refundable'  => $room['IsRefundable'] ?? null,
-                                'price'       => (float)$price,
-                                'currency'    => $ccy,
-                                ];
-                            }
-                            }
-                        }
-
-                        if (!$rows) {
-                            echo "<div class='text-warning'>No TBO rooms returned for {$e($tbo_hotel_code)} on {$e($checkIn)}.</div>";
-                        } else {
-                            $renderHeader();
-                            foreach ($rows as $r) {
-                            echo '<tr>';
-                            echo '<td>'.$e($r['room_name']).'</td>';
-                            echo '<td>'.$e($r['booking']).'</td>';
-                            echo '<td>'.$e($r['meal'] ?? '—').'</td>';
-                            echo '<td>'.($r['refundable']===true?'Yes':($r['refundable']===false?'No':'—')).'</td>';
-                            echo '<td class="text-end">'.number_format((float)$r['price'],2).'</td>';
-                            echo '<td>'.$e($r['currency']).'</td>';
-                            echo '</tr>';
-                            }
-                            $renderFooter();
-                        }
-                        } else {
-                        echo '<div class="text-danger">TBO search skipped — missing hotel code or date.</div>';
-                        }
-                    }
-
-                    elseif ($vendorKey === 'hobse') {
-                        if (!empty($hobse_hotel_code) && !empty($hotel_id) && !empty($itinerary_route_date)) {
-                        // Rate plan code derived from meal flags in plan
-                        $rpc = hobse_get_meal_rate_plan_code_from_plan((int)$hotel_id, (string)$hobse_hotel_code, $plan);
-
-                        // cached wrapper (from your code)
-                        $att = hobse_try_cached(
-                            ['hobse_hotel_code' => $hobse_hotel_code, 'hotel_id' => (int)$hotel_id],
-                            $checkIn,
-                            $checkOut,
-                            $hobseRooms,
-                            $rpc,
-                            true
-                        );
-
-                        if (empty($att['ok'])) {
-                            echo "<div class='text-warning'>No HOBSE availability for {$e($hobse_hotel_code)} on {$e($checkIn)}.</div>";
-                        } else {
-                            $meta      = $att['meta'] ?? [];
-                            $roomName  = $meta['rate_plan_code'] ?? '';
-                            $refundable= null; // HOBSE attempt wrapper doesn’t expose; add if you have it
-                            $price     = (float)($att['price'] ?? 0.0);
-                            $currency  = (string)($att['currency'] ?? 'INR');
-
-                            $renderHeader();
-                            echo '<tr>';
-                            echo '<td>'.$e($roomName).'</td>';
-                            echo '<td>—</td>';
-                            echo '<td>—</td>';
-                            echo '<td>—</td>';
-                            echo '<td class="text-end">'.number_format($price,2).'</td>';
-                            echo '<td>'.$e($currency).'</td>';
-                            echo '</tr>';
-                            $renderFooter();
-                        }
-                        } else {
-                        echo '<div class="text-danger">HOBSE search skipped — missing hobse_hotel_code or hotel_id.</div>';
-                        }
-                    }
-
-                    elseif ($vendorKey === 'dvi') {
-                        if (!empty($hotel_id) && !empty($itinerary_route_date)) {
-                        // Use TBO-style paxRooms for DVI compute (as in your engine)
-                        $dvi = dvi_compute_one_night_total((int)$hotel_id, $checkIn, $checkOut, $paxRooms, $plan, true);
-
-                        if (empty($dvi['ok'])) {
-                            echo "<div class='text-warning'>No DVI pricebook rate for hotel #{$e($hotel_id)} on {$e($checkIn)}.</div>";
-                        } else {
-                            $rate      = $dvi['rate'] ?? [];
-                            $roomName  = (string)($rate['room_name'] ?? '');
-                            $price     = (float)($dvi['price'] ?? 0.0);
-                            $currency  = (string)($dvi['currency'] ?? 'INR');
-
-                            $renderHeader();
-                            echo '<tr>';
-                            echo '<td>'.$e($roomName).'</td>';
-                            echo '<td>—</td>';
-                            echo '<td>'.($plan ? $e(meal_shortcode_from_plan($plan) ?? '—') : '—').'</td>';
-                            echo '<td>—</td>';
-                            echo '<td class="text-end">'.number_format($price,2).'</td>';
-                            echo '<td>'.$e($currency).'</td>';
-                            echo '</tr>';
-                            $renderFooter();
-                        }
-                        } else {
-                        echo '<div class="text-danger">DVI search skipped — missing hotel_id or date.</div>';
-                        }
-                    }
-
-                    else {
-                        echo '<div class="text-muted">Unknown source tab.</div>';
-                    }
-                    ?>
-                    </div>
-                    <?php endfor; ?>
-                </div>
-            </div>
-        </div>
-    <?php
     elseif ($_GET['type'] == 'confirm_modify_itineary_plan_hotel_room') :
 
         $errors = [];
@@ -28264,16 +26723,8 @@ if ($total_break_duration > 0) {
                 //MORE THAN ONE ROOM PER DAY
                 if ($hotel_required == 1) :
 
-                    $year  = (int)date('Y', strtotime($itinerary_route_date));
-                    $month = (int)date('F', strtotime($itinerary_route_date)); // FIX: full name of the month eg. January
-                    $day   = 'day_'.(int)date('j', strtotime($itinerary_route_date));
-
-                    $hotel_margin       = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 1, $year, $month, $day); // %
-                    $hotel_margin_gst_type  = (int)  CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 2, $year, $month, $day); // 1=Inclusive, 2=Exclusive
-                    $hotel_margin_gst_percentage   = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 3, $year, $month, $day); // %
-
                     // Step 1: Fetch hotel room data and store in an array
-                    $select_hotel_room_data = sqlQUERY_LABEL("SELECT HOTEL.`hotel_category`, HOTEL_ROOM.`room_ID`, HOTEL_ROOM.`room_type_id`, HOTEL_ROOM.`gst_type`, HOTEL_ROOM.`gst_percentage` FROM `dvi_hotel_rooms` HOTEL_ROOM LEFT JOIN `dvi_hotel` HOTEL ON HOTEL.`hotel_id` = HOTEL_ROOM.`hotel_id` WHERE HOTEL_ROOM.`deleted` = '0' AND HOTEL_ROOM.`hotel_id` = '$hotel_id'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
+                    $select_hotel_room_data = sqlQUERY_LABEL("SELECT HOTEL.`hotel_category`, HOTEL.`hotel_margin`, HOTEL.`hotel_margin_gst_type`, HOTEL.`hotel_margin_gst_percentage`, HOTEL_ROOM.`room_ID`, HOTEL_ROOM.`room_type_id`, HOTEL_ROOM.`gst_type`, HOTEL_ROOM.`gst_percentage` FROM `dvi_hotel_rooms` HOTEL_ROOM LEFT JOIN `dvi_hotel` HOTEL ON HOTEL.`hotel_id` = HOTEL_ROOM.`hotel_id` WHERE HOTEL_ROOM.`deleted` = '0' AND HOTEL_ROOM.`hotel_id` = '$hotel_id'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
 
                     $rooms = [];
 
@@ -28665,18 +27116,13 @@ if ($total_break_duration > 0) {
                             // Assuming all rooms have the same hotel ID, so we just take the first one
                             $hotel_id = reset($hotel_ids);
 
-                            $year  = (int)date('Y', strtotime($itinerary_route_date));
-                            $month = (int)date('F', strtotime($itinerary_route_date)); // FIX: full name of the month eg. January
-                            $day   = 'day_'.(int)date('j', strtotime($itinerary_route_date));
-
-                            $hotel_margin       = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 1, $year, $month, $day); // %
-                            $hotel_margin_gst_type  = (int)  CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 2, $year, $month, $day); // 1=Inclusive, 2=Exclusive
-                            $hotel_margin_gst_percentage   = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 3, $year, $month, $day); // %
-
                             // Fetch hotel details
-                            $selected_hotel_query = sqlQUERY_LABEL("SELECT `hotel_category` FROM `dvi_hotel` WHERE `hotel_id` = '$hotel_id'") or die("#STATELABEL-LABEL: getHOTEL_DETAIL: " . sqlERROR_LABEL());
+                            $selected_hotel_query = sqlQUERY_LABEL("SELECT `hotel_category`, `hotel_margin`,`hotel_margin_gst_type`, `hotel_margin_gst_percentage` FROM `dvi_hotel` WHERE `hotel_id` = '$hotel_id'") or die("#STATELABEL-LABEL: getHOTEL_DETAIL: " . sqlERROR_LABEL());
                             $fetch_hotel_data = sqlFETCHARRAY_LABEL($selected_hotel_query);
                             $hotel_category = $fetch_hotel_data['hotel_category'];
+                            $hotel_margin = $fetch_hotel_data['hotel_margin'];
+                            $hotel_margin_gst_type = $fetch_hotel_data['hotel_margin_gst_type'];
+                            $hotel_margin_gst_percentage = $fetch_hotel_data['hotel_margin_gst_percentage'];
 
                             $total_new_room_cost = $total_breafast_cost_amount +  $total_lunch_cost_amount + $total_dinner_cost_amount + $total_room_cost +  $total_extra_bed_cost_amount + $child_with_bed_charges_amount +  $child_without_bed_charges_amount;
 
@@ -28799,18 +27245,13 @@ if ($total_break_duration > 0) {
                         $dinner_required = $fetch_itineary_plan_hotel_room_data['dinner_required'];
                         $room_qty = $fetch_itineary_plan_hotel_room_data['room_qty'];
                     endwhile;
-            
-                    $year  = (int)date('Y', strtotime($itinerary_route_date));
-                    $month = (int)date('F', strtotime($itinerary_route_date)); // FIX: full name of the month eg. January
-                    $day   = 'day_'.(int)date('j', strtotime($itinerary_route_date));
-
-                    $hotel_margin       = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 1, $year, $month, $day); // %
-                    $hotel_margin_gst_type  = (int)  CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 2, $year, $month, $day); // 1=Inclusive, 2=Exclusive
-                    $hotel_margin_gst_percentage   = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 3, $year, $month, $day); // %
-
-                    $select_hotel_room_data = sqlQUERY_LABEL("SELECT HOTEL.`hotel_category`, HOTEL_ROOM.`room_ID`, HOTEL_ROOM.`gst_type`, HOTEL_ROOM.`gst_percentage` FROM `dvi_hotel_rooms` HOTEL_ROOM LEFT JOIN `dvi_hotel` HOTEL ON HOTEL.`hotel_id` = HOTEL_ROOM.`hotel_id` LEFT JOIN `dvi_itinerary_plan_hotel_room_details` ITINEARY_PLAN_HOTEL_ROOM_DETAILS ON HOTEL.hotel_id = ITINEARY_PLAN_HOTEL_ROOM_DETAILS.`hotel_id` AND HOTEL_ROOM.`room_ID` = ITINEARY_PLAN_HOTEL_ROOM_DETAILS.`room_id` AND ITINEARY_PLAN_HOTEL_ROOM_DETAILS.`group_type` = '$group_type' AND ITINEARY_PLAN_HOTEL_ROOM_DETAILS.room_id IS NULL WHERE HOTEL_ROOM.`deleted` = '0' AND HOTEL_ROOM.`room_type_id` = '$choosen_room_type' AND HOTEL_ROOM.`hotel_id` = '$hotel_id'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
+                    
+                    $select_hotel_room_data = sqlQUERY_LABEL("SELECT HOTEL.`hotel_category`, HOTEL.`hotel_margin`, HOTEL.`hotel_margin_gst_type`, HOTEL.`hotel_margin_gst_percentage`, HOTEL_ROOM.`room_ID`, HOTEL_ROOM.`gst_type`, HOTEL_ROOM.`gst_percentage` FROM `dvi_hotel_rooms` HOTEL_ROOM LEFT JOIN `dvi_hotel` HOTEL ON HOTEL.`hotel_id` = HOTEL_ROOM.`hotel_id` LEFT JOIN `dvi_itinerary_plan_hotel_room_details` ITINEARY_PLAN_HOTEL_ROOM_DETAILS ON HOTEL.hotel_id = ITINEARY_PLAN_HOTEL_ROOM_DETAILS.`hotel_id` AND HOTEL_ROOM.`room_ID` = ITINEARY_PLAN_HOTEL_ROOM_DETAILS.`room_id` AND ITINEARY_PLAN_HOTEL_ROOM_DETAILS.`group_type` = '$group_type' AND ITINEARY_PLAN_HOTEL_ROOM_DETAILS.room_id IS NULL WHERE HOTEL_ROOM.`deleted` = '0' AND HOTEL_ROOM.`room_type_id` = '$choosen_room_type' AND HOTEL_ROOM.`hotel_id` = '$hotel_id'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
                     while ($fetch_hotel_room_data = sqlFETCHARRAY_LABEL($select_hotel_room_data)) :
                         $hotel_category = $fetch_hotel_room_data['hotel_category'];
+                        $hotel_margin = $fetch_hotel_room_data['hotel_margin'];
+                        $hotel_margin_gst_type = $fetch_hotel_room_data['hotel_margin_gst_type'];
+                        $hotel_margin_gst_percentage = $fetch_hotel_room_data['hotel_margin_gst_percentage'];
                         $room_ID = $fetch_hotel_room_data['room_ID'];
                         $gst_type = $fetch_hotel_room_data['gst_type'];
                         $gst_percentage = $fetch_hotel_room_data['gst_percentage'];
@@ -29108,18 +27549,13 @@ if ($total_break_duration > 0) {
                             // Assuming all rooms have the same hotel ID, so we just take the first one
                             $hotel_id = reset($hotel_ids);
 
-                            $year  = (int)date('Y', strtotime($itinerary_route_date));
-                            $month = (int)date('F', strtotime($itinerary_route_date)); // FIX: full name of the month eg. January
-                            $day   = 'day_'.(int)date('j', strtotime($itinerary_route_date));
-
-                            $hotel_margin       = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 1, $year, $month, $day); // %
-                            $hotel_margin_gst_type  = (int)  CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 2, $year, $month, $day); // 1=Inclusive, 2=Exclusive
-                            $hotel_margin_gst_percentage   = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 3, $year, $month, $day); // %
-
                             // Fetch hotel details
-                            $selected_hotel_query = sqlQUERY_LABEL("SELECT `hotel_category` FROM `dvi_hotel` WHERE `hotel_id` = '$hotel_id'") or die("#STATELABEL-LABEL: getHOTEL_DETAIL: " . sqlERROR_LABEL());
+                            $selected_hotel_query = sqlQUERY_LABEL("SELECT `hotel_category`, `hotel_margin`,`hotel_margin_gst_type`, `hotel_margin_gst_percentage` FROM `dvi_hotel` WHERE `hotel_id` = '$hotel_id'") or die("#STATELABEL-LABEL: getHOTEL_DETAIL: " . sqlERROR_LABEL());
                             $fetch_hotel_data = sqlFETCHARRAY_LABEL($selected_hotel_query);
                             $hotel_category = $fetch_hotel_data['hotel_category'];
+                            $hotel_margin = $fetch_hotel_data['hotel_margin'];
+                            $hotel_margin_gst_type = $fetch_hotel_data['hotel_margin_gst_type'];
+                            $hotel_margin_gst_percentage = $fetch_hotel_data['hotel_margin_gst_percentage'];
 
                             $total_new_room_cost = $total_breafast_cost_amount +  $total_lunch_cost_amount + $total_dinner_cost_amount +  $total_room_cost +  $total_extra_bed_cost_amount + $child_with_bed_charges_amount +  $child_without_bed_charges_amount;
 
@@ -30388,18 +28824,13 @@ if ($total_break_duration > 0) {
                 $room_qty = $fetch_itineary_plan_hotel_room_data['room_qty'];
             endwhile;
 
-            $year  = (int)date('Y', strtotime($itinerary_route_date));
-            $month = (int)date('F', strtotime($itinerary_route_date)); // FIX: full name of the month eg. January
-            $day   = 'day_'.(int)date('j', strtotime($itinerary_route_date));
-
-            $hotel_margin       = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 1, $year, $month, $day); // %
-            $hotel_margin_gst_type  = (int)  CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 2, $year, $month, $day); // 1=Inclusive, 2=Exclusive
-            $hotel_margin_gst_percentage   = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 3, $year, $month, $day); // %
-
-            $select_hotel_room_data = sqlQUERY_LABEL("SELECT HOTEL.`hotel_category`, HOTEL_ROOM.`room_ID`, HOTEL_ROOM.`gst_type`, HOTEL_ROOM.`gst_percentage` FROM `dvi_hotel_rooms` HOTEL_ROOM LEFT JOIN `dvi_hotel` HOTEL ON HOTEL.`hotel_id` = HOTEL_ROOM.`hotel_id` LEFT JOIN `dvi_itinerary_plan_hotel_room_details` ITINEARY_PLAN_HOTEL_ROOM_DETAILS ON HOTEL.hotel_id = ITINEARY_PLAN_HOTEL_ROOM_DETAILS.`hotel_id` AND HOTEL_ROOM.`room_ID` = ITINEARY_PLAN_HOTEL_ROOM_DETAILS.`room_id` AND HOTEL_ROOM.`no_of_rooms_available` = ITINEARY_PLAN_HOTEL_ROOM_DETAILS.`room_qty` AND ITINEARY_PLAN_HOTEL_ROOM_DETAILS.`group_type` = '$group_type' AND ITINEARY_PLAN_HOTEL_ROOM_DETAILS.room_id IS NULL WHERE HOTEL_ROOM.`deleted` = '0' AND HOTEL_ROOM.`room_type_id` = '$choosen_room_type' AND HOTEL_ROOM.`hotel_id` = '$hotel_id'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
+            $select_hotel_room_data = sqlQUERY_LABEL("SELECT HOTEL.`hotel_category`, HOTEL.`hotel_margin`, HOTEL.`hotel_margin_gst_type`, HOTEL.`hotel_margin_gst_percentage`, HOTEL_ROOM.`room_ID`, HOTEL_ROOM.`gst_type`, HOTEL_ROOM.`gst_percentage` FROM `dvi_hotel_rooms` HOTEL_ROOM LEFT JOIN `dvi_hotel` HOTEL ON HOTEL.`hotel_id` = HOTEL_ROOM.`hotel_id` LEFT JOIN `dvi_itinerary_plan_hotel_room_details` ITINEARY_PLAN_HOTEL_ROOM_DETAILS ON HOTEL.hotel_id = ITINEARY_PLAN_HOTEL_ROOM_DETAILS.`hotel_id` AND HOTEL_ROOM.`room_ID` = ITINEARY_PLAN_HOTEL_ROOM_DETAILS.`room_id` AND HOTEL_ROOM.`no_of_rooms_available` = ITINEARY_PLAN_HOTEL_ROOM_DETAILS.`room_qty` AND ITINEARY_PLAN_HOTEL_ROOM_DETAILS.`group_type` = '$group_type' AND ITINEARY_PLAN_HOTEL_ROOM_DETAILS.room_id IS NULL WHERE HOTEL_ROOM.`deleted` = '0' AND HOTEL_ROOM.`room_type_id` = '$choosen_room_type' AND HOTEL_ROOM.`hotel_id` = '$hotel_id'") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
             $get_total_room_count_availability = sqlNUMOFROW_LABEL($select_hotel_room_data);
             while ($fetch_hotel_room_data = sqlFETCHARRAY_LABEL($select_hotel_room_data)) :
                 $hotel_category = $fetch_hotel_room_data['hotel_category'];
+                $hotel_margin = $fetch_hotel_room_data['hotel_margin'];
+                $hotel_margin_gst_type = $fetch_hotel_room_data['hotel_margin_gst_type'];
+                $hotel_margin_gst_percentage = $fetch_hotel_room_data['hotel_margin_gst_percentage'];
                 $room_ID = $fetch_hotel_room_data['room_ID'];
                 $gst_type = $fetch_hotel_room_data['gst_type'];
                 $gst_percentage = $fetch_hotel_room_data['gst_percentage'];
@@ -30686,18 +29117,13 @@ if ($total_break_duration > 0) {
                         $child_without_bed_charges_tax_amt = 0;
                     endif;
 
-                    $year  = (int)date('Y', strtotime($itinerary_route_date));
-                    $month = (int)date('F', strtotime($itinerary_route_date)); // FIX: full name of the month eg. January
-                    $day   = 'day_'.(int)date('j', strtotime($itinerary_route_date));
-
-                    $hotel_margin       = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 1, $year, $month, $day); // %
-                    $hotel_margin_gst_type  = (int)  CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 2, $year, $month, $day); // 1=Inclusive, 2=Exclusive
-                    $hotel_margin_gst_percentage   = (float)CHECK_DYNAMIC_HOTEL_MARGIN_PRICEBOOK($hotel_id, 3, $year, $month, $day); // %
-
                     // Fetch hotel details
-                    $selected_hotel_query = sqlQUERY_LABEL("SELECT `hotel_category` FROM `dvi_hotel` WHERE `hotel_id` = '$hotel_id'") or die("#STATELABEL-LABEL: getHOTEL_DETAIL: " . sqlERROR_LABEL());
+                    $selected_hotel_query = sqlQUERY_LABEL("SELECT `hotel_category`, `hotel_margin`,`hotel_margin_gst_type`, `hotel_margin_gst_percentage` FROM `dvi_hotel` WHERE `hotel_id` = '$hotel_id'") or die("#STATELABEL-LABEL: getHOTEL_DETAIL: " . sqlERROR_LABEL());
                     $fetch_hotel_data = sqlFETCHARRAY_LABEL($selected_hotel_query);
                     $hotel_category = $fetch_hotel_data['hotel_category'];
+                    $hotel_margin = $fetch_hotel_data['hotel_margin'];
+                    $hotel_margin_gst_type = $fetch_hotel_data['hotel_margin_gst_type'];
+                    $hotel_margin_gst_percentage = $fetch_hotel_data['hotel_margin_gst_percentage'];
 
                     $total_new_room_cost = $total_breafast_cost_amount +  $total_lunch_cost_amount + $total_dinner_cost_amount +   $total_room_cost +  $total_extra_bed_cost_amount + $child_with_bed_charges_amount +  $child_without_bed_charges_amount +  $new_amenities_amount;
 
@@ -32708,7 +31134,7 @@ if ($total_break_duration > 0) {
                             $itinerary_route_ID = $fetch_guide_data['itinerary_route_ID'];
                             $itinerary_plan_ID = $fetch_guide_data['itinerary_plan_ID'];
                             
-			                $_SESSION['global_g_agent_ID'] = $agent_ID;
+			    $_SESSION['global_g_agent_ID'] = $agent_ID;
                             $_SESSION['global_g_guide_ID'] = $guide_ID;
                             $_SESSION['global_g_guide_type'] = $guide_type;
                             $_SESSION['global_g_itinerary_route_ID'] = $itinerary_route_ID;
@@ -33846,7 +32272,7 @@ if ($total_break_duration > 0) {
 
         echo json_encode($response);
 
-    elseif ($_GET['type'] == 'agent_margin_update') :
+        elseif ($_GET['type'] == 'agent_margin_update') :
 
         $errors = [];
         $response = [];
@@ -33866,6 +32292,7 @@ if ($total_break_duration > 0) {
             
             $updated_agent_margin_value = $total_agent_amount + $agent_margin;
             $updated_agent_margin_value = number_format(round($updated_agent_margin_value), 2);
+
             
             if ($update_agent_margin) :
                 //success call		

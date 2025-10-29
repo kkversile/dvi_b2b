@@ -10,7 +10,11 @@
 */
 include_once('../../jackus.php');
 
-if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH'] == 'XMLHttpRequest')) :
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+// if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH'] == 'XMLHttpRequest')) :
 
     header('Content-Type: application/json; charset=utf-8');
 
@@ -67,6 +71,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
     echo json_encode(['data' => $rows], JSON_UNESCAPED_UNICODE);
 
-else :
+/* else :
     echo 'Request Ignored !!!';
-endif;
+endif; */

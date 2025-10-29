@@ -44,63 +44,57 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                         <div class="card-body p-3">
                             <h5 class="card-title text-uppercase">Filter</h5>
                             <div class="row align-items-end">
-                                <div class="col-md-3">
-                                    <label class="form-label" for="hotel_country">Country <span class="text-danger">*</span></label>
-                                    <select class="form-select" name="hotel_country" id="hotel_country" data-parsley-trigger="keyup" data-parsley-errors-container="#hotel_country_error_container">
-                                        <?= getCOUNTRYLIST(101, 'select_hotel_eligible_country'); ?>
-                                    </select>
-                                    <div id="hotel_country_error_container"></div>
-                                </div>
-                                <div class="col-md-3">
+                                <div class="col-md-4">
                                     <label class="form-label" for="hotel_state">State <span class="text-danger">*</span></label>
                                     <select class="form-select" name="hotel_state" id="hotel_state" data-parsley-trigger="keyup" data-parsley-errors-container="#hotel_state_error_container">
-                                        <option value="">Please Choosen State</option>
+                                        <?php
+                                        $selected_query = sqlQUERY_LABEL("SELECT STATES.`id`,STATES.`name`, STATES.`country_id` FROM `dvi_hotel` HOTEL LEFT JOIN `dvi_states` STATES ON HOTEL.hotel_state=STATES.id GROUP BY STATES.`id` ORDER BY STATES.`name` ASC") or die("#PARENT-LABEL: SELECT_STATE_LIST: " . sqlERROR_LABEL());
+                                        ?>
+                                        <option value="">Choose State</option>
+                                        <?php
+                                        while ($fetch_data = sqlFETCHARRAY_LABEL($selected_query)) :
+                                            $state_id = $fetch_data['id'];
+                                            $state_name = $fetch_data['name'];
+                                        ?>
+                                            <option value="<?php echo $state_id; ?>" <?php if ($selected_state_id == $state_name) : echo "selected";
+                                                                                        endif; ?>>
+                                                <?php echo $state_name; ?>
+                                            </option>
+                                        <?php endwhile; ?>
                                     </select>
                                     <div id="hotel_state_error_container"></div>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-4">
                                     <label class="form-label" for="hotel_city">City <span class="text-danger">*</span></label>
                                     <select class="form-select" name="hotel_city" id="hotel_city" data-parsley-trigger="keyup" data-parsley-errors-container="#hotel_city_error_container">
                                         <option value="">Please Choosen City</option>
                                     </select>
                                     <div id="hotel_city_error_container"></div>
                                 </div>
-                                <div class="col-md-3">
-                                    <label class="form-label" for="hotel_category">Star Category <span class="text-danger">*</span></label>
-                                    <select class="form-select" name="hotel_category" id="hotel_category" data-parsley-trigger="keyup" data-parsley-errors-container="#hotel_category_error_container">
-                                        <?= getHOTEL_CATEGORY_DETAILS('', 'select'); ?>
-                                    </select>
-                                    <div id="hotel_category_error_container"></div>
-                                </div>
-                                <div class="col-md-3 mt-3">
-                                    <label class="form-label" for="hotel_status">Status <span class="text-danger">*</span></label>
-                                    <select class="form-select" name="hotel_status" id="hotel_status" data-parsley-trigger="keyup" data-parsley-errors-container="#hotel_status_error_container">
-                                        <?= getSTATUS('', 'select_filter'); ?>
-                                    </select>
-                                    <div id="hotel_status_error_container"></div>
-                                </div>
-                                <div class="col-md-2 mt-3">
+                                <div class="col-md-4">
                                     <a href="javascript:void(0)" id="filter_clear" class="btn btn-secondary">Clear </a>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="card-body dataTable_select text-nowrap">
-                        <div class="text-nowrap table-bordered">
+                        <div class="text-nowrap overflow-hidden table-bordered">
                             <table id="hotel_LIST" class="table table-hover table-responsive">
                                 <thead>
                                     <tr>
                                         <th>S.No</th>
                                         <th>Action</th>
-                                        <th>Hotel Source</th>
                                         <th>Hotel Name</th>
-                                        <th>Hotel Name</th>
+                                        <th>Hotel Code</th>
                                         <th>Hotel State</th>
                                         <th>Hotel City</th>
                                         <th>Hotel Mobile</th>
                                         <th>Hotel Mobile</th>
                                         <th>Hotel Status</th>
                                         <th>Hotel Status</th>
+                                        <th>Hotel Margin</th>
+                                        <th>Hotel Margin GST Type</th>
+                                        <th>Hotel Margin GST %</th>
                                         <th>Hotspot Status</th>
                                     </tr>
                                 </thead>
@@ -111,19 +105,9 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
             </div>
         </div>
 
-        <link rel="stylesheet" href="assets/vendor/libs/toastr/toastr.css" />
-        <script src="assets/vendor/libs/toastr/toastr.js"></script>
-
         <script>
             $(document).ready(function() {
                 $(".form-select").selectize();
-
-                $('body').tooltip({
-                    selector: '[data-toggle="tooltip"]'
-                });
-                $(function() {
-                    $('[data-toggle="tooltip"]').tooltip()
-                })
 
                 $("#filterButton").click(function() {
                     $("#filterDiv").toggleClass("d-none");
@@ -132,35 +116,25 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 var dataTable = $('#hotel_LIST').DataTable({
                     dom: 'Blfrtip',
                     "bFilter": true,
-                    processing: true,
                     buttons: [{
                             extend: 'copy',
                             text: window.copyButtonTrans,
                             exportOptions: {
-                                columns: [0, 2, 3, 4, 5, 7, 9, 10, 11], // Only name, email and role
-                                modifier: {
-                                    page: 'all'
-                                }
+                                columns: [0, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13], // Only name, email and role
                             }
                         },
                         {
                             extend: 'excel',
                             text: window.excelButtonTrans,
                             exportOptions: {
-                                columns: [0, 2, 3, 4, 5, 7, 9, 10, 11], // Only name, email and role
-                                modifier: {
-                                    page: 'all'
-                                }
+                                columns: [0, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13], // Only name, email and role
                             }
                         },
                         {
                             extend: 'csv',
                             text: window.csvButtonTrans,
                             exportOptions: {
-                                columns: [0, 2, 3, 4, 5, 7, 9, 10, 11], // Only name, email and role
-                                modifier: {
-                                    page: 'all'
-                                }
+                                columns: [0, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13], // Only name, email and role
                             }
                         }
                     ],
@@ -185,52 +159,33 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                     },
                     columns: [{
                             data: "count"
-                        }, //0 
+                        }, //0
                         {
-                            data: "hotel_id"
+                            data: "modify"
                         }, //1
                         {
-                            data: "hotel_source",
-                            render: function(data, type, row, meta) {
-                                return row.hotel_source;
-                            },
+                            data: "hotel_name"
                         }, //2
                         {
-                            data: "hotel_name",
-                            render: function(data, type, row) {
-                                var maxLen = 20; // Change this as you need (e.g. 20 characters)
-                                if (data && data.length > maxLen) {
-                                    // Use HTML <span title="full text">
-                                    return '<span data-toggle="tooltip" class="cursor-pointer" placement="top" data-bs-original-title="' + data.replace(/"/g, '&quot;') + '">' +
-                                        data.substr(0, maxLen) + '...' +
-                                        '</span>';
-                                }
-                                // No trimming needed
-                                return data;
-                            }
+                            data: "hotel_code"
                         }, //3
                         {
-                            data: "hotel_name",
-                            "visible": false,
-                            "searchable": false
+                            data: "hotel_state"
                         }, //4
                         {
-                            data: "hotel_state_name"
+                            data: "hotel_city"
                         }, //5
                         {
-                            data: "hotel_city_name"
-                        }, //6
-                        {
                             data: "hotel_mobile"
-                        }, //7
+                        }, //6
                         {
                             data: "hotel_mobile_formatted",
                             "visible": false,
                             "searchable": false
-                        }, //8
+                        }, //7
                         {
                             data: "hotel_status"
-                        }, //9
+                        }, //8
                         {
                             "data": "hotel_status",
                             "visible": false,
@@ -242,7 +197,29 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                     return 'Inactive';
                                 }
                             }
+                        }, //9
+                        {
+                            "data": "hotel_margin",
+                            "visible": false,
+                            "searchable": false
                         }, //10
+                        {
+                            "data": "hotel_margin_gst_type",
+                            "visible": false,
+                            "searchable": false,
+                            render: function(data, type, row) {
+                                if (data === '1') {
+                                    return 'Inclusive';
+                                } else {
+                                    return 'Exclusive';
+                                }
+                            }
+                        }, //11
+                        {
+                            "data": "hotel_margin_gst_percentage",
+                            "visible": false,
+                            "searchable": false
+                        }, //12
                         {
                             "data": "hotel_hotspot_status",
                             "visible": false,
@@ -254,10 +231,10 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                     return 'Inactive';
                                 }
                             }
-                        } //11
+                        } //13
                     ],
                     columnDefs: [{
-                        "targets": 9,
+                        "targets": 8,
                         "data": "hotel_status",
                         "render": function(data, type, row, full) {
                             switch (data) {
@@ -288,55 +265,19 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                     }],
                 });
 
-                $('#hotel_country').change(function() {
-                    var country = $(this).val();
-                    var state = $('#hotel_state').val();
-                    var city = $('#hotel_city').val();
-                    var hotel_status = $('#hotel_status').val();
-                    var hotel_category = $('#hotel_category').val();
-
-                    dataTable.ajax.url("engine/json/__JSONhotels.php?hotel_country=" + country + "&hotel_state=" + state +
-                            "&hotel_city=" + city + "&hotel_status=" + hotel_status + "&hotel_category=" + hotel_category)
-                        .load();
-
-                    // Get the response from the server.
-                    $.ajax({
-                        url: 'engine/ajax/__ajax_fetch_state_n_city.php?type=selectize_country&COUNTRY_ID=' + country,
-                        type: "GET",
-                        success: function(response) {
-                            // Append the response to the dropdown.
-                            var state_selectize = $("#hotel_state")[0].selectize;
-                            state_selectize.clear();
-                            state_selectize.clearOptions();
-                            state_selectize.addOption(response);
-                            <?php if ($hotel_state) : ?>
-                                state_selectize.setValue('<?= $hotel_state; ?>');
-                            <?php endif; ?>
-                        }
-                    });
-                });
-
-                var selectedCountry = $('#hotel_country option:selected').val();
-
-                // On page load, trigger country change to populate states if hotel_country is set
-                if(selectedCountry) {
-                    $('#hotel_country').val(selectedCountry).trigger('change');
-                }
-
                 $('#hotel_state').change(function() {
                     var state = $('#hotel_state').val();
                     var city = $('#hotel_city').val();
-                    var hotel_status = $('#hotel_status').val();
-                    var hotel_category = $('#hotel_category').val();
 
-                    dataTable.ajax.url("engine/json/__JSONhotels.php?hotel_state=" + state + "&hotel_city=" + city + "&hotel_status=" + hotel_status + "&hotel_category=" + hotel_category).load();
+                    dataTable.ajax.url("engine/json/__JSONhotels.php?hotel_state=" + state + "&hotel_city=" + city)
+                        .load();
 
                     var city_selectize = $("#hotel_city")[0].selectize;
                     var STATE_ID = $('#hotel_state').val();
                     //CHOOSEN_CITY();
                     // Get the response from the server.
                     $.ajax({
-                        url: 'engine/ajax/__ajax_fetch_state_n_city.php?type=selectize_state&STATE_ID=' +
+                        url: 'engine/ajax/__ajax_fetch_state_n_city.php?type=selectize_state_hotel&STATE_ID=' +
                             STATE_ID,
                         type: "GET",
                         success: function(response) {
@@ -355,56 +296,22 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 $('#hotel_city').change(function() {
                     var state = $('#hotel_state').val();
                     var city = $('#hotel_city').val();
-                    var hotel_status = $('#hotel_status').val();
-                    var hotel_category = $('#hotel_category').val();
 
-                    dataTable.ajax.url("engine/json/__JSONhotels.php?hotel_state=" + state + "&hotel_city=" + city +
-                            "&hotel_status=" + hotel_status + "&hotel_category=" + hotel_category)
-                        .load();
-                });
-
-                $('#hotel_status').change(function() {
-                    var state = $('#hotel_state').val();
-                    var city = $('#hotel_city').val();
-                    var hotel_status = $('#hotel_status').val();
-                    var hotel_category = $('#hotel_category').val();
-
-                    dataTable.ajax.url("engine/json/__JSONhotels.php?hotel_state=" + state + "&hotel_city=" + city +
-                            "&hotel_status=" + hotel_status + "&hotel_category=" + hotel_category)
-                        .load();
-                });
-
-                $('#hotel_category').change(function() {
-                    var state = $('#hotel_state').val();
-                    var city = $('#hotel_city').val();
-                    var hotel_status = $('#hotel_status').val();
-                    var hotel_category = $('#hotel_category').val();
-
-                    dataTable.ajax.url("engine/json/__JSONhotels.php?hotel_state=" + state + "&hotel_city=" + city +
-                            "&hotel_status=" + hotel_status + "&hotel_category=" + hotel_category)
+                    dataTable.ajax.url("engine/json/__JSONhotels.php?hotel_state=" + state + "&hotel_city=" + city)
                         .load();
                 });
 
                 $('#filter_clear').click(function() {
-                    var countrySelectize = $("#hotel_country")[0].selectize;
                     var stateSelectize = $("#hotel_state")[0].selectize;
                     var citySelectize = $("#hotel_city")[0].selectize;
-                    var hotelStatusSelectize = $("#hotel_status")[0].selectize;
-                    var hotelCategorySelectize = $("#hotel_category")[0].selectize;
 
                     // Clear the selected values in both state and city dropdowns
-                    countrySelectize.clear();
                     stateSelectize.clear();
                     citySelectize.clear();
-                    hotelStatusSelectize.clear();
-                    hotelCategorySelectize.clear();
 
                     // Reset the dropdowns to their initial view
-                    countrySelectize.refreshOptions(false);
                     stateSelectize.refreshOptions(false);
                     citySelectize.refreshOptions(false);
-                    hotelStatusSelectize.refreshOptions(false);
-                    hotelCategorySelectize.refreshOptions(false);
 
                     dataTable.ajax.url("engine/json/__JSONhotels.php?hotel_state=&hotel_city=").load();
                 });

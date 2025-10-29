@@ -1146,7 +1146,85 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
                                                 $TOTAL_KM = $TOTAL_KM + $TOTAL_DROP_KM;
 
-                                                if ($total_no_of_itineary_plan_route_details == $route_count) :
+                                                # OUTSTATION TRIP TOLL CHARGES FOR DAY 1
+                                                // TOLL CHARGE CALCULATION WITH VEHICLE ORIGIN & SOURCE & VIA & DESTINATION
+                                                if ($route_count == 1):
+                                                    if ($get_via_route_IDs):
+
+                                                        $toll_source_location = $location_name;
+                                                        $get_via_route_location_IDs = implode(',', $get_via_route_IDs);
+
+                                                        // VIA ROUTE LOCATION NAME
+                                                        $via_route_names = getSTOREDLOCATION_VIAROUTE_DETAILS($location_id, $get_via_route_location_IDs, 'MULTIPLE_VIAROUTE_LOCATION');
+                                                        $toll_destination_location = $next_visiting_location;
+
+                                                        // Check if $via_route_names is valid and is an array
+                                                        if (!is_array($via_route_names)) :
+                                                            $via_route_names = []; // Ensure it is an array even if empty
+                                                        endif;
+
+                                                        // Initialize an array to store locations
+                                                        $toll_charge_locations = [];
+
+                                                        // Step 1: Vehicle Origin to Source
+                                                        $toll_charge_locations[] = [$vehicle_origin, $toll_source_location];
+
+                                                        // Step 2: Source to the first VIA route (if available)
+                                                        if (!empty($via_route_names)) :
+                                                            $toll_charge_locations[] = [$toll_source_location, $via_route_names[0]];
+                                                        endif;
+
+                                                        // Step 3: Via to Via for multiple VIA routes
+                                                        for ($i = 0; $i < count($via_route_names) - 1; $i++) :
+                                                            $toll_charge_locations[] = [$via_route_names[$i], $via_route_names[$i + 1]];
+                                                        endfor;
+
+                                                        // Step 4: Last VIA route to Destination (or Source to Destination if no VIA routes)
+                                                        if (!empty($via_route_names)) :
+                                                            $toll_charge_locations[] = [$via_route_names[count($via_route_names) - 1], $toll_destination_location];
+                                                        else :
+                                                            $toll_charge_locations[] = [$toll_source_location, $toll_destination_location]; // Direct route if no via routes
+                                                        endif;
+
+                                                        // Dynamically assign variables for each location pair and calculate toll charges
+                                                        foreach ($toll_charge_locations as $index => $location_pair) :
+                                                            $get_location_id = getSTOREDLOCATION_SOURCE_AND_DESTINATION_DETAILS($location_pair[0], $location_pair[1], 'get_location_id');
+
+                                                            // OUTSTATION TRIP TOLL CHARGE CALCULATION FOR VEHICLE ORIGIN & SOURCE & VIA & DESTINATION
+                                                            if ($get_location_id):
+                                                                $COLLECT_VEHICLE_TOLL_CHARGE_WITH_VIA_ROUTE += getVEHICLE_TOLL_CHARGES($vehicle_type_id, $get_location_id);
+                                                            else:
+                                                                $COLLECT_VEHICLE_TOLL_CHARGE_WITH_VIA_ROUTE += 0;
+                                                            endif;
+                                                        endforeach;
+
+                                                    else:
+
+                                                        $toll_source_location = $location_name;
+                                                        $toll_destination_location = $next_visiting_location;
+
+                                                        // Initialize an array to store locations
+                                                        $toll_charge_locations = [];
+
+                                                        // Step 1: Vehicle Origin to Source
+                                                        $toll_charge_locations[] = [$vehicle_origin, $toll_source_location];
+
+                                                        // Step 2: Source to Destination
+                                                        $toll_charge_locations[] = [$toll_source_location, $toll_destination_location];
+
+                                                        // Dynamically assign variables for each location pair and calculate toll charges
+                                                        foreach ($toll_charge_locations as $index => $location_pair) :
+                                                            $get_location_id = getSTOREDLOCATION_SOURCE_AND_DESTINATION_DETAILS($location_pair[0], $location_pair[1], 'get_location_id');
+
+                                                            // OUTSTATION TRIP TOLL CHARGE CALCULATION FOR VEHICLE ORIGIN & SOURCE & DESTINATION
+                                                            if ($get_location_id):
+                                                                $COLLECT_VEHICLE_TOLL_CHARGE_WITH_VIA_ROUTE += getVEHICLE_TOLL_CHARGES($vehicle_type_id, $get_location_id);
+                                                            else:
+                                                                $COLLECT_VEHICLE_TOLL_CHARGE_WITH_VIA_ROUTE += 0;
+                                                            endif;
+                                                        endforeach;
+                                                    endif;
+                                                elseif ($total_no_of_itineary_plan_route_details == $route_count) :
                                                     # OUTSTATION TRIP LAST DAY TOLL CHARGES
                                                     if ($get_via_route_IDs):
 
@@ -1296,91 +1374,13 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                                     endif;
                                                 endif;
 
-                                                # OUTSTATION TRIP TOLL CHARGES FOR DAY 1
-                                                /* // TOLL CHARGE CALCULATION WITH VEHICLE ORIGIN & SOURCE & VIA & DESTINATION
-                                                if ($get_via_route_IDs):
-
-                                                    $toll_source_location = $location_name;
-                                                    $get_via_route_location_IDs = implode(',', $get_via_route_IDs);
-
-                                                    // VIA ROUTE LOCATION NAME
-                                                    $via_route_names = getSTOREDLOCATION_VIAROUTE_DETAILS($location_id, $get_via_route_location_IDs, 'MULTIPLE_VIAROUTE_LOCATION');
-                                                    $toll_destination_location = $next_visiting_location;
-
-                                                    // Check if $via_route_names is valid and is an array
-                                                    if (!is_array($via_route_names)) :
-                                                        $via_route_names = []; // Ensure it is an array even if empty
-                                                    endif;
-
-                                                    // Initialize an array to store locations
-                                                    $toll_charge_locations = [];
-
-                                                    // Step 1: Vehicle Origin to Source
-                                                    $toll_charge_locations[] = [$vehicle_origin, $toll_source_location];
-
-                                                    // Step 2: Source to the first VIA route (if available)
-                                                    if (!empty($via_route_names)) :
-                                                        $toll_charge_locations[] = [$toll_source_location, $via_route_names[0]];
-                                                    endif;
-
-                                                    // Step 3: Via to Via for multiple VIA routes
-                                                    for ($i = 0; $i < count($via_route_names) - 1; $i++) :
-                                                        $toll_charge_locations[] = [$via_route_names[$i], $via_route_names[$i + 1]];
-                                                    endfor;
-
-                                                    // Step 4: Last VIA route to Destination (or Source to Destination if no VIA routes)
-                                                    if (!empty($via_route_names)) :
-                                                        $toll_charge_locations[] = [$via_route_names[count($via_route_names) - 1], $toll_destination_location];
-                                                    else :
-                                                        $toll_charge_locations[] = [$toll_source_location, $toll_destination_location]; // Direct route if no via routes
-                                                    endif;
-
-                                                    // Dynamically assign variables for each location pair and calculate toll charges
-                                                    foreach ($toll_charge_locations as $index => $location_pair) :
-                                                        $get_location_id = getSTOREDLOCATION_SOURCE_AND_DESTINATION_DETAILS($location_pair[0], $location_pair[1], 'get_location_id');
-
-                                                        // OUTSTATION TRIP TOLL CHARGE CALCULATION FOR VEHICLE ORIGIN & SOURCE & VIA & DESTINATION
-                                                        if ($get_location_id):
-                                                            $COLLECT_VEHICLE_TOLL_CHARGE_WITH_VIA_ROUTE += getVEHICLE_TOLL_CHARGES($vehicle_type_id, $get_location_id);
-                                                        else:
-                                                            $COLLECT_VEHICLE_TOLL_CHARGE_WITH_VIA_ROUTE += 0;
-                                                        endif;
-                                                    endforeach;
-
-                                                else:
-
-                                                    $toll_source_location = $location_name;
-                                                    $toll_destination_location = $next_visiting_location;
-
-                                                    // Initialize an array to store locations
-                                                    $toll_charge_locations = [];
-
-                                                    // Step 1: Vehicle Origin to Source
-                                                    $toll_charge_locations[] = [$vehicle_origin, $toll_source_location];
-
-                                                    // Step 2: Source to Destination
-                                                    $toll_charge_locations[] = [$toll_source_location, $toll_destination_location];
-
-                                                    // Dynamically assign variables for each location pair and calculate toll charges
-                                                    foreach ($toll_charge_locations as $index => $location_pair) :
-                                                        $get_location_id = getSTOREDLOCATION_SOURCE_AND_DESTINATION_DETAILS($location_pair[0], $location_pair[1], 'get_location_id');
-
-                                                        // OUTSTATION TRIP TOLL CHARGE CALCULATION FOR VEHICLE ORIGIN & SOURCE & DESTINATION
-                                                        if ($get_location_id):
-                                                            $COLLECT_VEHICLE_TOLL_CHARGE_WITH_VIA_ROUTE += getVEHICLE_TOLL_CHARGES($vehicle_type_id, $get_location_id);
-                                                        else:
-                                                            $COLLECT_VEHICLE_TOLL_CHARGE_WITH_VIA_ROUTE += 0;
-                                                        endif;
-                                                    endforeach;
-                                                endif; */
-
                                                 // TOLL CHARGE CALCULATION
                                                 $VEHICLE_TOLL_CHARGE = $COLLECT_VEHICLE_TOLL_CHARGE_WITH_VIA_ROUTE;
 
                                                 //PARKING CHARGE CALCULATION
                                                 $VEHICLE_PARKING_CHARGE = getITINERARY_HOTSPOT_VEHICLE_PARKING_CHARGES_DETAILS($vehicle_type_id, $itinerary_plan_ID, $itinerary_route_ID, 'total_hotspot_parking_charges');
 
-                                            /* echo "<tr>";
+                                                /* echo "<tr>";
                                                 echo "<td>$itinerary_route_date <br> Day $route_count (OUT) <br> $route_start_time - $route_end_time</td>";
                                                 echo "<td>From : $location_name <br> To: $next_visiting_location</td>";
                                                 echo "<td>$TOTAL_RUNNING_KM / $TOTAL_TRAVELLING_TIME</td>";

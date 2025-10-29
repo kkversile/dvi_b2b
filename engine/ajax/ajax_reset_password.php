@@ -492,9 +492,9 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
 				$subject = "$site_title - Password Successfully Changed";
 				$send_from = "$SMTP_EMAIL_SEND_FROM";
-				$to = [$decoded_hidden_email];
-				$cc = [$cc_email_id];
-				$Bcc = [$bcc_emailid];
+				$to = $decoded_hidden_email;
+				$Bcc = $bcc_emailid;
+				$cc = $cc_emailid;
 				$sender_name = "$SMTP_EMAIL_SEND_NAME";
 				$reply_to = null;
 				SMTP_EMAIL_CONFIG($to, $cc, $reply_to, $send_from, $Bcc, $sender_name, $subject, $message_template);

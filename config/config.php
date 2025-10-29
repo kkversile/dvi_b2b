@@ -9,8 +9,8 @@
 *
 */
 
-define('PUBLICPATH', 'https://www.b2b.dvi.co.in/api_new/');
-define('BASEPATH', 'https://www.b2b.dvi.co.in/api_new/head/');
+define('PUBLICPATH', 'https://www.b2b.dvi.co.in/');
+define('BASEPATH', 'https://www.b2b.dvi.co.in/head/');
 define('PUBLIC', BASEPATH . '/public');
 define('VIEW', BASEPATH . '/view');
 define('TIMEZONE', 'Asia/Kolkata');
@@ -18,8 +18,8 @@ define('LANG', 'EN');
 //INDIAN CURRENCY SYMBOL
 define('general_currency_symbol', '&#8377;');
 define("COOKIE_TIME_OUT", 365 * 24 * 60 * 60); // 1 YEAR
-$general_currency_symbol = 'INR';
-$DIRECTORY_DOCUMENT_ROOT = $_SERVER['DOCUMENT_ROOT'] . '/dvi_travels/head/';
+
+$DIRECTORY_DOCUMENT_ROOT = $_SERVER['DOCUMENT_ROOT'] . '/head/';
 define('DIRECTORY_DOCUMENT_ROOT', $DIRECTORY_DOCUMENT_ROOT);
 
 //Itinerary Start And End Time
@@ -41,7 +41,6 @@ if ($_SESSION['dvi_reg_user_id'] && $_SESSION['dvi_reg_user_name'] && $_SESSION[
 	$logged_guide_id = $_SESSION['dvi_reg_guide_id'];
 	$logged_vendor_id = $_SESSION['dvi_reg_vendor_id'];
 	$logged_staff_id = $_SESSION['dvi_reg_staff_id'];
-	$logged_accounts_id = $_SESSION['dvi_reg_accounts_id'];
 	$logged_agent_id = $_SESSION['dvi_reg_agent_id'];
 	$logged_username = $_SESSION['dvi_reg_user_name'];
 	$logged_user_level = $_SESSION['dvi_reg_user_level'];
@@ -51,37 +50,17 @@ $SMTP_EMAIL_SEND_FROM = 'sales@dvi.co.in';
 $SMTP_EMAIL_SEND_NAME = "Do View Holidays";
 
 //SET CONFIG EMAIL ID'S
-$admin_emailid = 'ariyappan@touchmarkdes.com';
-$bcc_emailid = '';
-$cc_emailid = 'anjaly@touchmarkdes.com';
+$admin_emailid = 'vsr@dvi.co.in';
+$bcc_emailid = 'vsr@dvi.co.in';
+$cc_emailid = 'vsr@dvi.co.in';
 
-#HOBSE HOTEL API CREDENCIALS
-define('HOBSE_API_CLIENTTOKEN', 'C3g8K3b1wray989DVih37od3314r6444');
-define('HOBSE_API_ACCESSTOKEN', 'Ah825fs13pjPrsoDvIH0016vb1098');
-define('HOBSE_API_PRODUCTTOKEN', 'PbsDCcxq81gfo001DVih148eF0retT72');
-define('HOBSE_API_PARTNER_ID', '4feaadb2c2277ce0');
-define('HOBSE_API_BASEPATH', 'https://api.hobse.com/v1/qa/htl');
-define('HOBSE_PRICE_OWNER_TYPE_ID', '2'); #Defalut ID is 2
-define('HOBSE_PARTNER_TYPE_ID', '4'); #Defalut ID is 4
-define('HOBSE_TARIFF_MODE', 'B2B'); #Defalut ID is B2B
+#// FOR SANDBOX RAZORPAY API PAYMENT GATEWAY DETAILS
+#define('API_KEY', 'rzp_test_FslOLSzUShSetw');
+#define('API_SECRET', 'WO9lfXa3onyv84yAGh030A3N');
 
-#TBO HOTEL API CREDENCIALS & URL
-define('TBO_API_CLIENT_ID', 'ApiIntegrationNew');
-define('TBO_API_USERNAME', 'Doview');
-define('TBO_API_PASSWORD', 'Doview@12345');
-define('TBO_API_IP_ADDRESS', '');
-define('TBO_API_AUTH_UN', 'TBOStaticAPITest');
-define('TBO_API_AUTH_PWD', 'Tbo@11530818');
-define('TBO_MASTER_API', 'http://api.tbotechnology.in/TBOHolidays_HotelAPI');
-define('TBO_SEARCH_API', 'https://affiliate.tektravels.com/HotelAPI');
-
-// FOR SANDBOX RAZORPAY API PAYMENT GATEWAY DETAILS
-define('API_KEY', 'rzp_test_FslOLSzUShSetw');
-define('API_SECRET', 'WO9lfXa3onyv84yAGh030A3N');
-
-/* // FOR LIVE RAZORPAY API PAYMENT GATEWAY DETAILS
+// FOR LIVE RAZORPAY API PAYMENT GATEWAY DETAILS
 define('API_KEY', 'rzp_live_f7vslr2ubjBRVW');
-define('API_SECRET', 'rGGnURlFFrUdCkAJwFEHlpJs'); */
+define('API_SECRET', 'rGGnURlFFrUdCkAJwFEHlpJs');
 
 //GOOGLE API KEY
 //$GOOGLEMAP_API_KEY = 'AIzaSyCgP3wdnMmMkp1B_5yNlf2XojiuHR65Viw';

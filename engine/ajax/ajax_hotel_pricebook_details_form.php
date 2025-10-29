@@ -19,12 +19,12 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
         $hotel_ID = $_POST['ID'];
         $TYPE = $_POST['TYPE'];
 
-        /* $select_hotel_list_query = sqlQUERY_LABEL("SELECT `hotel_margin`, `hotel_margin_gst_type`,`hotel_margin_gst_percentage` FROM `dvi_hotel` WHERE `deleted` = '0' and `hotel_id` = '$hotel_ID'") or die("#1-UNABLE_TO_COLLECT_HOTEL_LIST:" . sqlERROR_LABEL());
+        $select_hotel_list_query = sqlQUERY_LABEL("SELECT `hotel_margin`, `hotel_margin_gst_type`,`hotel_margin_gst_percentage` FROM `dvi_hotel` WHERE `deleted` = '0' and `hotel_id` = '$hotel_ID'") or die("#1-UNABLE_TO_COLLECT_HOTEL_LIST:" . sqlERROR_LABEL());
         while ($fetch_list_data = sqlFETCHARRAY_LABEL($select_hotel_list_query)) :
             $hotel_margin = $fetch_list_data["hotel_margin"];
             $hotel_margin_gst_type = $fetch_list_data['hotel_margin_gst_type'];
             $hotel_margin_gst_percentage = $fetch_list_data['hotel_margin_gst_percentage'];
-        endwhile; */
+        endwhile;
 
         if ($hotel_ID != '' && $hotel_ID != 0) :
             $basic_info_url = 'hotel.php?route=edit&formtype=basic_info&id=' . $hotel_ID;
@@ -130,58 +130,35 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
         <div class="row">
             <div class="col-12 mt-2">
                 <div class="card p-3">
-                    <div class="d-flex justify-content-between mt-0 py-3">
-                        <div class="my-auto">
-                            <h5 class="mb-0">Margin Details</h5>
-                        </div>
-                        <input type="hidden" name="hidden_hotel_ID" id="hidden_hotel_ID" value="<?= $hotel_ID; ?>" hidden>
-                        <div class="col-md-6">
-                            <div class="row">
-                                <div class="col-md-4">
-                                </div>
-                                <div class="col-md-8">
-                                    <div class="row">
-                                        <div class="col-md-8">
-                                            <div class="input-group">
-                                                <input type="text" name="margin_start_date" id="margin_start_date" autocomplete="off" required class="form-control" placeholder="Start Date">
-                                                <input type="text" style="border-top-right-radius: 5px; border-bottom-right-radius: 5px;" name="margin_end_date" id="margin_end_date" autocomplete="off" required class="form-control" placeholder="End Date">
-                                                <span class="calender-icon d-none"> <img class="" src="../head/assets/img/svg/calendar.svg"></span>
-                                            </div>
-                                            <div id="margin_date_error" class="invalid-feedback">This field is required</div>
-                                        </div>
-                                        <div class="col-md-4 text-end">
-                                            <button type="button" id="update_margin" class="btn btn-primary btn-md">Update</button>
-                                        </div>
-                                    </div>
-                                </div>
+                    <div class="row g-3">
+                        <div class="d-flex justify-content-between mt-0 py-3">
+                            <div class="my-auto">
+                                <h5 class="mb-0">Hotel Details</h5>
                             </div>
+                            <input type="hidden" name="hidden_hotel_ID" id="hidden_hotel_ID" value="<?= $hotel_ID; ?>" hidden>
+                            <button type=" button" onclick="updateHOTELDETAILS()" class="btn btn-primary btn-md">Update</button>
                         </div>
-                    </div>
 
-                    <div class="row g-3" id="marginContainer">
                         <div class="col-md-4">
                             <label class="form-label" for="hotel_margin">Hotel Margin</label>
                             <div class="form-group">
-                                <input type="text" name="hotel_margin" id="hotel_margin" autocomplete="off" class="form-control" placeholder="Enter Hotel Margin">
+                                <input type="text" name="hotel_margin" id="hotel_margin" autocomplete="off" required="" class="form-control" value="<?= $hotel_margin; ?>" placeholder="Enter Hotel Margin">
                             </div>
                         </div>
                         <div class="col-md-4"><label class="form-label" for="hotel_margin_gst_type">Margin GST
                                 Type</label>
-                            <select id="hotel_margin_gst_type" autocomplete="off" name="hotel_margin_gst_type" class="form-control form-select">
-                                <option value="">Choose Margin GST Type</option>
-                                <?= getGSTTYPE('', 'select') ?>
+                            <select id="hotel_margin_gst_type" autocomplete="off" name="hotel_margin_gst_type" class="form-control form-select" required>
+                                <?= getGSTTYPE($hotel_margin_gst_type, 'select') ?>
                             </select>
                         </div>
                         <div class="col-md-4"><label class="form-label" for="hotel_margin_gst_percentage">Margin GST %</label>
                             <div class="form-group">
-                                <select id="hotel_margin_gst_percentage" autocomplete="off" name="hotel_margin_gst_percentage" class="form-control form-select">
-                                    <option value="">Choose Margin GST %</option>
-                                    <?= getGSTDETAILS('', 'select'); ?>
+                                <select id="hotel_margin_gst_percentage" autocomplete="off" name="hotel_margin_gst_percentage" class="form-control form-select" required>
+                                    <?= getGSTDETAILS($hotel_margin_gst_percentage, 'select'); ?>
                                 </select>
                             </div>
                         </div>
-                    </div>
-                    <div class="row g-3 mt-3" id="show_margin_pricebook_container">
+
                     </div>
                 </div>
             </div>
@@ -443,6 +420,8 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                         </div>
                     </div>
 
+
+
                     <div class="d-flex justify-content-between py-3">
                         <div>
                             <a href="hotel.php?route=add&formtype=room_amenities&id=<?= $hotel_ID; ?>" class="btn btn-secondary">Back</a>
@@ -456,165 +435,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
         <script>
             $(document).ready(function() {
                 $('.form-select').selectize();
-
-                //HOTEL MARGIN DETAILS
-                flatpickr("#margin_start_date", {
-                    dateFormat: "d-m-Y",
-                    onChange: function(selectedDates, dateStr, instance) {
-                        // Get the selected amenities start date
-                        const startDate = selectedDates[0];
-
-                        // Clear the value of the end date input field
-                        document.getElementById("margin_end_date").value = "";
-
-                        // Re-initialize the Flatpickr for the amenities end date with the new minDate
-                        flatpickr("#margin_end_date", {
-                            dateFormat: "d-m-Y",
-                            minDate: startDate, // Set the minimum date for the amenities end date picker
-                            onChange: function(selectedDates, dateStr, instance) {
-                                // Get the selected amenities end date
-                                endDate = selectedDates[0];
-
-                                // Trigger AJAX call if both start and end dates are selected
-                                if (startDate && endDate) {
-                                    getMARGIN_PRICEBOOK_DETAILS(startDate, endDate);
-                                }
-                            }
-                        });
-                    }
-                });
-
-                function getMARGIN_PRICEBOOK_DETAILS(startDate, endDate) {
-                    const formattedStartDate = flatpickr.formatDate(startDate, "d-m-Y");
-                    const formattedEndDate = flatpickr.formatDate(endDate, "d-m-Y");
-                    const hotelID = document.getElementById('hidden_hotel_ID').value;
-                    $.ajax({
-                        url: 'engine/ajax/ajax_hotel_margin_pricebook_details.php?type=show_form',
-                        type: 'POST',
-                        data: {
-                            hotelID: hotelID,
-                            start_date: formattedStartDate,
-                            end_date: formattedEndDate
-                        },
-                        success: function(response) {
-                            // Handle the response from the server
-                            console.log('Response:', response);
-                            $('#show_margin_pricebook_container').html(response);
-                        },
-                        error: function(error) {
-                            console.log('Error:', error);
-                        }
-                    });
-                }
-
-                //MEAL DETAILS UPDATE
-                document.getElementById('update_margin').addEventListener('click', function() {
-                    const mealContainer = document.getElementById('marginContainer');
-                    const inputs = mealContainer.querySelectorAll('input');
-                    const formData = new FormData();
-
-                    // Get the start date and end date elements
-                    const startDate = document.getElementById('margin_start_date');
-                    const endDate = document.getElementById('margin_end_date');
-                    const dateError = document.getElementById('margin_date_error');
-
-                    let valid = true;
-                    let mealValid = false; // To check if at least one amenity has a valid charge
-
-                    // Validate start date and end date
-                    if (!startDate.value && !endDate.value) {
-                        valid = false;
-                        startDate.classList.add('is-invalid');
-                        endDate.classList.add('is-invalid');
-                        dateError.textContent = "Start date and End date should be required.";
-                        dateError.style.display = 'block';
-                    } else if (!startDate.value) {
-                        valid = false;
-                        startDate.classList.add('is-invalid');
-                        endDate.classList.remove('is-invalid');
-                        dateError.textContent = "Start date should be required.";
-                        dateError.style.display = 'block';
-                    } else if (!endDate.value) {
-                        valid = false;
-                        endDate.classList.add('is-invalid');
-                        startDate.classList.remove('is-invalid');
-                        dateError.textContent = "End date should be required.";
-                        dateError.style.display = 'block';
-                    } else {
-                        startDate.classList.remove('is-invalid');
-                        endDate.classList.remove('is-invalid');
-                        dateError.style.display = 'none';
-                        formData.append(startDate.name, startDate.value);
-                        formData.append(endDate.name, endDate.value);
-                    }
-
-                    // Prepare data for insertion/updating
-                    const hotelID = document.getElementById('hidden_hotel_ID').value;
-                    const hotel_margin = document.getElementById('hotel_margin').value;
-                    const hotel_margin_gst_type = document.getElementById('hotel_margin_gst_type').value;
-                    const hotel_margin_gst_percentage = document.getElementById('hotel_margin_gst_percentage').value;
-
-                    formData.append('hotel_id', hotelID);
-                    formData.append('hotel_margin', hotel_margin);
-                    formData.append('hotel_margin_gst_type', hotel_margin_gst_type);
-                    formData.append('hotel_margin_gst_percentage', hotel_margin_gst_percentage);
-
-                    fetch('engine/ajax/ajax_manage_hotel_pricebook_details.php?type=hotel_margin_details', {
-                            method: 'POST',
-                            body: formData
-                        })
-                        .then(response => response.json())
-                        .then(data => {
-                            if (data.success) {
-                                TOAST_NOTIFICATION('success', 'Successfully Updated the Margin pricebook details', 'Success !!!', '', '', '', '', '', '', '', '', '');
-                                $('#hotel_margin').val('');
-                                $('#hotel_margin_gst_type').val('');
-                                $('#hotel_margin_gst_percentage').val('');
-                                const formattedStartDate = startDate.value;
-                                const formattedEndDate = endDate.value;
-                                const hotelID = document.getElementById('hidden_hotel_ID').value;
-                                $.ajax({
-                                    url: 'engine/ajax/ajax_hotel_margin_pricebook_details.php?type=show_form',
-                                    type: 'POST',
-                                    data: {
-                                        hotelID: hotelID,
-                                        start_date: formattedStartDate,
-                                        end_date: formattedEndDate
-                                    },
-                                    success: function(response) {
-                                        // Handle the response from the server
-                                        console.log('Response:', response);
-                                        $('#show_margin_pricebook_container').html(response);
-                                    },
-                                    error: function(error) {
-                                        console.log('Error:', error);
-                                    }
-                                });
-                            } else {
-                                TOAST_NOTIFICATION('error', 'Unable to update the Margin pricebook details.', 'Error !!!', '', '', '', '', '', '', '', '', '');
-                            }
-                        })
-                        .catch(error => {
-                            console.error('Error:', error);
-                        });
-                });
-
-                // Remove error messages when user starts typing
-                document.getElementById('margin_start_date').addEventListener('input', function() {
-                    const dateError = document.getElementById('margin_date_error');
-                    this.classList.remove('is-invalid');
-                    if (dateError.textContent.includes("Start date should be required.") || dateError.textContent.includes("Start date and End date should be required.")) {
-                        dateError.style.display = 'none';
-                    }
-                });
-
-                document.getElementById('margin_end_date').addEventListener('input', function() {
-                    const dateError = document.getElementById('margin_date_error');
-                    this.classList.remove('is-invalid');
-                    if (dateError.textContent.includes("End date should be required.") || dateError.textContent.includes("Start date and End date should be required.")) {
-                        dateError.style.display = 'none';
-                    }
-                });
 
                 flatpickr("#meal_start_date", {
                     dateFormat: "d-m-Y",
@@ -795,6 +615,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                         dateError.style.display = 'none';
                     }
                 });
+
 
                 // Initialize Flatpickr for the amenities end date without a minDate initially
                 flatpickr("#amenities_end_date", {

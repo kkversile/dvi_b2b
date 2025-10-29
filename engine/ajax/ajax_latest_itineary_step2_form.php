@@ -191,6 +191,45 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 endif;
                 ?>
 
+                <?php
+                if ($itinerary_type !=2):
+                    $multiple_itinerary_quote_ID = explode('-', $itinerary_quote_ID);
+                    $main_quote_ID = $multiple_itinerary_quote_ID[0];
+                    $select_itinerary_multiple_route_suggestion_details = sqlQUERY_LABEL("SELECT `itinerary_plan_ID`, `itinerary_quote_ID` FROM `dvi_itinerary_plan_details` WHERE `itinerary_quote_ID` LIKE '%$main_quote_ID%' AND `itinerary_type` = '$itinerary_type'") or die("#1-UNABLE_TO_COLLECT_MULTIPLE_ROUTE_LIST:" . sqlERROR_LABEL());
+                    $total_no_of_route_suggestion = sqlNUMOFROW_LABEL($select_itinerary_multiple_route_suggestion_details);
+                    if ($total_no_of_route_suggestion > 0):
+                ?>
+                        <div class="row mt-3 itinerary-header-title-sticky bg-transparent">
+                            <?php
+                            while ($fetch_route_suggestion_data = sqlFETCHARRAY_LABEL($select_itinerary_multiple_route_suggestion_details)) :
+                                $route_count++;
+                                $route_suggestion_itinerary_plan_ID = $fetch_route_suggestion_data['itinerary_plan_ID'];
+                                $itinerary_quote_ID = $fetch_route_suggestion_data['itinerary_quote_ID'];
+
+                                if ($route_suggestion_itinerary_plan_ID == $_POST['_ID']):
+                                    $bg_color = 'bg-success';
+                                    $text_color = 'text-white';
+                                else:
+                                    $bg_color = '';
+                                    $text_color = 'text-blue-color';
+                                endif;
+                            ?>
+                                <div class="col-auto">
+                                    <div class="card card-body <?= $bg_color; ?> p-2">
+                                        <a href="latestitinerary.php?route=add&formtype=generate_itinerary&id=<?= $route_suggestion_itinerary_plan_ID; ?>">
+                                            <h6 class="m-0 <?= $text_color; ?> text-center">Route #<?= $route_count; ?></h6>
+                                        </a>
+                                    </div>
+                                </div>
+                            <?php
+                            endwhile;
+                            ?>
+                        </div>
+                <?php
+                    endif;
+                endif;
+                ?>
+
                 <div class="itinerary-header-sticky-element card-header sticky-element bg-label-primary p-3 mt-3">
                     <div class=" d-flex align-items-center justify-content-between">
                         <div class="d-flex align-items-center gap-4">

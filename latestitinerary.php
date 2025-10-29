@@ -26,7 +26,7 @@ require_once('check_restriction.php');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
     <title><?php include adminpublicpath('__pagetitle.php'); ?> - <?= $itinerary_session_id . ' ' . $_SITETITLE; ?></title>
-    <link rel="preconnect" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&amp;ampdisplay=swap" rel="stylesheet" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&amp;ampdisplay=swap" rel="stylesheet">
 
     <link rel="icon" type="image/x-icon" href="assets/img/favicon/favicon.ico" />
 
@@ -155,7 +155,7 @@ require_once('check_restriction.php');
 
     <div id="spinner"></div>
 
-    <div class="modal modal-xl fade" id="MODALINFODATA" tabindex="-1" aria-hidden="true">
+    <div class="modal fade" id="MODALINFODATA" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-simple modal-enable-otp modal-dialog-top">
             <div class="modal-content p-3">
                 <div class="modal-body receiving-modal-info-form-data">
@@ -269,8 +269,7 @@ require_once('check_restriction.php');
                             </svg>
                         </div>
                         <h6 class="mt-3 mb-2 text-center">No Default Routes Found !!!!!!</h6>
-                        <p class="text-center" id="no_route_mgs1">The Location you have selected will not have route suggestions.</p>
-                        <p class="text-center"> Please add matching routes before proceeding.</p>
+                        <p class="text-center">The Location you have selected will not have route suggestions.<br /> <br> Please add suggested routes before proceeding.</p>
                         <input type="hidden" id="hidden_day_no" value="" />
                         <div class="text-center pb-0">
                             <button type="button" data-bs-dismiss="modal" class="btn btn-success">Close</button>
@@ -294,8 +293,7 @@ require_once('check_restriction.php');
                             </svg>
                         </div>
                         <h6 class="mt-3 mb-2 text-center">No Matching Routes Found !!!!!!</h6>
-                        <p class="text-center" id="no_route_mgs" >The Location you have selected will not have matching route suggestions.</p>
-                        <p class="text-center"> Please add matching routes before proceeding.</p>
+                        <p class="text-center">The Location you have selected will not have matching route suggestions.<br /> <br> Please add matching routes before proceeding.</p>
                         <input type="hidden" id="hidden_day_no" value="" />
                         <div class="text-center pb-0">
                             <button type="button" data-bs-dismiss="modal" class="btn btn-success">Close</button>
@@ -325,7 +323,7 @@ require_once('check_restriction.php');
     <script src="assets/vendor/libs/tagify/tagify.js"></script>
 
     <!-- Form Validation -->
-    <!-- <script src="assets/js/code.jquery.com_jquery-3.7.0.js"></script> -->
+    <script src="assets/js/code.jquery.com_jquery-3.7.0.js"></script>
     <!-- Vendors JS -->
     <script src="assets/js/_jquery.dataTables.min.js"></script>
     <script src="assets/js/_dataTables.buttons.min.js"></script>
@@ -382,43 +380,40 @@ require_once('check_restriction.php');
             <?php endif; ?>
         });
 
-        function timeAjax(label, opt) {
-            console.time(label);
-            return $.ajax(opt).always(() => console.timeEnd(label));
-        }
-
         function showITINERARYLIST() {
-            return timeAjax('AJAX:list', {
-                type: 'POST',
+            $.ajax({
+                type: 'post',
                 url: 'engine/ajax/ajax_latest_itinerary_list.php?type=show_form',
-                success: r => $('#showITINERARYLIST').html(r)
+                success: function(response) {
+                    $('#showITINERARYLIST').html(response);
+                }
             });
         }
 
         function showITINERARYFORMSTEP1(ID) {
-            return timeAjax('AJAX:step1', {
-                type: 'POST',
-                url: 'engine/ajax/ajax_latest_itineary_step1_form.php?type=show_form',
+            $.ajax({
+                type: "POST",
+                url: "engine/ajax/ajax_latest_itineary_step1_form.php?type=show_form",
                 data: {
                     _ID: ID
                 },
-                success: r => {
-                    $('#showITINEARYSTEP2').html('');
-                    $('#showITINEARYSTEP1').html(r);
+                success: function(response) {
+                    $('#showITINEARYSTEP2').html('')
+                    $('#showITINEARYSTEP1').html(response);
                 }
             });
         }
 
         function showITINERARYFORMSTEP2(ID) {
-            return timeAjax('AJAX:step2', {
-                type: 'POST',
-                url: 'engine/ajax/ajax_latest_itineary_step2_form.php?type=show_form&selected_group_type=1',
+            $.ajax({
+                type: "POST",
+                url: "engine/ajax/ajax_latest_itineary_step2_form.php?type=show_form&selected_group_type=1",
                 data: {
                     _ID: ID
                 },
-                success: r => {
-                    $('#showITINEARYSTEP1').html('');
-                    $('#showITINEARYSTEP2').html(r);
+                success: function(response) {
+                    $('#showITINEARYSTEP1').html('')
+                    $('#showITINEARYSTEP2').html(response);
                 }
             });
         }

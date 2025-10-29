@@ -91,15 +91,15 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                     global $travel_expert, $hidden_agent_ID;
 
                     // Assign values to global variables
-                    $_SESSION['global_texp_id'] = $travel_expert;
-                    $_SESSION['global_aid'] = $hidden_agent_ID;
+                    $GLOBALS['global_texp_id'] = $travel_expert;
+                    $GLOBALS['global_aid'] = $hidden_agent_ID;
 
                     // Include the email notification script
                     include('ajax_assign_travel_expert_email_notification.php');
 
                     // Unset the global variables
-                    unset($_SESSION['global_texp_id']);
-                    unset($_SESSION['global_aid']);
+                    unset($GLOBALS['global_texp_id']);
+                    unset($GLOBALS['global_aid']);
 
                 endif;
                 $response['result'] = true;

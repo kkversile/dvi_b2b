@@ -16,9 +16,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
     if ($_GET['type'] == 'show_form') :
 
-        $dashboard_from = $_GET['dashboard_from'] ? $_GET['dashboard_from'] : '';
-$dashboard_to = $_GET['dashboard_to'] ? $_GET['dashboard_to'] : '';
-
 ?>
         <div class="row g-4 mb-4">
             <div class="d-flex justify-content-between align-items-center">
@@ -84,7 +81,7 @@ $dashboard_to = $_GET['dashboard_to'] ? $_GET['dashboard_to'] : '';
             function show_ACCOUNTSMANAGER_ALL_LIST() {
                 $.ajax({
                     type: 'post',
-                    url: 'engine/ajax/__ajax_accountsmanager_all_list.php?type=show_form&dashboard_from=<?= $dashboard_from ?>&dashboard_to=<?= $dashboard_to ?>',
+                    url: 'engine/ajax/__ajax_accountsmanager_all_list.php?type=show_form',
                     success: function(response) {
                         $('#showACCOUNTSMANAGERAllLIST').html(response);
                         $('#showACCOUNTSMANAGERPAIDLIST').html('');

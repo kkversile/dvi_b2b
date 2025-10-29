@@ -11,8 +11,7 @@
 
 include_once('jackus.php');
 admin_reguser_protect();
-$dashboard_from = $_GET['dashboard_from'] ? $_GET['dashboard_from'] : '';
-$dashboard_to = $_GET['dashboard_to'] ? $_GET['dashboard_to'] : '';
+
 ?>
 <!DOCTYPE html>
 <html lang="en" class="light-style layout-navbar-fixed layout-menu-fixed layout-compact " dir="ltr" data-theme="theme-default" data-assets-path="assets/" data-template="vertical-menu-template">
@@ -209,7 +208,7 @@ $dashboard_to = $_GET['dashboard_to'] ? $_GET['dashboard_to'] : '';
         function show_ACCOUNTSMANAGER_PREVIEW(ID) {
             $.ajax({
                 type: 'post',
-                url: 'engine/ajax/__ajax_accountsmanager_main.php?type=show_form&dashboard_from=<?= $dashboard_from ?>&dashboard_to=<?= $dashboard_to ?>',
+                url: 'engine/ajax/__ajax_accountsmanager_main.php?type=show_form',
                 success: function(response) {
                     $('#showACCOUNTSMANAGERLIST').html(response);
                 }

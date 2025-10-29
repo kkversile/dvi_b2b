@@ -52,6 +52,7 @@ tbody tr:nth-child(odd) td { background-color: #f9f9f9; border: 1px solid #ddd; 
 </style>
 HTML;
 
+
         // ===================== EXTRA BED / CHILD RATES =====================
         $html .= '<h5 class="mt-5 mb-0">Hotel Extra Bed/Child with Bed/Child without Bed Details</h5>
 <div class="table-container">';

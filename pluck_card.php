@@ -42,7 +42,7 @@ $pdf->AddPage();
 $pdf->SetFont('helvetica', 'B', 60);
 
 // First section (logo)
-$pdf->Image('uploads/logo/logo.png', 15, 8, 65, 60, '', '', 'T', false, 300, '', false, false, 0, false, false, false);
+$pdf->Image('uploads/logo/logo.png', 15, 15, 45, 40, '', '', 'T', false, 300, '', false, false, 0, false, false, false);
 
 
 // Add space above the welcome text (Modify the number to adjust space)

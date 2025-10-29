@@ -344,12 +344,10 @@ foreach ($consecutive_entries as $entry) :
     if ($selected_agent_id != '' && $selected_agent_id != '0') :
         $table_hotel_details .= '<tr><td width="51%" style="border:4px solid #d3d3d3;"> <br/> <span style="font-weight:regular; font-size:12px; color:#8e8a8a;">Check-Out Date:</span><br/> <span style="font-weight:semi-bold; font-size:12px; color:#232323;">' . $check_out_date_time . '</span> </td></tr>';
     endif;
-
     if ($logged_user_level != 4 && ($logged_vendor_id == '' || $logged_vendor_id == '0')) :
         $table_hotel_details .= '<tr> <td width="51%" align="left" style="font-size: 12px; border:4px solid #d3d3d3;"><span style="color:#8e8a8a;font-weight:regular;">Number of Guests</span><br/> Adults - ' . $total_adult . ' | Children - ' . $total_children . ' | Infants - ' . $total_infants . '.</td> </tr> <tr> <td width="51%" align="left" style="font-size: 12px; border:4px solid #d3d3d3;"><span style="color:#8e8a8a;font-weight:regular;">Rate</span><br/>' . $room_rate_details . '</td> </tr>';
     else:
         $table_hotel_details .= '<tr> <td width="51%" style="border:4px solid #d3d3d3;"> <br/> <span style="font-weight:regular; font-size:12px; color:#8e8a8a;">Check-Out Date:</span><br/> <span style="font-weight:semi-bold; font-size:12px; color:#232323;">' . ($check_out_date_time) . '</span> </td> </tr>';
-
         $table_hotel_details .= '<tr> <td width="51%" align="left" style="font-size: 12px; border:4px solid #d3d3d3;"><span style="color:#8e8a8a;font-weight:regular;">Number of Guests</span><br/>Adults - ' . $total_adult . '<br/>Children - ' . $total_children . '<br/>Infants - ' . $total_infants . '.</td> </tr>';
     endif;
     $table_hotel_details .= '</table> </td>';

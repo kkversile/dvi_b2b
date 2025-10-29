@@ -257,7 +257,7 @@ function showGlobalLoader() {
 
                 $("#quote_id").on('input', function() {
                     if (!$(this).val().trim()) {
-                        selectedQuoteId = ''; // ✅ CLEAR THE STORED QUOTE ID
+                        selectedQuoteId = ''; // ? CLEAR THE STORED QUOTE ID
                         $('#export-accounts-quoteid-btn').addClass('d-none'); // Hide Export P&L Button
                         updateComponentData(); // Reload normal data
                         updateExportBtn();

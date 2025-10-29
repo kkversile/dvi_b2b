@@ -14,7 +14,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
         $formattedStartDate = trim($_POST['_formattedStartDate']);
         $formattedEndDate = trim($_POST['_formattedEndDate']);
         $location_id = getSTOREDLOCATION_ID_FROM_SOURCE_AND_DESTINATION($arrival_location, $departure_location);
-        
 
         $select_stored_routes = sqlQUERY_LABEL("SELECT `stored_route_ID` FROM `dvi_stored_routes` WHERE `location_id` = '$location_id' AND `deleted` = '0' AND `status` = '1' AND `no_of_nights`= '$no_of_route_days'");
 
@@ -230,7 +229,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
             } else {
 
-                // No exact or longer routes â€” check for shorter ones
+                // No exact or longer routes — check for shorter ones
                 $select_shorter_routes = sqlQUERY_LABEL("
                     SELECT DISTINCT `no_of_nights`
                     FROM `dvi_stored_routes`

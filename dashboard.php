@@ -67,6 +67,7 @@ endif;
 $total_agents = getAGENT_details('', '', 'get_total_agent_count');
 $total_drivers = getDASHBOARD_COUNT_DETAILS('total_driver_count');
 $total_guides = getGUIDEDETAILS('', 'total_guide_count');
+
 ?>
 
 <!DOCTYPE html>

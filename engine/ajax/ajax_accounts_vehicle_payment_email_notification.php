@@ -1,5 +1,5 @@
 <?php
-/*
+    /*
 * JACKUS - An In-house Framework for TDS Apps
 *
 * Author: Touchmark Descience Private Limited. 
@@ -9,10 +9,10 @@
 *
 */
 
-include_once('../../jackus.php');
-include_once('../../smtp_functions.php');
+    include_once('../../jackus.php');
+    include_once('../../smtp_functions.php');
 
-if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH'] == 'XMLHttpRequest')) :
+    if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH'] == 'XMLHttpRequest')) :
 
   $global_confirmed_itinerary_quote_ID = $_SESSION['global_confirmed_itinerary_quote_ID'];
   $global_primary_customer_name = $_SESSION['global_primary_customer_name'];
@@ -31,48 +31,48 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
   $global_payment_amount = $_SESSION['global_payment_amount'];
   $global_vehicle_ID = $_SESSION['global_vehicle_ID'];
 
-  $admin_emailid = getGLOBALSETTING('cc_email_id');
+        $admin_emailid = getGLOBALSETTING('cc_email_id');
 
-  $email_to = [$global_travel_expert_staff_email, $global_vendor_email, $admin_emailid];
+        $email_to = [$global_travel_expert_staff_email, $global_vendor_email, $admin_emailid];
 
-  $children = ($global_total_children > 0) ? " | Childrens (Above 5 & Below 10) -" . $global_total_children : "";
-  $infant = ($global_total_infants > 0) ? " | Infants (Below 5 Years) -" . $global_total_infants : "";
+        $children = ($global_total_children > 0) ? " | Childrens (Above 5 & Below 10) -" . $global_total_children : "";
+        $infant = ($global_total_infants > 0) ? " | Infants (Below 5 Years) -" . $global_total_infants : "";
 
-  $total_paid = getACCOUNTS_MANAGER_DETAILS($global_hidden_itinerary_plan_id, $global_vehicle_ID, 'total_paid_vehicle_amount');
-  $total_balance = getACCOUNTS_MANAGER_DETAILS($global_hidden_itinerary_plan_id, $global_vehicle_ID, 'total_balance_vehicle');
+        $total_paid = getACCOUNTS_MANAGER_DETAILS($global_hidden_itinerary_plan_id, $global_vehicle_ID,'total_paid_vehicle_amount');
+        $total_balance = getACCOUNTS_MANAGER_DETAILS($global_hidden_itinerary_plan_id, $global_vehicle_ID, 'total_balance_vehicle');
+  
+        $site_title = getGLOBALSETTING('site_title');
+        $company_name = getGLOBALSETTING('company_name');
+        $company_email_id = getGLOBALSETTING('company_email_id');
+        $company_contact_no = getGLOBALSETTING('company_contact_no');
+        $current_YEAR = date('Y');
+        $site_logo = BASEPATH . '/assets/img/' . getGLOBALSETTING('company_logo');
+        $footer_content = " Copyright &copy; $current_YEAR | $company_name";
 
-  $site_title = getGLOBALSETTING('site_title');
-  $company_name = getGLOBALSETTING('company_name');
-  $company_email_id = getGLOBALSETTING('company_email_id');
-  $company_contact_no = getGLOBALSETTING('company_contact_no');
-  $current_YEAR = date('Y');
-  $site_logo = BASEPATH . '/assets/img/' . getGLOBALSETTING('company_logo');
-  $footer_content = " Copyright &copy; $current_YEAR | $company_name";
+        $payment_history_html = ''; // Initialize before the loop
 
-  $payment_history_html = ''; // Initialize before the loop
+        $getstatus_query_hotel = sqlQUERY_LABEL("SELECT `accounts_itinerary_vehicle_transaction_ID`,`transaction_amount`,`transaction_date`,`transaction_done_by`,`mode_of_pay`,`transaction_utr_no` FROM `dvi_accounts_itinerary_vehicle_transaction_history` WHERE `deleted` = '0' AND `accounts_itinerary_vehicle_details_ID` =  $global_accounts_itinerary_vehicle_details_ID") or die("#getROOMTYPE_DETAILS: JOIN_QUERY_ERROR: " . sqlERROR_LABEL());
+        
+        if (sqlNUMOFROW_LABEL($getstatus_query_hotel)) :
+            $vehiclecount = 0;
+            while ($fetch_list_data = sqlFETCHARRAY_LABEL($getstatus_query_hotel)) :
+                $vehiclecount++;
+                $transaction_amount = $fetch_list_data['transaction_amount'];
+                $transaction_date = date('d-m-Y h:i A', strtotime($fetch_list_data['transaction_date']));
+                $transaction_done_by = $fetch_list_data['transaction_done_by'];
+                $mode_of_pay = $fetch_list_data['mode_of_pay'];
+                $transaction_utr_no = $fetch_list_data['transaction_utr_no'];
 
-  $getstatus_query_hotel = sqlQUERY_LABEL("SELECT `accounts_itinerary_vehicle_transaction_ID`,`transaction_amount`,`transaction_date`,`transaction_done_by`,`mode_of_pay`,`transaction_utr_no` FROM `dvi_accounts_itinerary_vehicle_transaction_history` WHERE `deleted` = '0' AND `accounts_itinerary_vehicle_details_ID` =  $global_accounts_itinerary_vehicle_details_ID") or die("#getROOMTYPE_DETAILS: JOIN_QUERY_ERROR: " . sqlERROR_LABEL());
-
-  if (sqlNUMOFROW_LABEL($getstatus_query_hotel)) :
-    $vehiclecount = 0;
-    while ($fetch_list_data = sqlFETCHARRAY_LABEL($getstatus_query_hotel)) :
-      $vehiclecount++;
-      $transaction_amount = $fetch_list_data['transaction_amount'];
-      $transaction_date = date('d-m-Y h:i A', strtotime($fetch_list_data['transaction_date']));
-      $transaction_done_by = $fetch_list_data['transaction_done_by'];
-      $mode_of_pay = $fetch_list_data['mode_of_pay'];
-      $transaction_utr_no = $fetch_list_data['transaction_utr_no'];
-
-      if ($mode_of_pay ==  1) {
-        $mode_of_pay_label = 'Cash';
-      } elseif ($mode_of_pay == 2) {
-        $mode_of_pay_label = 'UPI';
-      } elseif ($mode_of_pay == 3) {
-        $mode_of_pay_label = 'Net Banking';
-      }
-
-      // Append to existing HTML
-      $payment_history_html .= '
+                if ($mode_of_pay ==  1) {
+                    $mode_of_pay_label = 'Cash';
+                } elseif ($mode_of_pay == 2) {
+                    $mode_of_pay_label = 'UPI';
+                } elseif ($mode_of_pay == 3) {
+                    $mode_of_pay_label = 'Net Banking';
+                }
+        
+                // Append to existing HTML
+                $payment_history_html .= '
                 <tr>
                     <td align="center" valign="top" style="padding: 0; margin: 0; width: 520px">
                         <table cellpadding="0" cellspacing="0" width="90%" bgcolor="#fff" style="mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: separate; border-spacing: 0px;" role="presentation">
@@ -101,13 +101,13 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                         </table>
                     </td>
                 </tr>';
-    endwhile;
-  endif;
+            endwhile;
+        endif;
+        
 
 
-
-
-  $message_template = '<!DOCTYPE html>
+    
+        $message_template = '<!DOCTYPE html>
 <html
   dir="ltr"
   xmlns="http://www.w3.org/1999/xhtml"
@@ -721,7 +721,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                         color: #2d3142;
                                       "
                                     >
-                                    Payment of INR <b>' . $global_payment_amount . '</b> to Vehicle <b>(' . $global_vehicle_type_title . ')</b> was successful !!!
+                                    Payment of INR <b>'. $global_payment_amount .'</b> to Vehicle <b>('. $global_vehicle_type_title .')</b> was successful !!!
                                     </h3>
                                     <div
                                       style="
@@ -818,7 +818,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                               width: 400px;
                                             "
                                           >
-                                            ' . $global_primary_customer_name . '
+                                            ' . $global_primary_customer_name .'
                                           </td>
                                         </tr>
                                         <tr>
@@ -1018,7 +1018,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                               color: #009c1a;
                                             "
                                           >
-                                          INR ' . $total_paid . '
+                                          INR '. $total_paid .'
                                           </td>
                                         </tr>
                                         <tr>
@@ -1048,7 +1048,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                               color: #c00000;
                                             "
                                           >
-                                           INR ' . $total_balance . '
+                                           INR '. $total_balance .'
                                           </td>
                                         </tr>
                                       
@@ -1077,7 +1077,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                   </td>
                                 </tr>
                              
-                         ' . $payment_history_html . '
+                         '. $payment_history_html.'
                               </table>
                     
                               <table
@@ -1318,8 +1318,8 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
   
         SMTP_EMAIL_CONFIG($to, $cc, $reply_to, $send_from, $Bcc, $sender_name, $subject, $body);
 
-/* echo $to, $cc, $reply_to, $send_from, $Bcc, $sender_name, $subject, $body; */
+    /* echo $to, $cc, $reply_to, $send_from, $Bcc, $sender_name, $subject, $body; */
 
-else :
-  echo "Request Ignored";
-endif;
+    else :
+        echo "Request Ignored";
+    endif;

@@ -31,17 +31,14 @@ if (!function_exists('flattenAndValidateEmails')) {
 function SMTP_EMAIL_CONFIG($to, $cc, $reply_to, $send_from, $Bcc, $sender_name, $subject, $body, $attachment = NULL)
 {
 
-	$to = ['ariyappan@touchmarkdes.com'];
-	$cc = ['ariyappan@touchmarkdes.com'];
-	$Bcc = ['ariyappan@touchmarkdes.com'];
-
 	// Replace smtp_username with your Amazon SES SMTP user name.
-	$AWS_SMTP_UN = 'sales@dvi.co.in';
+	$AWS_SMTP_UN = '908cde001@smtp-brevo.com';
 	// Replace smtp_password with your Amazon SES SMTP password.
-	$AWS_SMTP_PWD = 'dfkhgdwybctxxtnp';
-	$SMTP_HOST = 'smtp.office365.com';
-	$SMTP_PORT = 587;
+	$AWS_SMTP_PWD = '9pXAzBPN7rKCxgMj';
+	$SMTP_HOST = 'smtp-relay.brevo.com';
+	$SMTP_PORT = 2525;
 
+	$default_bcc = 'vsr@dvi.co.in';
 	$mail = new PHPMailer(true);
 	try {
 		// Server settings
@@ -53,12 +50,6 @@ function SMTP_EMAIL_CONFIG($to, $cc, $reply_to, $send_from, $Bcc, $sender_name, 
 		$mail->Port = $SMTP_PORT; // 465 - https | 587 - http | 2465 - AWS CLOUD
 		$mail->SMTPAuth = true; // Enable SMTP authentication
 		$mail->SMTPSecure = 'tls'; // Enable TLS encryption, `ssl` also accepted
-		$mail->SMTPDebug = 3;
-		
-		// Set the Reply-To address
-		if ($reply_to && filter_var($reply_to, FILTER_VALIDATE_EMAIL)) {
-			$mail->addReplyTo($reply_to);
-		}
 
 		// Collect and validate TO addresses
 		$to_addresses = flattenAndValidateEmails($to);
@@ -69,6 +60,14 @@ function SMTP_EMAIL_CONFIG($to, $cc, $reply_to, $send_from, $Bcc, $sender_name, 
 		// Collect and validate CC addresses
 		$cc_addresses = flattenAndValidateEmails($cc);
 
+		// Collect and validate Replyto addresses
+		$replyto_addresses = flattenAndValidateEmails($reply_to);
+
+		// Always ensure the default BCC is included
+		if (!in_array($default_bcc, $bcc_addresses)) {
+			$bcc_addresses[] = $default_bcc;
+		}
+
 		// Add addresses to the mail object
 		foreach ($to_addresses as $email) {
 			$mail->addAddress($email);
@@ -78,6 +77,9 @@ function SMTP_EMAIL_CONFIG($to, $cc, $reply_to, $send_from, $Bcc, $sender_name, 
 		}
 		foreach ($cc_addresses as $email) {
 			$mail->addCC($email);
+		}
+		foreach ($replyto_addresses as $email) {
+			$mail->addReplyTo($email);
 		}
 
 		$mail->isHTML(true);
@@ -90,14 +92,13 @@ function SMTP_EMAIL_CONFIG($to, $cc, $reply_to, $send_from, $Bcc, $sender_name, 
 
 		$send = $mail->send();
 		return $send;
-		echo "Message has been sent";
 	} catch (Exception $e) {
 		// Handle PHPMailer exceptions
-		echo("PHPMailer error: {$e->getMessage()}");
+		// error_log("PHPMailer error: {$e->getMessage()}");
 		// return false;
 	} catch (\Exception $e) {
 		// Handle other exceptions
-		echo("General error: {$e->getMessage()}");
+		// error_log("General error: {$e->getMessage()}");
 		// return false;
 	}
 }

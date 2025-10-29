@@ -926,15 +926,11 @@ while ($fetch_data = sqlFETCHARRAY_LABEL($select_subscribed_details_query)) :
   $subject = "$site_title - Your $subscription_plan_title Subscription Expired!";
   $send_from = "$SMTP_EMAIL_SEND_FROM";
   $to = [$agent_emailid];
-  $Bcc = [$bcc_emailid];
-  $cc = [$cc_emailid];
-  $travel_expert_id = getAGENT_details($agent_ID, '', 'travel_expert_id');
-  $travel_expert_staff_email = getTRAVEL_EXPERT($travel_expert_id, 'staff_email');
-  $reply_to = [$travel_expert_staff_email];
+  $Bcc = $bcc_emailid;
+  $cc = $cc_emailid;
   $sender_name = "$SMTP_EMAIL_SEND_NAME";
   SMTP_EMAIL_CONFIG($to, $cc, $reply_to, $send_from, $Bcc, $sender_name, $subject, $message_template, $selected_INVOICE);
   $to = '';
   $Bcc = '';
   $cc = '';
-  $reply_to = '';
 endwhile;

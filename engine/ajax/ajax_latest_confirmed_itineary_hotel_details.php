@@ -358,7 +358,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                             </thead>
                             <tbody class="border-top-0" id="itineary_hotel_LIST">
                                 <?php
-                                $select_itinerary_plan_hotel_data = sqlQUERY_LABEL("SELECT HOTEL_DETAILS.`group_type`, ROOM_DETAILS.`itinerary_plan_hotel_room_details_ID`, ROOM_DETAILS.`room_id`, ROOM_DETAILS.`room_type_id`, ROOM_DETAILS.`gst_type`, ROOM_DETAILS.`gst_percentage`, ROOM_DETAILS.`extra_bed_rate`, ROOM_DETAILS.`child_without_bed_charges`, ROOM_DETAILS.`child_with_bed_charges`, ROOM_DETAILS.`breakfast_required`, ROOM_DETAILS.`lunch_required`, ROOM_DETAILS.`dinner_required`, HOTEL_DETAILS.`itinerary_plan_hotel_details_ID`,HOTEL_DETAILS.`confirmed_itinerary_plan_hotel_details_id`, HOTEL_DETAILS.`itinerary_plan_id`, HOTEL_DETAILS.`itinerary_route_id`, HOTEL_DETAILS.`itinerary_route_date`, HOTEL_DETAILS.`itinerary_route_location`, HOTEL_DETAILS.`hotel_required`, HOTEL_DETAILS.`hotel_category_id`, HOTEL_DETAILS.`hotel_id`, HOTEL_DETAILS.`hotel_margin_percentage`, HOTEL_DETAILS.`hotel_margin_gst_type`, HOTEL_DETAILS.`hotel_margin_gst_percentage`, HOTEL_DETAILS.`hotel_margin_rate`, HOTEL_DETAILS.`hotel_margin_rate_tax_amt`, HOTEL_DETAILS.`hotel_breakfast_cost`, HOTEL_DETAILS.`hotel_lunch_cost`, HOTEL_DETAILS.`hotel_dinner_cost`, HOTEL_DETAILS.`total_no_of_persons`, HOTEL_DETAILS.`total_hotel_meal_plan_cost`, HOTEL_DETAILS.`total_no_of_rooms`, HOTEL_DETAILS.`total_room_cost`, HOTEL_DETAILS.`total_extra_bed_cost`, HOTEL_DETAILS.`total_childwith_bed_cost`, HOTEL_DETAILS.`total_childwithout_bed_cost`, HOTEL_DETAILS.`total_room_gst_amount`, HOTEL_DETAILS.`total_hotel_cost`, HOTEL_DETAILS.`total_hotel_tax_amount`, HOTEL_DETAILS.`total_amenities_cost`, HOTEL_DETAILS.`total_amenities_gst_amount`, HOTEL_DETAILS.`hotel_breakfast_cost_gst_amount`, HOTEL_DETAILS.`total_amenities_gst_amount`, HOTEL_DETAILS.`hotel_lunch_cost_gst_amount`, HOTEL_DETAILS.`total_amenities_gst_amount`, HOTEL_DETAILS.`hotel_dinner_cost_gst_amount`, HOTEL_DETAILS.`total_hotel_meal_plan_cost_gst_amount`, HOTEL_DETAILS.`total_extra_bed_cost_gst_amount`, HOTEL_DETAILS.`total_childwith_bed_cost_gst_amount`, HOTEL_DETAILS.`total_childwithout_bed_cost_gst_amount` FROM `dvi_confirmed_itinerary_plan_hotel_details` HOTEL_DETAILS LEFT JOIN `dvi_confirmed_itinerary_plan_hotel_room_details` ROOM_DETAILS ON ROOM_DETAILS.`itinerary_plan_hotel_details_id` = HOTEL_DETAILS.`itinerary_plan_hotel_details_ID` AND ROOM_DETAILS.`group_type` = '$group_type' WHERE HOTEL_DETAILS.`deleted` = '0' AND HOTEL_DETAILS.`status` = '1' AND HOTEL_DETAILS.`itinerary_plan_id` = '$itinerary_plan_ID' AND HOTEL_DETAILS.`group_type` = '$group_type' AND HOTEL_DETAILS.`hotel_cancellation_status` = '0' GROUP BY HOTEL_DETAILS.`itinerary_route_date` ORDER BY HOTEL_DETAILS.`itinerary_route_date` ASC") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
+                                $select_itinerary_plan_hotel_data = sqlQUERY_LABEL("SELECT HOTEL_DETAILS.`group_type`, ROOM_DETAILS.`itinerary_plan_hotel_room_details_ID`, ROOM_DETAILS.`room_id`, ROOM_DETAILS.`room_type_id`, ROOM_DETAILS.`gst_type`, ROOM_DETAILS.`gst_percentage`, ROOM_DETAILS.`extra_bed_rate`, ROOM_DETAILS.`child_without_bed_charges`, ROOM_DETAILS.`child_with_bed_charges`, ROOM_DETAILS.`breakfast_required`, ROOM_DETAILS.`lunch_required`, ROOM_DETAILS.`dinner_required`, ROOM_DETAILS.`breakfast_cost_per_person`, ROOM_DETAILS.`lunch_cost_per_person`, ROOM_DETAILS.`dinner_cost_per_person`, HOTEL_DETAILS.`itinerary_plan_hotel_details_ID`,HOTEL_DETAILS.`confirmed_itinerary_plan_hotel_details_id`, HOTEL_DETAILS.`itinerary_plan_id`, HOTEL_DETAILS.`itinerary_route_id`, HOTEL_DETAILS.`itinerary_route_date`, HOTEL_DETAILS.`itinerary_route_location`, HOTEL_DETAILS.`hotel_required`, HOTEL_DETAILS.`hotel_category_id`, HOTEL_DETAILS.`hotel_id`, HOTEL_DETAILS.`hotel_margin_percentage`, HOTEL_DETAILS.`hotel_margin_gst_type`, HOTEL_DETAILS.`hotel_margin_gst_percentage`, HOTEL_DETAILS.`hotel_margin_rate`, HOTEL_DETAILS.`hotel_margin_rate_tax_amt`, HOTEL_DETAILS.`hotel_breakfast_cost`, HOTEL_DETAILS.`hotel_lunch_cost`, HOTEL_DETAILS.`hotel_dinner_cost`, HOTEL_DETAILS.`total_no_of_persons`, HOTEL_DETAILS.`total_hotel_meal_plan_cost`, HOTEL_DETAILS.`total_no_of_rooms`, HOTEL_DETAILS.`total_room_cost`, HOTEL_DETAILS.`total_extra_bed_cost`, HOTEL_DETAILS.`total_childwith_bed_cost`, HOTEL_DETAILS.`total_childwithout_bed_cost`, HOTEL_DETAILS.`total_room_gst_amount`, HOTEL_DETAILS.`total_hotel_cost`, HOTEL_DETAILS.`total_hotel_tax_amount`, HOTEL_DETAILS.`total_amenities_cost`, HOTEL_DETAILS.`total_amenities_gst_amount`, HOTEL_DETAILS.`hotel_breakfast_cost_gst_amount`, HOTEL_DETAILS.`total_amenities_gst_amount`, HOTEL_DETAILS.`hotel_lunch_cost_gst_amount`, HOTEL_DETAILS.`total_amenities_gst_amount`, HOTEL_DETAILS.`hotel_dinner_cost_gst_amount`, HOTEL_DETAILS.`total_hotel_meal_plan_cost_gst_amount`, HOTEL_DETAILS.`total_extra_bed_cost_gst_amount`, HOTEL_DETAILS.`total_childwith_bed_cost_gst_amount`, HOTEL_DETAILS.`total_childwithout_bed_cost_gst_amount` FROM `dvi_confirmed_itinerary_plan_hotel_details` HOTEL_DETAILS LEFT JOIN `dvi_confirmed_itinerary_plan_hotel_room_details` ROOM_DETAILS ON ROOM_DETAILS.`itinerary_plan_hotel_details_id` = HOTEL_DETAILS.`itinerary_plan_hotel_details_ID` AND ROOM_DETAILS.`group_type` = '$group_type' WHERE HOTEL_DETAILS.`deleted` = '0' AND HOTEL_DETAILS.`status` = '1' AND HOTEL_DETAILS.`itinerary_plan_id` = '$itinerary_plan_ID' AND HOTEL_DETAILS.`group_type` = '$group_type' AND HOTEL_DETAILS.`hotel_cancellation_status` = '0' GROUP BY HOTEL_DETAILS.`itinerary_route_date` ORDER BY HOTEL_DETAILS.`itinerary_route_date` ASC") or die("#3-UNABLE_TO_COLLECT_DETAILS:" . sqlERROR_LABEL());
                                 $select_itinerary_plan_hotel_count = sqlNUMOFROW_LABEL($select_itinerary_plan_hotel_data);
                                 if ($select_itinerary_plan_hotel_count > 0) :
                                     while ($fetch_hotel_data = sqlFETCHARRAY_LABEL($select_itinerary_plan_hotel_data)) :
@@ -415,32 +415,22 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                         $breakfast_required = $fetch_hotel_data['breakfast_required'];
                                         $lunch_required = $fetch_hotel_data['lunch_required'];
                                         $dinner_required = $fetch_hotel_data['dinner_required'];
-
+                                        $breakfast_cost_per_person = $fetch_hotel_data['breakfast_cost_per_person'];
+                                        $lunch_cost_per_person = $fetch_hotel_data['lunch_cost_per_person'];
+                                        $dinner_cost_per_person = $fetch_hotel_data['dinner_cost_per_person'];
                                         $preferred_room_count = get_ITINERARY_PLAN_DETAILS($itinerary_plan_id, 'preferred_room_count');
 
-                                        // if ($breakfast_required == 1 && $hotel_required == 1 && $lunch_required == 1 && $lunch_cost_per_person > 0 && $dinner_required == 1 && $dinner_cost_per_person > 0):
-                                        //     $hotel_meal_label = 'AP';
-                                        // elseif ($breakfast_required == 1 && $hotel_required == 1 && $dinner_required == 1 && $dinner_cost_per_person > 0) :
-                                        //     $hotel_meal_label = 'MAP';
-                                        // elseif ($breakfast_required == 1 && $hotel_required == 1 && $lunch_required == 1 && $lunch_cost_per_person > 0):
-                                        //     $hotel_meal_label = 'MAP';
-                                        // elseif ($breakfast_required == 1 && $hotel_required == 1):
-                                        //     $hotel_meal_label = 'CP';
-                                        // else:
-                                        //     $hotel_meal_label = 'EP';
-                                        // endif;
-                                        // && $dinner_cost_per_person > 0 && $lunch_cost_per_person > 0
-                                        if ($breakfast_required == 1 && $hotel_required == 1 && $lunch_required == 1  && $dinner_required == 1):
-                                            $hotel_meal_label = 'AP';
-                                        // && $dinner_cost_per_person > 0
-                                        elseif ($breakfast_required == 1 && $hotel_required == 1 && $dinner_required == 1) :
-                                            $hotel_meal_label = 'MAP';
-                                        // && $lunch_cost_per_person > 0
-                                        elseif ($breakfast_required == 1 && $hotel_required == 1 && $lunch_required == 1):
-                                            $hotel_meal_label = 'MAP';
-                                        elseif ($breakfast_required == 1 && $hotel_required == 1):
-                                            $hotel_meal_label = 'CP';
-                                        else:
+                                        if ($hotel_required != 1) :
+                                            $hotel_meal_label = 'EP';
+                                        elseif ($breakfast_required && $breakfast_cost_per_person > 0) :
+                                            if ($lunch_required && $lunch_cost_per_person > 0 && $dinner_required && $dinner_cost_per_person > 0) :
+                                                $hotel_meal_label = 'AP';
+                                            elseif (($lunch_required && $lunch_cost_per_person > 0) || ($dinner_required && $dinner_cost_per_person > 0)) :
+                                                $hotel_meal_label = 'MAP';
+                                            else :
+                                                $hotel_meal_label = 'CP';
+                                            endif;
+                                        else :
                                             $hotel_meal_label = 'EP';
                                         endif;
                                 ?>

@@ -178,7 +178,6 @@ admin_reguser_protect();
     <script src="assets/js/jquery.easy-autocomplete.min.js"></script>
     <script src="assets/vendor/libs/toastr/toastr.js"></script>
     <script src="assets/vendor/libs/jquery-sticky/jquery-sticky.js"></script>
-
     <!-- Main JS -->
     <script src="assets/js/footerscript.js"></script>
     <script src="assets/js/main.js"></script>

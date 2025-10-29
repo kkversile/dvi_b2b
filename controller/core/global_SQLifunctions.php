@@ -37,8 +37,6 @@ try {
 //0. Basic Query label
 function sqlQUERY_LABEL($query)
 {
-
-	print_R($query);
 	global $conn;
 	return mysqli_query($conn, $query);
 }

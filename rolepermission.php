@@ -111,7 +111,7 @@ admin_reguser_protect();
                                 $title_label = 'Add Role Permission';
                             endif;
                             if ($role_id <= 6) :
-                                $get_role_disabled = 'readonly';
+                                $get_role_disabled = 'readonly disabled';
                             else :
                                 $get_role_disabled = '';
                             endif;

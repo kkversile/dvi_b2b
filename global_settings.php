@@ -1476,9 +1476,9 @@ admin_reguser_protect();
 							TOAST_NOTIFICATION('warning', 'Vehicle Voucher Default Email ID Required', 'Warning !!!', '', '', '', '', '', '', '', '', '');
 						} else if (response.errros.default_accounts_email_id_required) {
 							TOAST_NOTIFICATION('warning', 'Default Accounts Email ID Required', 'Warning !!!', '', '', '', '', '', '', '', '', '');
-						} else if (response.errros.itinerary_additional_margin_day_limit_required) {
+						}else if (response.errros.itinerary_additional_margin_day_limit_required) {
 							TOAST_NOTIFICATION('warning', 'Itinerary Additional Margin Day Limit Required', 'Warning !!!', '', '', '', '', '', '', '', '', '');
-						} else if (response.errros.itinerary_additional_margin_percentage_required) {
+						}else if (response.errros.itinerary_additional_margin_percentage_required) {
 							TOAST_NOTIFICATION('warning', 'Itinerary Additional Margin Percentage Required', 'Warning !!!', '', '', '', '', '', '', '', '', '');
 						}
 					} else {

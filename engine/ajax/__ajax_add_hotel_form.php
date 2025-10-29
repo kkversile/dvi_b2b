@@ -20,10 +20,9 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
         $TYPE = $_POST['TYPE'];
 
         if ($hotel_ID != '' && $hotel_ID != 0) :
-            $select_hotel_list_query = sqlQUERY_LABEL("SELECT `hotel_name`, `is_dvi_hotels`, `hotel_code`, `hotel_place`, `hotel_mobile`, `hotel_email`, `hotel_country`, `hotel_city`, `hotel_state`, `hotel_address`, `hotel_latitude`, `hotel_longitude`,  `hotel_power_backup`, `hotel_pincode`,`hotel_category`, `hotel_hotspot_status`, `status` FROM `dvi_hotel` WHERE `deleted` = '0' and `hotel_id` = '$hotel_ID'") or die("#1-UNABLE_TO_COLLECT_HOTEL_LIST:" . sqlERROR_LABEL());
+            $select_hotel_list_query = sqlQUERY_LABEL("SELECT `hotel_name`, `hotel_code`, `hotel_place`, `hotel_mobile`, `hotel_email`, `hotel_country`, `hotel_city`, `hotel_state`, `hotel_address`, `hotel_margin`, `hotel_margin_gst_type`,`hotel_margin_gst_percentage`,`hotel_latitude`, `hotel_longitude`,  `hotel_power_backup`, `hotel_pincode`,`hotel_category`, `hotel_hotspot_status`, `status` FROM `dvi_hotel` WHERE `deleted` = '0' and `hotel_id` = '$hotel_ID'") or die("#1-UNABLE_TO_COLLECT_HOTEL_LIST:" . sqlERROR_LABEL());
             while ($fetch_list_data = sqlFETCHARRAY_LABEL($select_hotel_list_query)) :
                 $hotel_name = $fetch_list_data['hotel_name'];
-                $is_dvi_hotels = $fetch_list_data['is_dvi_hotels'];
                 $hotel_code = $fetch_list_data['hotel_code'];
                 $hotel_place = $fetch_list_data['hotel_place'];
                 $hotel_mobile = $fetch_list_data['hotel_mobile'];
@@ -34,15 +33,17 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 $hotel_state = $fetch_list_data["hotel_state"];
                 $hotel_city = $fetch_list_data["hotel_city"];
                 $hotel_pincode = $fetch_list_data["hotel_pincode"];
+                $hotel_margin = $fetch_list_data["hotel_margin"];
                 $hotel_latitude = $fetch_list_data["hotel_latitude"];
                 $hotel_longitude = $fetch_list_data["hotel_longitude"];
                 $hotel_power_backup = $fetch_list_data["hotel_power_backup"];
                 $hotel_hotspot_status = $fetch_list_data['hotel_hotspot_status'];
                 $status = $fetch_list_data['status'];
+                $hotel_margin_gst_type = $fetch_list_data['hotel_margin_gst_type'];
+                $hotel_margin_gst_percentage = $fetch_list_data['hotel_margin_gst_percentage'];
             endwhile;
             $btn_label = 'Update & Continue';
         else :
-            $hotel_country = 101; // Default country ID for India
             $hotel_hotspot_status = 0;
             $btn_label = 'Save & Continue';
         endif;
@@ -149,8 +150,8 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                 <input type="text" id="hotel_name" name="hotel_name" class="form-control" placeholder="Enter the Hotel Name" value="<?= $hotel_name; ?>" required data-parsley-trigger="keyup" data-parsley-whitespace="trim">
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label" for="hotel_place">Place</label>
-                                <input type="text" id="hotel_place" name="hotel_place" readonly value="<?= $hotel_place; ?>" class="form-control bg-body" placeholder="Enter the hotel place">
+                                <label class="form-label" for="hotel_place">Place <span class="text-danger">*</span></label>
+                                <input type="text" id="hotel_place" name="hotel_place" value="<?= $hotel_place; ?>" class="form-control" placeholder="Enter the hotel place" required>
                             </div>
                             <div class="col-md-3">
                                 <label class="form-label" for="hotel_status">Status <span class="text-danger">*</span></label>
@@ -178,9 +179,10 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                     <?= get_YES_R_NO($hotel_power_backup, 'select'); ?>
                                 </select>
                             </div>
+
                             <div class="col-md-4">
                                 <label class="form-label" for="hotel_country">Country <span class="text-danger">*</span></label>
-                                <select class="form-select" name="hotel_country" id="hotel_country" onchange="CHOOSEN_COUNTRY()" data-parsley-trigger="keyup" data-parsley-errors-container="#hotel_country_error_container" readonly>
+                                <select class="form-select" name="hotel_country" id="hotel_country" onchange="CHOOSEN_COUNTRY()" data-parsley-trigger="keyup" data-parsley-errors-container="#hotel_country_error_container">
                                     <?= getCOUNTRYLIST($hotel_country, 'select_country'); ?>
                                 </select>
                                 <div id="hotel_country_error_container"></div>
@@ -204,16 +206,25 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                 <input type="text" id="hotel_postal_code" value="<?= $hotel_pincode; ?>" name="hotel_postal_code" class="form-control" maxlength="7" placeholder="Enter the Pincode" required>
                             </div>
                             <div class="col-md-4">
-                                <div class="d-flex align-items-center justify-content-between">
-                                    <label class="form-label mb-0" for="hotel_code">
-                                        Hotel Code
-                                    </label>
-                                    <div class="form-check mb-0">
-                                        <input class="form-check-input" type="checkbox" id="dvi_hotel" name="dvi_hotel" value="1" <?= ($is_dvi_hotels == 1) ? 'checked' : ''; ?>>
-                                        <label class="form-check-label" for="dvi_hotel">Is DVI Hotel?</label>
-                                    </div>
+                                <label class="form-label" for="hotel_code">Hotel Code <span class="text-danger">*</span></label>
+                                <input type="text" id="hotel_code" name="hotel_code" value="<?= $hotel_code; ?>" class="form-control" readonly placeholder="Enter the hotel code" data-parsley-type="alphanum" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label" for="hotel_margin">Hotel Margin (In Percentage) <span class="text-danger">*</span> </label>
+                                <input type="text" id="hotel_margin" value="<?= $hotel_margin; ?>" name="hotel_margin" class="form-control" placeholder="Enter the Margin" required>
+                            </div>
+                            <div class="col-md-4"><label class="form-label" for="hotel_margin_gst_type">Hotel Margin GST
+                                    Type<span class="text-danger">*</span></label>
+                                <select id="hotel_margin_gst_type" name="hotel_margin_gst_type" class="form-control form-select" required><?= getGSTTYPE($hotel_margin_gst_type, 'select') ?></select>
+                            </div>
+
+                            <div class="col-md-4"><label class="form-label" for="hotel_margin_gst_percentage">Hotel Margin GST
+                                    Percentage<span class="text-danger">*</span></label>
+                                <div class="form-group">
+                                    <select id="hotel_margin_gst_percentage" name="hotel_margin_gst_percentage" class="form-control form-select" required>
+                                        <?= getGSTDETAILS($hotel_margin_gst_percentage, 'select'); ?>
+                                    </select>
                                 </div>
-                                <input type="text" id="hotel_code" name="hotel_code" value="<?= $hotel_code; ?>" class="form-control mt-1 bg-body" readonly placeholder="Enter the hotel code" data-parsley-type="alphanum">
                             </div>
 
                             <div class="col-md-auto">
@@ -225,13 +236,13 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                 <input type="text" id="hotel_longitude" value="<?= $hotel_longitude; ?>" name="hotel_longitude" class="form-control" placeholder="Enter the Longitude">
                                 <input type="hidden" name="hidden_hotel_ID" id="hidden_hotel_ID" value="<?= $hotel_ID; ?>" hidden>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-3">
                                 <label class="form-label" for="hotel_hotspot_status">Hotspot Status <span class="text-danger">*</span></label>
                                 <select id="hotel_hotspot_status" name="hotel_hotspot_status" required class="form-select">
                                     <?= getSTATUS($hotel_hotspot_status, 'select') ?>
                                 </select>
                             </div>
-                            <div class="col-md-12">
+                            <div class="col">
                                 <label class="hotel-basic-label" for="hotel_address">Address <span class="text-danger">*</span></label>
                                 <textarea id="hotel_address" name="hotel_address" class="form-control" rows="3" placeholder="Enter the  Address" required><?= $hotel_address; ?></textarea>
                             </div>
@@ -280,96 +291,53 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
         <script>
             function CHOOSEN_COUNTRY() {
                 var state_selectize = $("#hotel_state")[0].selectize;
-                var country_id = $('#hotel_country').val();
-
+                var COUNTRY_ID = $('#hotel_country').val();
                 // Get the response from the server.
                 $.ajax({
-                    url: 'engine/ajax/__ajax_fetch_state_n_city.php?type=selectize_country&COUNTRY_ID=' + country_id,
+                    url: 'engine/ajax/__ajax_fetch_state_n_city.php?type=selectize_country&COUNTRY_ID=' + COUNTRY_ID,
                     type: "GET",
                     success: function(response) {
                         // Append the response to the dropdown.
                         state_selectize.clear();
                         state_selectize.clearOptions();
                         state_selectize.addOption(response);
-
-                        // Set the default value if needed
-                        var defaultStateValue = '<?= $hotel_state; ?>';
-                        if (defaultStateValue) {
-                            state_selectize.setValue(defaultStateValue);
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        console.error("Error fetching states: ", error);
+                        <?php if ($hotel_state) : ?>
+                            state_selectize.setValue('<?= $hotel_state; ?>');
+                        <?php endif; ?>
                     }
                 });
             }
 
             function CHOOSEN_STATE() {
                 var city_selectize = $("#hotel_city")[0].selectize;
-                var state_id = $('#hotel_state').val();
-
+                var STATE_ID = $('#hotel_state').val();
                 // Get the response from the server.
                 $.ajax({
-                    url: 'engine/ajax/__ajax_fetch_state_n_city.php?type=selectize_state&STATE_ID=' + state_id,
+                    url: 'engine/ajax/__ajax_fetch_state_n_city.php?type=selectize_state&STATE_ID=' + STATE_ID,
                     type: "GET",
                     success: function(response) {
                         // Append the response to the dropdown.
                         city_selectize.clear();
                         city_selectize.clearOptions();
                         city_selectize.addOption(response);
-
-                        // Set the defult value if needed
-                        var defaultCityValue = '<?= $hotel_city; ?>';
-                        if (defaultCityValue) {
-                            city_selectize.setValue(defaultCityValue);
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        console.error("Error fetching cities: ", error);
+                        <?php if ($hotel_city) : ?>
+                            city_selectize.setValue('<?= $hotel_city; ?>');
+                        <?php endif; ?>
                     }
                 });
             }
-
-            $(document).ready(function() {
-                $("#dvi_hotel").change(function() {
-                    if ($(this).is(':checked')) {
-                        CHOOSEN_CITY();
-                    } else {
-                        $("#hotel_code").val('');
-                    }
-                });
-            });
 
             function CHOOSEN_CITY() {
                 var hotel_city = $("#hotel_city").val();
-                getCITYNAME(hotel_city);
-                var dvi_hotel = $("#dvi_hotel").is(':checked') ? 1 : 0;
-                if (dvi_hotel) {
-                    $.ajax({
-                        url: 'engine/ajax/__ajax_fetch_generate_code.php?type=show_hotel_code',
-                        type: "post",
-                        data: {
-                            hotel_city: hotel_city,
-                            hotel_id: '<?= $hotel_ID; ?>'
-                        },
-                        success: function(response) {
-                            $("#hotel_code").val(response);
-                        }
-                    });
-                } else {
-                    $("#hotel_code").val('');
-                }
-            }
-
-            function getCITYNAME(hotel_city) {
                 $.ajax({
-                    url: 'engine/ajax/__ajax_get_city_details.php?type=show_city_name',
+                    url: 'engine/ajax/__ajax_fetch_generate_code.php?type=show_hotel_code',
                     type: "post",
                     data: {
                         hotel_city: hotel_city,
+                        hotel_id: '<?= $hotel_ID; ?>'
                     },
                     success: function(response) {
-                        $("#hotel_place").val(response);
+                        $("#hotel_code").val(response);
                     }
                 });
             }
@@ -381,12 +349,10 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 $('#hotel_country').attr('required', true);
                 $('#hotel_state').attr('required', true);
                 $('#hotel_city').attr('required', true);
-                CHOOSEN_COUNTRY();
-
                 <?php if ($hotel_ID != '' && $hotel_ID != 0) : ?>
+                    CHOOSEN_COUNTRY();
                     CHOOSEN_STATE();
                 <?php endif; ?>
-
                 //AJAX FORM SUBMIT
                 $("#form_hotel_basic_info").submit(function(event) {
                     var form = $('#form_hotel_basic_info')[0];

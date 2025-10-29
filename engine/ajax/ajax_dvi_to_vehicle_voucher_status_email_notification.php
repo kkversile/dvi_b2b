@@ -957,9 +957,9 @@
 
         $subject = "$site_title - Itinerary Vehicle Confirmation #" . html_entity_decode($global_vendor_name);
         $send_from = "$SMTP_EMAIL_SEND_FROM";
-        $to = [$email_to];
-        $Bcc = [$bcc_emailid];
-        $cc = [$cc_emailid];
+        $to = $email_to;
+        $Bcc = $bcc_emailid;
+        $cc = $cc_emailid;
         $sender_name = "$SMTP_EMAIL_SEND_NAME";
         SMTP_EMAIL_CONFIG($to, $cc, $reply_to, $send_from, $Bcc, $sender_name, $subject, $message_template);
 

@@ -79,7 +79,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 <label class="form-label" for="hotel_state">Agent Staff</label>
                 <div class="form-group">
                   <select name="agent_staff_id" id="agent_staff_id" class="form-select form-control" required>
-                    <?= getAGENT_STAFF_DETAILS($staff_ID, '', 'select') ?>
+                    <?= getAGENT_STAFF_DETAILS($staff_ID, 'select') ?>
                   </select>
                 </div>
               </div>
@@ -143,26 +143,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
       $("select").selectize();
       $(document).ready(function() {
 
-        $('#agent_select').change(function() {
-          var agent_select = $('#agent_select').val();
-          var agent_staff_id = $('#agent_staff_id').selectize();
-          var agent_staff_selectize = agent_staff_id[0].selectize;
-          $.ajax({
-            type: 'post',
-            url: 'engine/ajax/__ajax_fetch_agent_staff.php?type=agent_staff_selectize',
-            data: {
-              agent_select: agent_select,
-            },
-            dataType: 'json',
-            success: function(response) {
-              // Append the response to the dropdown.
-              agent_staff_selectize.clear();
-              agent_staff_selectize.clearOptions();
-              agent_staff_selectize.addOption(response);
-            }
-          });
 
-        });
 
         flatpickr("#start_date", {
           dateFormat: "d-m-Y",

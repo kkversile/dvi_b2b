@@ -54,59 +54,27 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                         </div>
                         <div class="row p-3 pt-2">
                             <?php
-                            $select_itineary_route_details = sqlQUERY_LABEL("SELECT ITINEARY_ROUTE_DETAILS.`location_id`, ITINEARY_ROUTE_DETAILS.`itinerary_route_date`, ITINEARY_ROUTE_DETAILS.`next_visiting_location`, ITINEARY_ROUTE_DETAILS.`itinerary_route_ID`, STORED_LOCATION.`destination_location_city`, STORED_LOCATION.`destination_location_lattitude`, STORED_LOCATION.`destination_location_longitude`,HOTEL.`hotel_id`, HOTEL.`hotel_name`, HOTEL.`hotel_category`, HOTEL.`hotel_latitude`, HOTEL.`hotel_longitude`, HOTEL.is_dvi_hotels, HOTEL.tbo_hotel_code, HOTEL.tbo_city_code, HOTEL.hobse_hotel_code, HOTEL.hotel_category AS hotel_category_id, HC.hotel_category_title AS hotel_category_title, MONTHNAME(ITINEARY_ROUTE_DETAILS.itinerary_route_date) as month,YEAR(ITINEARY_ROUTE_DETAILS.itinerary_route_date) as year, CASE WHEN DAY(ITINEARY_ROUTE_DETAILS.itinerary_route_date) < 10 THEN CONCAT('day_', CAST(DAY(ITINEARY_ROUTE_DETAILS.itinerary_route_date) AS CHAR)) ELSE CONCAT('day_', CAST(DAY(ITINEARY_ROUTE_DETAILS.itinerary_route_date) AS CHAR)) END as formatted_day, (6371 * acos(cos(radians(STORED_LOCATION.`destination_location_lattitude`)) * cos(radians(HOTEL.`hotel_latitude`)) * cos(radians(HOTEL.`hotel_longitude`) - radians(STORED_LOCATION.`destination_location_longitude`)) + sin(radians(STORED_LOCATION.`destination_location_lattitude`)) * sin(radians(HOTEL.`hotel_latitude`)))) AS distance_in_km FROM `dvi_itinerary_route_details` ITINEARY_ROUTE_DETAILS LEFT JOIN `dvi_stored_locations` STORED_LOCATION ON STORED_LOCATION.`location_ID` = ITINEARY_ROUTE_DETAILS.`location_id` LEFT JOIN `dvi_hotel` HOTEL ON HOTEL.`hotel_place` = STORED_LOCATION.`destination_location_city` LEFT JOIN `dvi_hotel_category` HC ON HC.`hotel_category_id` = HOTEL.`hotel_category` WHERE ITINEARY_ROUTE_DETAILS.`deleted` = '0' AND ITINEARY_ROUTE_DETAILS.`status` = '1' AND ITINEARY_ROUTE_DETAILS.`itinerary_plan_ID` = '$itinerary_plan_ID' AND `ITINEARY_ROUTE_DETAILS`.`itinerary_route_date` = '$itinerary_route_date' AND HOTEL.`hotel_latitude` IS NOT NULL AND HOTEL.`status` = '1' AND HOTEL.`deleted` = '0' AND HOTEL.`hotel_longitude` IS NOT NULL GROUP BY ITINEARY_ROUTE_DETAILS.`itinerary_route_date`, HOTEL.`hotel_id` ORDER BY ITINEARY_ROUTE_DETAILS.`itinerary_route_date`,distance_in_km ASC") or die("#1-UNABLE_TO_COLLECT_ITINEARY_TRAVELLER_DETAILS_LIST:" . sqlERROR_LABEL());
+                            $select_itineary_route_details = sqlQUERY_LABEL("SELECT ITINEARY_ROUTE_DETAILS.`location_id`, ITINEARY_ROUTE_DETAILS.`itinerary_route_date`, ITINEARY_ROUTE_DETAILS.`next_visiting_location`, STORED_LOCATION.`destination_location_lattitude`, STORED_LOCATION.`destination_location_longitude`,HOTEL.`hotel_id`, HOTEL.`hotel_name`, HOTEL.`hotel_category`, HOTEL.`hotel_latitude`, HOTEL.`hotel_longitude`,ROOMS.`room_id`,ROOMS.`room_type_id`,ROOMS.`room_title`,MONTHNAME(ITINEARY_ROUTE_DETAILS.itinerary_route_date) as month,YEAR(ITINEARY_ROUTE_DETAILS.itinerary_route_date) as year, CASE WHEN DAY(ITINEARY_ROUTE_DETAILS.itinerary_route_date) < 10 THEN CONCAT('day_', CAST(DAY(ITINEARY_ROUTE_DETAILS.itinerary_route_date) AS CHAR)) ELSE CONCAT('day_', CAST(DAY(ITINEARY_ROUTE_DETAILS.itinerary_route_date) AS CHAR)) END as formatted_day, (6371 * acos(cos(radians(STORED_LOCATION.`destination_location_lattitude`)) * cos(radians(HOTEL.`hotel_latitude`)) * cos(radians(HOTEL.`hotel_longitude`) - radians(STORED_LOCATION.`destination_location_longitude`)) + sin(radians(STORED_LOCATION.`destination_location_lattitude`)) * sin(radians(HOTEL.`hotel_latitude`)))) AS distance_in_km FROM `dvi_itinerary_route_details` ITINEARY_ROUTE_DETAILS LEFT JOIN `dvi_stored_locations` STORED_LOCATION ON STORED_LOCATION.`location_ID` = ITINEARY_ROUTE_DETAILS.`location_id` LEFT JOIN `dvi_hotel` HOTEL ON 1=1 LEFT JOIN `dvi_hotel_rooms` ROOMS ON ROOMS.`hotel_id` = HOTEL.`hotel_id` WHERE ITINEARY_ROUTE_DETAILS.`deleted` = '0' AND ITINEARY_ROUTE_DETAILS.`status` = '1' AND ITINEARY_ROUTE_DETAILS.`itinerary_plan_ID` = '$itinerary_plan_ID' AND `ITINEARY_ROUTE_DETAILS`.`itinerary_route_date` = '$itinerary_route_date' AND HOTEL.`hotel_latitude` IS NOT NULL AND ROOMS.`room_id` IS NOT NULL AND HOTEL.`status` = '1' AND ROOMS.`status` = '1' AND HOTEL.`deleted` = '0' AND ROOMS.`deleted` = '0' AND ROOMS.`room_type_id` IS NOT NULL AND HOTEL.`hotel_longitude` IS NOT NULL GROUP BY ITINEARY_ROUTE_DETAILS.`itinerary_route_date`, HOTEL.`hotel_id` HAVING distance_in_km <= 20 ORDER BY ITINEARY_ROUTE_DETAILS.`itinerary_route_date`,distance_in_km ASC") or die("#1-UNABLE_TO_COLLECT_ITINEARY_TRAVELLER_DETAILS_LIST:" . sqlERROR_LABEL());
                             while ($row = sqlFETCHARRAY_LABEL($select_itineary_route_details)) :
                                 $hotel_id = $row['hotel_id'];
-                                $is_dvi_hotels = $row['is_dvi_hotels'];
-                                $tbo_hotel_code = $row['tbo_hotel_code'];
-                                $tbo_city_code = $row['tbo_city_code'];
-                                $hobse_hotel_code = $row['hobse_hotel_code'];
-                                $hotel_category_title = $row['hotel_category_title'];
-
                                 $total_avaialble_room_count = getAVILABLEROOMCOUNT($hotel_id);
-
-                                if ($total_avaialble_room_count):
-                                    $total_avaialble_room_count = $total_avaialble_room_count;
-                                else:
-                                    $total_avaialble_room_count = 10;
-                                endif;
 
                                 // Reset room-related variables for each hotel
                                 $room_type_id = [];
                                 $room_rate_for_the_day = [];
 
-                                $badges = [];
-                                if (!empty($is_dvi_hotels))   $badges[] = 'DVI';
-                                if (!empty($tbo_hotel_code))  $badges[] = 'TBO';
-                                if (!empty($hobse_hotel_code)) $badges[] = 'HOBSE';
+                                $select_room_details = sqlQUERY_LABEL("SELECT ROOMS.`room_id`, ROOMS.`room_type_id`, ROOMS.`room_title` FROM `dvi_hotel_rooms` ROOMS WHERE ROOMS.`hotel_id` = '$hotel_id'") or die("#2-UNABLE_TO_COLLECT_ROOM_DETAILS:" . sqlERROR_LABEL());
 
-                                if ($tbo_hotel_code != '') {
-                                    $room_id = $room_id ?? 0; // just a safe default
-                                }
-
-                                if ($is_dvi_hotels):
-                                    $select_room_details = sqlQUERY_LABEL("SELECT ROOMS.`room_id`, ROOMS.`room_type_id`, ROOMS.`room_title` FROM `dvi_hotel_rooms` ROOMS WHERE ROOMS.`hotel_id` = '$hotel_id' AND ROOMS.`status` = '1'") or die("#2-UNABLE_TO_COLLECT_ROOM_DETAILS:" . sqlERROR_LABEL());
-
-                                    // Display room details for the current hotel
-                                    while ($room_row = sqlFETCHARRAY_LABEL($select_room_details)) :
-                                        $room_id = $room_row['room_id'];
-                                        $room_type_id[] = $room_row['room_type_id'];
-                                        $room_title = $room_row['room_title'];
-                                        $extra_bed_charge = getROOMBED_PRICEBOOK_DETAILS($hotel_id, $room_row['room_id'], $row['year'], $row['month'], $row['formatted_day'], 'room_bed_rate_for_the_day', '1');
-                                        $child_with_bed_charge = getROOMBED_PRICEBOOK_DETAILS($hotel_id, $room_row['room_id'], $row['year'], $row['month'], $row['formatted_day'], 'room_bed_rate_for_the_day', '2');
-                                        $child_without_bed_charge = getROOMBED_PRICEBOOK_DETAILS($hotel_id, $room_row['room_id'], $row['year'], $row['month'], $row['formatted_day'], 'room_bed_rate_for_the_day', '3');
-                                        $room_rate_for_the_day[] = getROOM_PRICEBOOK_DETAILS($hotel_id, $room_row['room_id'], $row['year'], $row['month'], $row['formatted_day'], 'room_rate_for_the_day');
-                                    endwhile;
-                                elseif ($tbo_hotel_code != ''):
-                                    $room_id = 1;
-                                    $room_type_id[] = 1;
-                                    $room_title = 'Standard Room';
-                                    $extra_bed_charge = 0;
-                                    $child_with_bed_charge = 0;
-                                    $child_without_bed_charge = 0;
-                                elseif ($hobse_hotel_code != ''):
-
-                                endif;
+                                // Display room details for the current hotel
+                                while ($room_row = sqlFETCHARRAY_LABEL($select_room_details)) :
+                                    $room_id = $room_row['room_id'];
+                                    $room_type_id[] = $room_row['room_type_id'];
+                                    $room_title = $room_row['room_title'];
+                                    $extra_bed_charge = getROOMBED_PRICEBOOK_DETAILS($hotel_id, $room_row['room_id'], $row['year'], $row['month'], $row['formatted_day'], 'room_bed_rate_for_the_day', '1');
+                                    $child_with_bed_charge = getROOMBED_PRICEBOOK_DETAILS($hotel_id, $room_row['room_id'], $row['year'], $row['month'], $row['formatted_day'], 'room_bed_rate_for_the_day', '2');
+                                    $child_without_bed_charge = getROOMBED_PRICEBOOK_DETAILS($hotel_id, $room_row['room_id'], $row['year'], $row['month'], $row['formatted_day'], 'room_bed_rate_for_the_day', '3');
+                                    $room_rate_for_the_day[] = getROOM_PRICEBOOK_DETAILS($hotel_id, $room_row['room_id'], $row['year'], $row['month'], $row['formatted_day'], 'room_rate_for_the_day');
+                                endwhile;
 
                                 // Make room_type_id array contain only unique values
                                 $room_type_id = array_unique($room_type_id);
@@ -129,12 +97,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                 $room_check_in_time = getROOM_DETAILS($room_id, 'check_in_time');
                                 $room_check_out_time = getROOM_DETAILS($room_id, 'check_out_time');
 
-                                $badges_param = !empty($badges) ? implode(',', $badges) : '';
-
-                                if($tbo_hotel_code): $tbo_hotel_code = $tbo_hotel_code; else: $tbo_hotel_code = 0; endif;
-                                if($tbo_city_code): $tbo_city_code = $tbo_city_code; else: $tbo_city_code = 0; endif;
-                                if($hobse_hotel_code): $hobse_hotel_code = $hobse_hotel_code; else: $hobse_hotel_code = 0; endif;
-                                
                                 if ($selected_hotel_id == $hotel_id) :
 
                                     $check_breakfast_required = $breakfast_required;
@@ -155,22 +117,21 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                     $add_selected_hotel_class = 'bg-success';
                                     $choose_hotel_btn_class = 'btn btn-outline-secondary w-25 mb-2 p-2';
                                     $choose_hotel_btn_label = '<i class="ti ti-trash ti-tada-hover text-secondary cursor-pointer"></i>';
-                                    // Convert $badges array to a comma-separated string for passing as a parameter
-                                    $onlick_hotel_btn_attribute = 'onclick="modifyAPIHOTELROOM(' . $group_type . ',' . $itinerary_plan_hotel_details_ID . ',' . $itinerary_plan_hotel_room_details_ID . ',' . $itinerary_plan_ID . ',' . $itinerary_route_id . ',' . $tbo_hotel_code . ',' . $tbo_city_code . ',' . $hobse_hotel_code . ',' . $hotel_id . ',' . $hotel_required . ',\'' . $badges_param . '\')"';
+                                    $onlick_hotel_btn_attribute = 'onclick="modifyHOTELROOM(' . $group_type . ',' . $itinerary_plan_hotel_details_ID . ',' . $itinerary_plan_hotel_room_details_ID . ',' . $itinerary_plan_ID . ',' . $itinerary_route_id . ',' . $hotel_id . ',' . $hotel_required . ')"';
 
                                     $update_selected_hotel_class = '';
                                     $update_hotel_btn_class = 'btn btn-primary w-75 mb-2';
                                     $update_hotel_btn_label = 'Update';
-                                    $update_onlick_hotel_btn_attribute = 'onclick="modifyAPIHOTELROOM(' . $group_type . ',' . $itinerary_plan_hotel_details_ID . ',' . $itinerary_plan_hotel_room_details_ID . ',' . $itinerary_plan_ID . ',' . $itinerary_route_id . ',' . $tbo_hotel_code . ',' . $tbo_city_code . ',' . $hobse_hotel_code . ',' . $hotel_id . ', 1,\'' . $badges_param . '\')"';
+                                    $update_onlick_hotel_btn_attribute = 'onclick="modifyHOTELROOM(' . $group_type . ',' . $itinerary_plan_hotel_details_ID . ',' . $itinerary_plan_hotel_room_details_ID . ',' . $itinerary_plan_ID . ',' . $itinerary_route_id . ',' . $hotel_id . ', 1 )"';
 
-                                    $onlick_hotel_roomtype_attribute = 'onclick="modifyHOTELROOMTYPE(' . $group_type . ',' . $itinerary_plan_hotel_details_ID . ',' . $itinerary_plan_hotel_room_details_ID . ',' . $itinerary_plan_ID . ',' . $itinerary_route_id . ',' . $tbo_hotel_code . ',' . $tbo_city_code . ',' . $hobse_hotel_code . ',' . $hotel_id . ',' . $hotel_required . ')"';
+                                    $onlick_hotel_roomtype_attribute = 'onclick="modifyHOTELROOMTYPE(' . $group_type . ',' . $itinerary_plan_hotel_details_ID . ',' . $itinerary_plan_hotel_room_details_ID . ',' . $itinerary_plan_ID . ',' . $itinerary_route_id . ',' . $hotel_id . ',' . $hotel_required . ')"';
                                 else :
                                     $hotel_required = 1;
                                     $add_selected_hotel_class = '';
                                     $choose_hotel_btn_class = 'btn btn-outline-primary w-100 mb-2';
                                     $choose_hotel_btn_label = 'Choose';
-                                    $onlick_hotel_btn_attribute = 'onclick="modifyAPIHOTELROOM(' . $group_type . ',' . $itinerary_plan_hotel_details_ID . ',' . $itinerary_plan_hotel_room_details_ID . ',' . $itinerary_plan_ID . ',' . $itinerary_route_id . ',' . $tbo_hotel_code . ',' . $tbo_city_code . ',' . $hobse_hotel_code . ',' . $hotel_id . ',' . $hotel_required . ',\'' . $badges_param . '\')"';
-                                    $onlick_hotel_roomtype_attribute = 'onclick="modifyHOTELROOMTYPE(' . $group_type . ',' . $itinerary_plan_hotel_details_ID . ',' . $itinerary_plan_hotel_room_details_ID . ',' . $itinerary_plan_ID . ',' . $itinerary_route_id . ',' . $tbo_hotel_code . ',' . $tbo_city_code . ',' . $hobse_hotel_code . ',' . $hotel_id . ',' . $hotel_required . ',\'' . $badges_param . '\')"';
+                                    $onlick_hotel_btn_attribute = 'onclick="modifyHOTELROOM(' . $group_type . ',' . $itinerary_plan_hotel_details_ID . ',' . $itinerary_plan_hotel_room_details_ID . ',' . $itinerary_plan_ID . ',' . $itinerary_route_id . ',' . $hotel_id . ',' . $hotel_required . ')"';
+                                    $onlick_hotel_roomtype_attribute = 'onclick="modifyHOTELROOMTYPE(' . $group_type . ',' . $itinerary_plan_hotel_details_ID . ',' . $itinerary_plan_hotel_room_details_ID . ',' . $itinerary_plan_ID . ',' . $itinerary_route_id . ',' . $hotel_id . ',' . $hotel_required . ')"';
 
                                     $check_breakfast_required = $breakfast_required;
                                     $check_lunch_required = $lunch_required;
@@ -189,14 +150,10 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
 
                                 $get_selected_hotel_total_cost = ($total_hotel_cost + $total_hotel_tax_amount);
                                 $get_total_hotel_cost = getHOTEL_PRICEDIFFERENCE_DETAILS($hotel_id, $itinerary_route_date, $total_no_of_rooms, $total_extra_bed, $total_child_with_bed, $total_child_without_bed, $breakfast_required, $lunch_required, $dinner_required, $total_no_of_persons, $gst_type, $gst_percentage, $hotel_margin_percentage, $hotel_margin_gst_type, $hotel_margin_gst_percentage);
-                                $carrot_cost_details = ($get_total_hotel_cost - $get_selected_hotel_total_cost);
-
-                                $has_any_vendor = ($is_dvi_hotels || $tbo_hotel_code != '' || $hobse_hotel_code != '');
-                                $displayRate = $is_dvi_hotels ? $lowest_room_rate : null;
-
+                                $carrot_cost_details = ($get_total_hotel_cost-$get_selected_hotel_total_cost);
                             ?>
                                 <?php if ($preferred_room_count > 1) : ?>
-                                    <?php if ($total_avaialble_room_count >= $preferred_room_count && $has_any_vendor) : ?>
+                                    <?php if ($total_avaialble_room_count >= $preferred_room_count && $lowest_room_rate > 0) : ?>
                                         <div class="col-md-3 col-lg-4 col-xxl-3 mb-3 px-2" id="vertical-example">
                                             <div class="card">
                                                 <div style="position: relative; display: inline-block;">
@@ -216,20 +173,10 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                                         <img class="img-fluid rounded-top" src="<?= $image_src; ?>" style="height: 180px; width: 100%;" alt="Hotel Image" />
 
                                                         <div class="overlay overlay_image_wrapper">
-                                                            <h6 class="mb-0" style="font-size: 11px;"><?= $hotel_category_title; ?></h6>
+                                                            <h6 class="mb-0" style="font-size: 11px;"><?= getHOTEL_CATEGORY_DETAILS($row['hotel_category'], 'label'); ?></h6>
                                                             <h6 class="mb-0 text-wrap"><?= $row['hotel_name']; ?></h6>
                                                             <div class="d-flex align-items-center justify-content-between w-75">
-                                                                <?php if ($displayRate > 0): ?>
-                                                                    <h6 class="mb-0" style="font-size:11px;">
-                                                                        <span class="text-muted">starting from</span>
-                                                                        <?= general_currency_symbol . ' ' . number_format($displayRate, 2); ?>/d
-                                                                        - <?= date('d M Y', strtotime($row['itinerary_route_date'])); ?>
-                                                                    </h6>
-                                                                <?php elseif ($tbo_hotel_code != ''): ?>
-                                                                    <h6 class="mb-0" style="font-size:11px;"><span class="text-muted">rates via TBO</span></h6>
-                                                                <?php elseif ($hobse_hotel_code != ''): ?>
-                                                                    <h6 class="mb-0" style="font-size:11px;"><span class="text-muted">rates via HOBSE</span></h6>
-                                                                <?php endif; ?>
+                                                                <h6 class="mb-0" style="font-size: 11px;"><span class="text-muted">starting from</span> <?= general_currency_symbol . ' ' . number_format($lowest_room_rate, 2); ?>/d - <?= date('d M Y', strtotime($row['itinerary_route_date'])); ?></h6>
                                                                 <?php if ($selected_hotel_id != $hotel_id) :
                                                                     if ($carrot_cost_details > 0) : ?>
                                                                         <span class="badge hotel-supplementry-succesbadge px-2 pb-1"><img class="pb-1 pe-1" src="assets/img/svg/drop-up.svg" /><?= general_currency_symbol . ' ' . number_format($carrot_cost_details, 2); ?></span>
@@ -239,15 +186,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                                                 <?php endif; ?>
                                                             </div>
                                                         </div>
-
-                                                        <?php if (!empty($badges)): ?>
-                                                            <div class="vendor-badges">
-                                                                <?php foreach ($badges as $b): ?>
-                                                                    <span class="vendor-badge <?= strtolower($b) ?>"><?= $b ?></span>
-                                                                <?php endforeach; ?>
-                                                            </div>
-                                                        <?php endif; ?>
-
                                                     </div>
                                                     <div class="itinerary-image-icon cursor-pointer" data-toggle="tooltip" placement="top" aria-label="Click to View the Images" data-bs-original-title="Click to View the Images">
                                                         <img class="ms-1 ti-tada-hover" src="assets/img/svg/image.svg" onclick="showHOTELROOMGALLERY('<?= $hotel_id; ?>')">
@@ -289,27 +227,15 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                                             </div>
                                                         </div>
                                                     </div>
-
-                                                    <?php if ($is_dvi_hotels): ?>
-                                                        <?php if ($selected_hotel_id == $hotel_id) : ?>
-                                                            <div class="col-12 mb-3 g-3">
-                                                                <div class="d-xxl-flex align-items-center defaultEditRoomCategory">
-                                                                    <h6 class="m-0">Room Type -</h6>
-                                                                    <span class="roomCategoryDropdown text-muted"></span>
-                                                                    <span class="roomCategoryDropdown text-muted"><?= $total_no_of_rooms; ?> Rooms Selected</span>
-                                                                    <i class="ti ti-edit ti-sm" <?= $onlick_hotel_roomtype_attribute; ?>></i>
-                                                                </div>
+                                                    <?php if ($selected_hotel_id == $hotel_id) : ?>
+                                                        <div class="col-12 mb-3 g-3">
+                                                            <div class="d-xxl-flex align-items-center defaultEditRoomCategory">
+                                                                <h6 class="m-0">Room Type -</h6>
+                                                                <span class="roomCategoryDropdown text-muted"></span>
+                                                                <span class="roomCategoryDropdown text-muted"><?= $total_no_of_rooms; ?> Rooms Selected</span>
+                                                                <i class="ti ti-edit ti-sm" <?= $onlick_hotel_roomtype_attribute; ?>></i>
                                                             </div>
-                                                        <?php else : ?>
-                                                            <div class="col-12 mb-3 g-3">
-                                                                <div class="d-xxl-flex align-items-center defaultEditRoomCategory">
-                                                                    <h6 class="m-0">Select Room Type </h6><br>
-                                                                    <select id="choosen_room_type_<?= $hotel_id; ?>_<?= $itinerary_route_id; ?>_<?= $group_type; ?>_<?= $itinerary_plan_hotel_room_details_ID; ?>" name="choosen_room_type[]" class="select2 form-select" aria-label="Default select example">
-                                                                        <?= getHOTEL_ROOM_TYPE_DETAIL($hotel_id, '', $itinerary_route_date, 'select_itineary_hotel_room_type'); ?>
-                                                                    </select>
-                                                                </div>
-                                                            </div>
-                                                        <?php endif; ?>
+                                                        </div>
                                                     <?php endif; ?>
 
                                                     <div class="col-12 mb-3 g-3 mealSelectionOption mealSelectionOption2">
@@ -345,7 +271,7 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                         </div>
                                     <?php endif; ?>
                                 <?php else : ?>
-                                    <?php if ($total_avaialble_room_count >= $preferred_room_count && $has_any_vendor) : ?>
+                                    <?php if ($total_avaialble_room_count >= $preferred_room_count && $lowest_room_rate > 0) : ?>
                                         <div class="col-md-3 col-lg-4 col-xxl-3 mb-3 px-2" id="vertical-example">
                                             <div class="card border-primary">
                                                 <div style="position: relative; display: inline-block;">
@@ -365,19 +291,9 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                                         <img class="img-fluid rounded-top" src="<?= $image_src; ?>" style="height: 180px; width: 100%;" alt="Hotel Image" />
 
                                                         <div class="overlay overlay_image_wrapper">
-                                                            <h6 class="mb-0" style="font-size: 11px;"><?= $hotel_category_title; ?></h6>
+                                                            <h6 class="mb-0" style="font-size: 11px;"><?= getHOTEL_CATEGORY_DETAILS($row['hotel_category'], 'label'); ?></h6>
                                                             <h6 class="mb-0 text-wrap"><?= $row['hotel_name']; ?></h6>
-                                                            <?php if ($displayRate > 0): ?>
-                                                                <h6 class="mb-0" style="font-size:11px;">
-                                                                    <span class="text-muted">starting from</span>
-                                                                    <?= general_currency_symbol . ' ' . number_format($displayRate, 2); ?>/d
-                                                                    - <?= date('d M Y', strtotime($row['itinerary_route_date'])); ?>
-                                                                </h6>
-                                                            <?php elseif ($tbo_hotel_code != ''): ?>
-                                                                <h6 class="mb-0" style="font-size:11px;"><span class="text-muted">rates via TBO</span></h6>
-                                                            <?php elseif ($hobse_hotel_code != ''): ?>
-                                                                <h6 class="mb-0" style="font-size:11px;"><span class="text-muted">rates via HOBSE</span></h6>
-                                                            <?php endif; ?>
+                                                            <h6 class="mb-0" style="font-size: 11px;"><span class="text-muted">starting from</span> <?= general_currency_symbol . ' ' . number_format($lowest_room_rate, 2); ?>/d - <?= date('d M Y', strtotime($row['itinerary_route_date'])); ?></h6>
 
                                                             <?php if ($selected_hotel_id != $hotel_id) :
                                                                 if ($carrot_cost_details > 0) : ?>
@@ -387,15 +303,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                                             <?php endif;
                                                             endif; ?>
                                                         </div>
-
-                                                        <?php if (!empty($badges)): ?>
-                                                            <div class="vendor-badges">
-                                                                <?php foreach ($badges as $b): ?>
-                                                                    <span class="vendor-badge <?= strtolower($b) ?>"><?= $b ?></span>
-                                                                <?php endforeach; ?>
-                                                            </div>
-                                                        <?php endif; ?>
-
                                                     </div>
                                                     <div class="itinerary-image-icon cursor-pointer" data-toggle="tooltip" placement="top" aria-label="Click to View the Images" data-bs-original-title="Click to View the Images">
                                                         <img class="ms-1 ti-tada-hover" src="assets/img/svg/image.svg" onclick="showHOTELROOMGALLERY('<?= $hotel_id; ?>')">
@@ -437,27 +344,23 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                                                             </div>
                                                         </div>
                                                     </div>
-
-                                                    <?php if ($is_dvi_hotels): ?>
-                                                        <div class="col-12 mb-3 g-3">
-                                                            <div>
-                                                                <label class="mb-1" style="font-size: 13px;">Room Type</label>
-                                                                <?php if ($selected_hotel_id == $hotel_id) :
-                                                                    $onchange_roomtype_attribute = 'onchange="changeHOTELROOMTYPE(this, ' . $group_type . ',' . $itinerary_plan_hotel_details_ID . ',' . $itinerary_plan_hotel_room_details_ID . ',' . $itinerary_plan_ID . ',' . $itinerary_route_id . ',' . $hotel_id . ')"';
-                                                                else:
-                                                                    $onchange_roomtype_attribute = 'onchange="getchangeHOTELROOMTYPE(this,' . $group_type . ',' . $itinerary_plan_hotel_details_ID . ',' . $itinerary_plan_hotel_room_details_ID . ',' . $itinerary_plan_ID . ',' . $itinerary_route_id . ',' . $hotel_id . ')"';
-                                                                endif; ?>
-                                                                <select id="choosen_room_type_<?= $hotel_id; ?>_<?= $itinerary_route_id; ?>_<?= $group_type; ?>_<?= $itinerary_plan_hotel_room_details_ID; ?>" name="choosen_room_type" class="form-control form-select choosen_room_type" <?= $onchange_roomtype_attribute; ?>>
-                                                                    <?php if ($selected_hotel_id == $hotel_id) : ?>
-                                                                        <?= getHOTEL_ROOM_TYPE_DETAIL($hotel_id, $selected_room_type_id, $row['itinerary_route_date'], 'select_itineary_hotel'); ?>
-                                                                    <?php else : ?>
-                                                                        <?= getHOTEL_ROOM_TYPE_DETAIL($hotel_id, '', $row['itinerary_route_date'], 'select_itineary_hotel'); ?>
-                                                                    <?php endif; ?>
-                                                                </select>
-                                                            </div>
+                                                    <div class="col-12 mb-3 g-3">
+                                                        <div>
+                                                            <label class="mb-1" style="font-size: 13px;">Room Type</label>
+                                                            <?php if ($selected_hotel_id == $hotel_id) :
+                                                                $onchange_roomtype_attribute = 'onchange="changeHOTELROOMTYPE(this, ' . $group_type . ',' . $itinerary_plan_hotel_details_ID . ',' . $itinerary_plan_hotel_room_details_ID . ',' . $itinerary_plan_ID . ',' . $itinerary_route_id . ',' . $hotel_id . ')"';
+                                                            else:
+                                                                $onchange_roomtype_attribute = 'onchange="getchangeHOTELROOMTYPE(this,' . $group_type . ',' . $itinerary_plan_hotel_details_ID . ',' . $itinerary_plan_hotel_room_details_ID . ',' . $itinerary_plan_ID . ',' . $itinerary_route_id . ',' . $hotel_id . ')"';
+                                                            endif; ?>
+                                                            <select id="choosen_room_type_<?= $hotel_id; ?>_<?= $itinerary_route_id; ?>_<?= $group_type; ?>_<?= $itinerary_plan_hotel_room_details_ID; ?>" name="choosen_room_type" class="form-control form-select choosen_room_type" <?= $onchange_roomtype_attribute; ?>>
+                                                                <?php if ($selected_hotel_id == $hotel_id) : ?>
+                                                                    <?= getHOTEL_ROOM_TYPE_DETAIL($hotel_id, $selected_room_type_id, $row['itinerary_route_date'], 'select_itineary_hotel'); ?>
+                                                                <?php else : ?>
+                                                                    <?= getHOTEL_ROOM_TYPE_DETAIL($hotel_id, '', $row['itinerary_route_date'], 'select_itineary_hotel'); ?>
+                                                                <?php endif; ?>
+                                                            </select>
                                                         </div>
-                                                    <?php endif; ?>
-
+                                                    </div>
                                                     <div class="col-12 mb-3 g-3 mealSelectionOption mealSelectionOption2">
                                                         <small class="fw-medium d-block">Meal</small>
                                                         <div class="d-flex col-12 flex-wrap">
@@ -628,39 +531,6 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 });
             }
 
-            function modifyAPIHOTELROOM(group_type, itinerary_plan_hotel_details_ID, itinerary_plan_hotel_room_details_ID, itinerary_plan_id, itinerary_route_id, tbo_hotel_code, tbo_city_code, hobse_hotel_code, hotel_id, hotel_required, badges_param_str) { // e.g. "eco,deluxe,suite"
-                var all_meal_plan = $('#all_meal_plan_' + hotel_id + '_' + itinerary_route_id + '_' + group_type + '_' + itinerary_plan_hotel_room_details_ID).prop('checked') ? 1 : 0;
-                var breakfast_meal_plan = $('#breakfast_meal_plan_' + hotel_id + '_' + itinerary_route_id + '_' + group_type + '_' + itinerary_plan_hotel_room_details_ID).prop('checked') ? 1 : 0;
-                var lunch_meal_plan = $('#lunch_meal_plan_' + hotel_id + '_' + itinerary_route_id + '_' + group_type + '_' + itinerary_plan_hotel_room_details_ID).prop('checked') ? 1 : 0;
-                var dinner_meal_plan = $('#dinner_meal_plan_' + hotel_id + '_' + itinerary_route_id + '_' + group_type + '_' + itinerary_plan_hotel_room_details_ID).prop('checked') ? 1 : 0;
-
-                var url = 'engine/ajax/ajax_latest_manage_itineary.php?' + $.param({
-                    type: 'show_modify_api_hotel_form',
-                    itinerary_plan_hotel_details_ID: itinerary_plan_hotel_details_ID,
-                    itinerary_plan_hotel_room_details_ID: itinerary_plan_hotel_room_details_ID,
-                    itinerary_plan_id: itinerary_plan_id,
-                    itinerary_route_id: itinerary_route_id,
-                    tbo_hotel_code: tbo_hotel_code,
-                    tbo_city_code: tbo_city_code,
-                    hobse_hotel_code: hobse_hotel_code,
-                    hotel_id: hotel_id,
-                    hotel_required: hotel_required,
-                    all_meal_plan: all_meal_plan,
-                    breakfast_meal_plan: breakfast_meal_plan,
-                    lunch_meal_plan: lunch_meal_plan,
-                    dinner_meal_plan: dinner_meal_plan,
-                    group_type: group_type,
-                    preferred_room_count: '<?= $preferred_room_count ?>',
-                    badges_param: badges_param_str // single string
-                });
-
-                $('.receiving-modal-info-form-data').load(url, function() {
-                    const container = document.getElementById('MODALINFODATA');
-                    const modal = new bootstrap.Modal(container);
-                    modal.show();
-                });
-            }
-
             function modifyHOTELROOM(group_type, itinerary_plan_hotel_details_ID, itinerary_plan_hotel_room_details_ID, itinerary_plan_id, itinerary_route_id, hotel_id, hotel_required) {
                 var all_meal_plan = $('#all_meal_plan_' + hotel_id + '_' + itinerary_route_id + '_' + group_type + '_' + itinerary_plan_hotel_room_details_ID).prop('checked') ? 1 : 0;
                 var breakfast_meal_plan = $('#breakfast_meal_plan_' + hotel_id + '_' + itinerary_route_id + '_' + group_type + '_' + itinerary_plan_hotel_room_details_ID).prop('checked') ? 1 : 0;
@@ -668,14 +538,13 @@ if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && ($_SERVER['HTTP_X_REQUESTED_WITH
                 var dinner_meal_plan = $('#dinner_meal_plan_' + hotel_id + '_' + itinerary_route_id + '_' + group_type + '_' + itinerary_plan_hotel_room_details_ID).prop('checked') ? 1 : 0;
                 var choosen_room_type = $('#choosen_room_type_' + hotel_id + '_' + itinerary_route_id + '_' + group_type + '_' + itinerary_plan_hotel_room_details_ID).val();
 
-
                 if (choosen_room_type) {
                     choosen_room_type = choosen_room_type;
                 } else {
                     choosen_room_type = '';
                 }
 
-                $('.receiving-modal-info-form-data').load('engine/ajax/ajax_latest_manage_itineary.php?type=show_modify_hotel_form&itinerary_plan_hotel_details_ID=' + itinerary_plan_hotel_details_ID + '&itinerary_plan_hotel_room_details_ID=' + itinerary_plan_hotel_room_details_ID + '&itinerary_plan_id=' + itinerary_plan_id + '&itinerary_route_id=' + itinerary_route_id + '&hotel_id=' + hotel_id + '&hotel_required=' + hotel_required + '&all_meal_plan=' + all_meal_plan + '&breakfast_meal_plan=' + breakfast_meal_plan + '&lunch_meal_plan=' + lunch_meal_plan + '&dinner_meal_plan=' + dinner_meal_plan + '&choosen_room_type=' + choosen_room_type + '&group_type=' + group_type + '&preferred_room_count=' + '<?= $preferred_room_count ?>', function() {
+                $('.receiving-modal-info-form-data').load('engine/ajax/ajax_latest_manage_itineary.php?type=show_modify_hotel_form&itinerary_plan_hotel_details_ID=' + itinerary_plan_hotel_details_ID + '&itinerary_plan_hotel_room_details_ID=' + itinerary_plan_hotel_room_details_ID + '&itinerary_plan_id=' + itinerary_plan_id + '&itinerary_route_id=' + itinerary_route_id + '&hotel_id=' + hotel_id + '&hotel_required=' + hotel_required + '&all_meal_plan=' + all_meal_plan + '&breakfast_meal_plan=' + breakfast_meal_plan + '&lunch_meal_plan=' + lunch_meal_plan + '&dinner_meal_plan=' + dinner_meal_plan + '&choosen_room_type=' + choosen_room_type + '&group_type=' + group_type, function() {
                     const container = document.getElementById("MODALINFODATA");
                     const modal = new bootstrap.Modal(container);
                     modal.show();

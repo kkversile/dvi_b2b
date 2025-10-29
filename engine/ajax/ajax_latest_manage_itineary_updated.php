@@ -30658,7 +30658,7 @@ $response['js_code'] = $js_code;
                         $itinerary_route_ID = $fetch_guide_data['itinerary_route_ID'];
                         $itinerary_plan_ID = $fetch_guide_data['itinerary_plan_ID'];
                         
-			            $_SESSION['global_g_agent_ID'] = $agent_ID;
+			$_SESSION['global_g_agent_ID'] = $agent_ID;
                         $_SESSION['global_g_guide_ID'] = $guide_ID;
                         $_SESSION['global_g_guide_type'] = $guide_type;
                         $_SESSION['global_g_itinerary_route_ID'] = $itinerary_route_ID;
